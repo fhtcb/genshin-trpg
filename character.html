@@ -91,11 +91,22 @@ input:not([type=checkbox]),select,textarea{width:100%;display:block;margin-top:3
 @media(max-width:900px){main{display:block;padding:12px}article{position:static;max-height:none;overflow:visible}#jump{display:inline}header{padding:14px}#card,.panel{padding:16px}#card{scroll-margin:80px}h1{font-size:23px}}
 @media(max-width:420px){.grid{grid-template-columns:1fr}#attrs{grid-template-columns:repeat(3,1fr)}#nums{grid-template-columns:repeat(3,1fr);gap:9px 0}#nums span{font-size:12px}#nums b{font-size:19px}}
 @media print{@page{size:A4;margin:14mm}body,main,article,#card{background:white;display:block;position:static;overflow:visible;padding:0;margin:0;max-height:none;box-shadow:none}form,header,.btns,#status,.hint,#play{display:none}#card{padding-top:8px}#card p{font-size:10pt;margin:3pt 0;line-height:1.45;break-inside:avoid}#card h3{margin:7pt 0 3pt;font-size:11pt;break-after:avoid}#nums{padding:6px 0}#card h2{font-size:18pt}}
+.guide{padding:15px 18px;background:#e8f0e7;border-radius:10px;margin-bottom:14px;font-size:14px;line-height:1.65}
+.guide strong{font-size:17px}.guide nav{display:flex;gap:6px;flex-wrap:wrap;margin:9px 0}
+.guide nav a{display:block;border:1px solid #bfcec1;color:#164942;padding:4px 9px;text-decoration:none;background:#fffef9;border-radius:5px}
+.guide .hint{color:#4e6156}.turnHelp{font-size:14px}.turnHelp p{margin:6px 0}
+.panel,.wide,#player{scroll-margin-top:14px}
+@media(max-width:560px){.guide{padding:12px}.guide nav a{font-size:14px;padding:5px 8px}}
 </style></head>
 <body>
-<header><h1>角色工坊 <small>原神桌上剧团　/　v0.16</small></h1><a id="jump" href="#player">角色卡与回合助手</a><a href="index.html#heritage" target="_blank" rel="noopener">查阅角色志与图鉴 ↗</a></header>
+<header><h1>角色工坊 <small>原神桌上剧团　/　v0.17</small></h1><a id="jump" href="#player">看角色卡与回合助手 ↓</a><a href="index.html#rules2" target="_blank" rel="noopener">建卡规则 ↗</a><a href="index.html#cards1" target="_blank" rel="noopener">战斗速查 ↗</a></header>
 <main>
 <form id="editor" autocomplete="off" onsubmit="return false">
+<div class="guide">
+<strong>第一次建卡</strong>
+<p>先选神之眼、成长地和背景，再定主职业与来历。新角色保留 0 个里程碑，使用通用战技和爆发就能上场。</p>
+<nav aria-label="跳到建卡步骤"><a href="#careerEditor">职业</a><a href="#subclassEditor">子职</a><a href="#lineageEditor">来历</a><a href="#attributes">属性</a><a href="#rankPanel">升级</a><a href="#loadout">配装</a><a href="#moneyBox">钱袋</a><a href="#player">角色卡</a></nav>
+<p class="hint">填写时自动更新角色卡。刷新或关闭页面会清空内容，请先导出或打印。</p></div>
 <div class="panel"><h3><i>01</i>出身与背景</h3>
 <div class="grid"><label>名字<input id="hero" maxlength="45" placeholder="未命名的旅人"></label><label>神之眼<select id="vision"></select></label>
 <label class="wide">从一场戏开始<select id="opening"></select></label>
@@ -112,8 +123,8 @@ input:not([type=checkbox]),select,textarea{width:100%;display:block;margin-top:3
 <div class="wide btns stories"><button type="button" id="local">随机同乡背景</button><button type="button" id="random">随机成长地与背景</button></div>
 <div class="wide" id="storyPanel"><div id="story" aria-live="polite"></div><details id="jobStory"><summary>记得的细节与难题</summary><p id="storyMore"></p></details></div>
 <label class="wide">愿望、牵挂与伙伴<textarea rows="2" id="wish"></textarea></label></div>
-<p class="hint">可跨国搭配，也可在背景列表首项自写。开场和随机只改成长地、背景及相关选择。旧识、业内熟人和职业同行共用每份委托的一次请托。</p></div>
-<div class="panel" id="careerEditor"><h3><i>职</i>主职业与成长 <a class="rulelink" href="index.html#classes" target="_blank" rel="noopener">查分册 ↗</a></h3>
+<p class="hint">成长地和背景可以跨国搭配。自写背景在列表第一项。选择开场或随机生成只会改动成长地、背景及相关选项。每份委托可向一人请托一次，旧识、业内熟人与职业同行共用这个机会。</p></div>
+<div class="panel" id="careerEditor"><h3><i>职</i>主职业与成长 <a class="rulelink" href="index.html#classes" target="_blank" rel="noopener">查看规则 ↗</a></h3>
 <div class="grid"><label>主职业<select id="career"></select></label><label>执业地区<select id="baseNation"></select></label>
 <div class="wide" id="careerPanel" aria-live="polite">
 <strong id="calling"></strong><p id="alias"></p><div class="passive" id="mainPassive"></div><div id="classNow"></div><p id="classNext"></p>
@@ -122,7 +133,7 @@ input:not([type=checkbox]),select,textarea{width:100%;display:block;margin-top:3
 <details><summary>当地称呼与故事</summary>
 <label>自定称呼 · 选填<input id="aliasInput" maxlength="35"></label>
 <p id="classHook"></p><p id="classPrompt"></p></details>
-<p class="hint">地区只影响称呼和故事。<a href="#rankPanel">调整里程碑</a>后，各栏只留最高档。9 级起可以在故事里留下一处传承。</p></div>
+<p class="hint">地区只影响称呼和故事。<a href="#rankPanel">调整里程碑</a>后，各项能力自动显示当前等级能用的最高档。9 级起可以写下传承地点和接手人。</p></div>
 <div class="panel" id="subclassEditor"><h3><i>师</i>七国子职 <a id="subclassLink" class="rulelink" href="index.html#subclasses" target="_blank" rel="noopener">对照七种 ↗</a></h3>
 <label><span id="branchCaption">选择师承</span><select id="subclass"></select></label>
 <details id="comparePassives"><summary>按常驻被动挑师承</summary><div id="branchChoices"></div></details>
@@ -133,8 +144,8 @@ input:not([type=checkbox]),select,textarea{width:100%;display:block;margin-top:3
 <ol id="branchTrack"></ol>
 <p id="branchQuestion"></p>
 <label>谁教了你第一招 · 选填<input id="mentor" maxlength="70" placeholder="导师、同伴，或一册旧笔记"></label></div>
-<p class="hint">3 级学常驻和应变，6 级得场外手艺，9 级只换应变。可以跨国拜师。更换主职业会清空所选子职，换地区不影响师承。</p></div>
-<div class="panel" id="lineageEditor"><h3><i>缘</i>种族与特殊血统 <a class="rulelink" href="index.html#lineages" target="_blank" rel="noopener">查分册 ↗</a></h3>
+<p class="hint">3 级获得子职被动和应变，6 级学一项场外手艺，9 级用进阶应变替换原来的子职应变。可以跨国拜师。更换主职业会清空所选子职，换地区不影响师承。</p></div>
+<div class="panel" id="lineageEditor"><h3><i>缘</i>种族与特殊血统 <a class="rulelink" href="index.html#lineages" target="_blank" rel="noopener">查看规则 ↗</a></h3>
 <div class="grid">
 <label class="wide">主要来历<select id="ancestry"></select></label>
 <label class="wide">另一传承 · 可选，只替换战时本领<select id="legacy"></select></label>
@@ -144,10 +155,10 @@ input:not([type=checkbox]),select,textarea{width:100%;display:block;margin-top:3
 <p id="lineageHelp"></p></div>
 <label class="wide"><span id="lineageQuestion"></span><textarea id="lineageNote" rows="2" placeholder="选填。写下你的答案，或记一笔传承的由来。"></textarea></label>
 </div><p class="hint">种族、出身、背景与主职业可以自由搭配。来历的战时本领、主职和子职应变、名武特技、奇物战斗用途共用每场一次应变。常驻被动另算。</p></div>
-<div class="panel"><h3><i>02</i>属性与熟练</h3><div id="attrs" class="grid"></div><div class="grid">
+<div class="panel" id="attributes"><h3><i>02</i>属性与熟练</h3><div id="attrs" class="grid"></div><div class="grid">
 <label class="wide">背景熟练 · 可改填<input id="js" list="skills" maxlength="30"><span class="help" id="recommended"></span></label>
 <label>自由熟练一<input id="freeSkill" list="skills" maxlength="30" value="察觉"></label><label>自由熟练二<input id="third" list="skills" maxlength="30" value="说服"></label></div><datalist id="skills"></datalist>
-<p class="hint">修改属性会交换两项加值，始终使用开局数组。每项熟练 +2，不叠加。</p></div>
+<p class="hint">修改一项属性时，两项数值会互换。开局三项熟练必须不同。检定时若有适用的熟练，加 2，同次只加一次。</p></div>
 <div class="panel" id="rankPanel"><h3><i>03</i>等级与突破</h3><div class="grid">
 <label>累计里程碑<select id="stones"></select></label>
 <label>等级与下一次升级<output id="levelHint"></output></label>
@@ -157,11 +168,11 @@ input:not([type=checkbox]),select,textarea{width:100%;display:block;margin-top:3
 <label><span id="talentULabel">爆发天赋 · 5 级</span><select id="talentU"></select></label>
 <label id="legacyPlaceBox" class="wide" hidden>传承地点和接手人 · 9 级<input id="legacyPlace" maxlength="80" placeholder="可在下一处安全地点决定"></label>
 <p id="mastery" class="wide help" hidden></p>
-</div><p class="hint" id="benefits"></p><p class="hint">一章记一格，全队同级。故事给予的额外熟练、副业和备用招式可写在物品记录中。升级和装备奖励独立处理。</p></div>
-<div class="panel"><h3><i>04</i>招式与装备</h3><div class="grid">
+</div><p class="hint" id="benefits"></p><p class="hint">结章时全队合记 1 个里程碑。回到安全处再升级，累计 17 个时达到 10 级。故事给予的额外熟练、副业和备用招式可写在物品记录中。升级和装备奖励独立处理。</p></div>
+<div class="panel" id="loadout"><h3><i>04</i>招式与装备</h3><div class="grid">
 <label>战技<select id="skill"></select></label><label>爆发<select id="burst"></select></label>
 <div id="skillCraft" hidden class="wide craft"></div><div id="burstCraft" hidden class="wide craft"></div>
-<p class="wide hint">想自己配招，在上方选择「自创」。战技和爆发分别编辑，预算只在建卡时计算。</p>
+<p class="wide hint">可以直接用通用招式，也可以分别选「自创」。设计点只在建卡时用。战斗中的骰费、体力和能量请看角色卡。<a class="rulelink" href="index.html#arts1" target="_blank" rel="noopener">技能构筑规则 ↗</a></p>
 <label class="wide check"><input id="advanced" type="checkbox">进阶配装 · 购买、奖励与借用（含升品、名武和四件套）</label>
 <label class="wide">武器与倾向<select id="weapon"></select></label>
 <label class="wide" id="gradeBox">普通武器品质<select id="weaponGrade"></select></label>
@@ -172,7 +183,7 @@ input:not([type=checkbox]),select,textarea{width:100%;display:block;margin-top:3
 <h3><span id="gearHeading"></span><a class="rulelink" href="index.html#rules3" target="_blank" rel="noopener">查星级规则 ↗</a></h3>
 <p id="gearStats"></p>
 <table aria-label="含武器星级的主目标直伤"><thead><tr><th>主目标</th><th>通常</th><th>反向</th><th>正向</th></tr></thead><tbody id="gearHits"></tbody></table>
-<p class="hint">直伤已含星级，每次只读一格。暴击加暴伤，触发反应加精通，结晶改加盾。次目标、追击和波及用原值。</p>
+<p class="hint">主目标直伤已含星级，只读一格。水打火、火打冰读正向，火打水、冰打火读反向，其余读通常。暴击加暴伤，触发反应加精通，结晶改加盾。次目标、追击和波及按招式原值算。</p>
 </div>
 <label class="wide">随身奇物<select id="gadget"></select></label>
 <label>小物一<select id="item1"></select></label><label>小物二<select id="item2"></select></label>
@@ -180,7 +191,7 @@ input:not([type=checkbox]),select,textarea{width:100%;display:block;margin-top:3
 <div class="wide" id="moneyBox">
 <h3>钱袋与价签 <a class="rulelink" href="index.html#relics9" target="_blank" rel="noopener">查交易规则 ↗</a></h3>
 <div class="moneyHead"><label>现有摩拉<input id="mora" type="number" inputmode="numeric" min="0" step="1" value="1000" required></label><button id="earnMora" type="button">领普通委托款 ＋2000</button></div>
-<p class="hint">开局装备免费。选装只看价，实际交货时再选交易。已领实物的委托不再领钱。</p>
+<p class="hint">起始装备免费。换装只更新角色卡和报价，不自动扣钱。交货时选交易并确认记账。委托已领实物，就跳过这笔现金奖励。</p>
 <div id="quoteLines"></div>
 <p id="termsHint" class="hint" hidden></p>
 <p id="estimate" role="status"></p>
@@ -197,10 +208,14 @@ input:not([type=checkbox]),select,textarea{width:100%;display:block;margin-top:3
 <div id="playPassives" aria-label="常驻被动"></div>
 <div class="btns"><button id="step">普通移动</button><button id="dash">冲刺 −1</button><button id="freeStep">额外步法</button><button id="dodge">闪避 −2</button></div>
 <div class="btns"><button id="normalAction">一般动作</button><button id="heavy">重击 −1</button><button id="recharge">回气 +2</button><button id="artAct">天赋战技</button><button id="holdAct" hidden>长按 −1</button><button id="holdTalent" hidden>长按加天赋</button></div>
-<div class="btns"><button id="route">路费等 −1</button><button id="assist">获得体力 +1</button><button id="undo">撤销</button></div>
-<div class="btns"><button class="major" id="endRound">轮末结算</button><button id="newBattle">开战保留体力</button><button id="rest">安全休息回满</button></div>
-<p class="hint">移动先选普通、冲刺或额外步法，攀爬、游泳、滑翔另点路费，险段点两次。免掉的路费不用点。「赶去接应」和被动多走的一步用额外步法。用普通移动换飞索时点普通移动，位置不变。被动给的盾、回体和骰色由玩家确认，自己回体用「获得体力」。一般动作含常规战技、点按、爆发、物品和操作。两式长按与天赋另有按钮。技能的额外移动、生命变化和留场触发自行记录。元素骰与能量自行结算。</p>
-<p class="hint">请自行确认能否行动。轮末结算默认清醒，倒地时勾选下方选项。外部恢复逐点添加。回合助手仅供本页使用，打印和导出保留空白记录栏。</p>
+<div class="btns"><button id="route">地形等 −1</button><button id="assist">获得体力 +1</button><button id="undo">撤销</button></div>
+<div class="btns"><button class="major" id="endRound">轮末结算</button><button id="newBattle">新战斗 · 保留体力</button><button id="rest">安全喘息 · 回满体力</button></div>
+<details class="turnHelp"><summary>怎样记录动作和体力？</summary>
+<p><strong>移动</strong>　先选普通移动、冲刺或额外步法。冲刺和额外步法共用一步。「赶去接应」等被动额外移动用「额外步法」。用普通移动换「飞索」时点「普通移动」，位置不变。</p>
+<p><strong>地形</strong>　攀爬、游泳、滑翔每段另点一次「地形等 −1」，极险段点两次。冲刺费用另算，免去的体力费不用点。</p>
+<p><strong>动作</strong>　普攻、普通战技、点按、爆发、使用物品或操作机关可点「一般动作」。重击、回气、长按和使用战技天赋有单独的按钮。</p>
+<p><strong>手动记录</strong>　公共骰、能量、生命、护盾、附着和留场效果由玩家记录。被动给自己恢复体力时，点「获得体力 +1」。</p></details>
+<p class="hint">助手只记录移动、动作、闪避和体力。请先核对状态和费用。轮末仍倒地时先勾选下方选项，再点「轮末结算」。导出和打印保留空白记录栏。</p>
 <label class="check"><input type="checkbox" id="down">轮末仍倒地，本轮不回体</label>
 </details>
 <p id="status" role="status"></p><div id="card"></div></article>
@@ -485,10 +500,10 @@ function forgeInit(){
   host.innerHTML='<div class="forgeLine"><b>自创'+label+'</b><a class="rulelink" href="index.html#arts" target="_blank" rel="noopener">查技能分册 ↗</a></div>'+
    '<label>载入示范 · 会替换本招的名称、描述与配方<select id="'+id+'Sample"></select></label>'+
    '<label>招式名<input id="'+id+'Title" maxlength="32" placeholder="给这招起个名字"></label>'+
-   (e?'<label class="check"><input type="checkbox" id="dual">两式战技 · 点按 2 点，长按 4 点另付 1 体力</label>':'')+
+   (e?'<label class="check"><input type="checkbox" id="dual">两式战技 · 点按有 2 设计点，长按有 4 设计点。施放长按另花 1 体力</label>':'')+
    '<div id="'+id+'Mix" class="recipe"></div>'+(e?'<div id="holdMix" class="recipe"></div>':'')+
    '<label>出招画面与来历 · 选填<textarea rows="2" maxlength="240" id="'+id+'Story" placeholder="写角色的动作、声音和愿望。数值以配方为准。"></textarea></label>'+
-   '<p class="hint">灰色项受预算、标签、类别或元素限制。先减少主式点数或清掉一项再选。空余点数不结转。</p>';
+   '<p class="hint">灰色表示当前搭配不允许。先检查元素、适用目标和技法类别。若设计点不足，可换低费主式或移除一项技法。余点不结转。</p>';
   initRecipe(id);if(e)initRecipe('hold');
   host.addEventListener('change',event=>{
    if(event.target.id===id+'Sample')loadExample(id);
@@ -510,7 +525,7 @@ function describeRecipe(key,element){
  }
  if(b[4]){
   const d=b[4],star=panel().boost[key],color=parts.includes('X19')?'借色':element;
-  notes[0]='招式原值，'+notes[0];
+  notes[0]='原始效果（主目标直伤见下方）　'+notes[0];
   notes.push((color==='借色'?'借色后按实际颜色选增幅。':'')+'主目标 '+hitText(d,star,color)+'。'+(b[1]==='单'?'':'次目标 '+hitText(d,0,color)+'。'));
   if(parts.includes('X42')&&d>=2)notes.push('折返分伤时主目标 '+hitText(d-1,star,color)+'，另一人仅受 1 点波及。')
  }
@@ -521,7 +536,7 @@ function renderRecipe(key,element){
  const result=describeRecipe(key,element);
  const {mode,ids,notes,spent,cap,errors}=result;
  $(key+'Heading').textContent=mode+(mode==='长按'?' · 额外 1 体力':'');
- const meter=$(key+'Spend');meter.textContent=spent+' / '+cap+' 点'+(spent<cap?' · 余 '+(cap-spent):'');
+ const meter=$(key+'Spend');meter.textContent=spent+' / '+cap+' 设计点'+(spent<cap?' · 余 '+(cap-spent):'');
  $(key+'Mix').classList.toggle('over',!!errors.length);
  for(const o of $(key+'Base').options){
   const b=forgeData.base[o.value];o.disabled=b[2]>cap||!accepts(b[3],element,mode)
@@ -778,7 +793,7 @@ function tracker(level,max){
  }
  const t=turn;
  $('meter').textContent='第 '+t.n+' 轮　体力 '+t.st+' / '+max;
- $('turnStatus').textContent=[t.step?'已走':'可移动',t.dash?'已额外移动':'可额外移动',t.action||'有一个动作',t.dodge?'已闪避':(t.st>=2?'可付闪避':'闪避缺体力'),t.spent?'已耗体':'未耗体'].join(' · ');
+ $('turnStatus').textContent=[t.step?'已走':'可移动',t.dash?'已额外移动':'额外步法未用',t.action||'有一个动作',t.dodge?'已闪避':(t.st>=2?'闪避体力足够':'闪避体力不足'),t.spent?'已耗体':'未耗体'].join(' · ');
  $('step').disabled=t.step;$('freeStep').disabled=t.dash;$('dash').disabled=t.dash||!t.st;
  $('dodge').disabled=t.dodge||t.st<2;
  $('heavy').disabled=!!t.action||!t.st;
@@ -870,7 +885,7 @@ function refresh(){
   let p=put('p','');put('strong',label+'　',p);p.append(body);
   md+='- **'+label+'**　'+safe(body)+'\n'
  }
- const name=v('hero')||'未命名的旅人',stamp='原神桌上剧团　/　v0.16　·　'+element+'神之眼';
+ const name=v('hero')||'未命名的旅人',stamp='原神桌上剧团　/　v0.17　·　'+element+'神之眼';
  put('div',stamp).id='stamp';put('h2',name+' · '+c.name);
  md='# '+safe(name)+' · '+c.name+'\n\n'+stamp+'\n\n';
  line('出身',home[0]+' · '+home[1]);
@@ -897,9 +912,9 @@ function refresh(){
  sub('战斗记录');
  line('追踪','生命 ___ / '+hp+'　能量 □ □　盾 ___　附着 ______');
  line('体力','___ / '+cap+'　□ 本轮花过　□ 已闪避　□ 已延后');
- line('回合','□ 走一区　□ 额外移动　□ 做一个动作。冲刺另走一区花 1，爬、游、滑每段另付 1 或 2。');
- line('闪避','直接受击前花 2，本次减伤 2，每轮一次，仍附着。冻结、倒地、背人时不能用。');
- line('恢复','回气占动作，回 2。整轮未耗体且清醒，轮末回 1。安全喘息回满。');
+ line('回合','□ 走一区　□ 额外移动　□ 做一个动作。冲刺花 1 体力多走一区。攀爬、游泳、滑翔每段另花 1 体力，极险段另花 2。');
+ line('闪避','遭敌人直接攻击，结算元素前花 2 体力，本次减伤 2，每轮限一次。附着照常。冻结、倒地、背人时不能用。');
+ line('恢复','回气占动作，恢复 2 体力。整轮没花体力且清醒，轮末恢复 1 体力。安全喘息回满体力。');
  line('本场','□ 应变已用　'+(four?'□ 四件套已用　':'')+'□ 已吃恢复或复苏料理');
  line('普攻','任意 1，能量 +1。'+type+'，'+normal[1]+'，打 '+(2+boost.normal)+' 物理。'+(type==='法器'?'用本色或万能骰时可改打'+element+'，主目标 '+hitText(1,boost.normal,element)+'，照常附着或反应。':normal[2]));
  line('重击','任意 1，体力 −1，打 '+(3+boost.heavy)+' 物理，沿用武器特性，无基础充能。');

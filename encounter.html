@@ -35,37 +35,43 @@ small,.hint,#count{font-size:13px;color:#516b62}#count{margin:7px 0 0}
 main{padding:12px}section,.box{padding:12px}#filters{top:-12px}.entry{padding:13px}#budget{gap:7px}.stat{padding:9px}#list .row{padding:9px 0}#filters select{padding:6px 3px}}
 @media(max-width:510px){section{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.stat b{font-size:20px}h1 small{display:block;margin:0}.track input{font-size:14px}.bar button{font-size:13px}}
 @media print{@page{size:A4;margin:13mm}header,section,#source,button,#help,#quick,.hint{display:none!important}body,main,#mainCols,.entry,.box{display:block;background:white;border-radius:0;margin:0;padding:0;font-size:10pt}#mainCols .box,.entry{padding:10px;margin:9px 0;break-inside:avoid}#budget{margin:5px 0}.stat{padding:3px}.track{grid-template-columns:90px 70px 1fr}input{padding:3px!important}.entry.defeat{background:white}#dest{width:100%}}
+.guide{font-size:14px;line-height:1.7;color:#35544e;margin-bottom:14px}.guide strong{color:#184e43}
+#soloBox select{width:100%;min-width:0}#soloBox{margin:10px 0}
+#help p{line-height:1.7}
+@media print{.guide,#soloBox{display:none!important}}
 </style></head><body>
-<header><h1>遭遇工坊<small>原神桌上剧团　/　v0.16</small></h1><div><a href="index.html#monsters1" target="_blank" rel="noopener">查魔物规则 ↗</a><a href="index.html#monsters5" target="_blank" rel="noopener">查难度算法 ↗</a><a href="weekly.html">周本场记 ↗</a></div></header>
+<header><h1>遭遇工坊<small>原神桌上剧团　/　v0.17</small></h1><div><a href="index.html#monsters1" target="_blank" rel="noopener">查魔物规则 ↗</a><a href="index.html#monsters5" target="_blank" rel="noopener">查难度算法 ↗</a><a href="weekly.html" target="_blank" rel="noopener">周本场记 ↗</a></div></header>
 <main>
+<div class="guide"><strong>备团时</strong>　先选预设或自行添加魔物，再改人数、等级和难度。载入预设会替换阵容和战况。<br><strong>开战后</strong>　手动更新生命、甲层与位置，按「下一招」轮换招式。刷新页面前请导出场记。</div>
 <section>
-<label>载入遭遇（会替换当前阵容）<select id="preset"></select></label>
+<label>预设遭遇 · 载入会替换阵容<select id="preset"></select></label>
 <label>队伍人数<select id="people"></select></label>
 <label>小队等级<select id="level"></select></label>
 <label>目标难度<select id="diff"></select></label>
-<label>稳定合击<select id="combo"><option value="0">无</option><option value="2">预留 2 点</option></select></label>
-<label>每轮地形伤害<input type="number" id="terrain" min="0" max="99" value="0"></label>
+<label>稳定触发反应<select id="combo"><option value="0">无</option><option value="2">峰值加 2</option></select></label>
+<label>地形伤害 · 每轮全队合计<input type="number" id="terrain" min="0" max="99" value="0"></label>
 </section>
 <div id="mainCols">
 <div id="source" class="box"><div id="filters"><div class="bar"><h2>魔物志</h2><a href="#dest" id="quick">看阵容 ↓</a><button id="clear">清除筛选</button></div>
 <input id="q" type="search" placeholder="搜编号、名字或机制，如 侵蚀" aria-label="搜索魔物">
-<div class="bar"><select id="kind" aria-label="类型"></select><select id="group" aria-label="族群"></select><select id="element" aria-label="抗性"></select></div>
+<div class="bar"><select id="kind" aria-label="类型"></select><select id="group" aria-label="族群"></select><select id="element" aria-label="按抗性栏筛选"></select></div>
 <p id="count"></p></div><div id="list"></div></div>
 <div id="dest">
 <div class="box">
-<div class="bar"><h2 id="battleName"></h2><div><button id="save">导出 .md</button> <button class="primary" id="print">打印场记</button></div></div>
+<div class="bar"><h2 id="battleName"></h2><div><button id="save">导出场记 .md</button> <button class="primary" id="print">打印场记</button></div></div>
 <p class="hint" id="meta"></p><div id="budget"></div><p id="warn" role="status"></p><p id="hint"></p>
 <div id="soloBox" hidden>
-<label>单体世界首领 · 高星队伍备选
-<select id="solo"><option value="0">照常 · 保留装备优势</option><option value="1">半队 4★ 以上武器配四件套 · 加人数</option><option value="2">半队 5★ 武器配四件套 · 加两倍人数</option></select></label>
-<p class="hint">只在常规档、无限时的单体战前选用。两项须同一人满足，半队向上取整。开战后沿用原选择。</p>
+<label>单体世界首领 · 可选生命调整
+<select id="solo"><option value="0">照常 · 不额外加生命</option><option value="1">4★ 以上武器配四件套 · 每名队员加 1</option><option value="2">5★ 武器配四件套 · 每名队员加 2</option></select></label>
+<p class="hint">需要至少半数队员同时满足武器与套装要求，人数向上取整。选定后按全队人数给首领加生命。只在常规难度、没有限时和护卫时使用，开战后保持不变。</p>
 </div>
-<details id="help"><summary>怎么看预算、破甲和招式</summary>
-<p>群战用生命与甲估算耐久。首领按人数、等级和难度重算生命，扣除护卫耐久。峰值按全体在场时的基础直伤相加，反应和陷阱要另填。换了配置后，请复核最快两人的实际集火。预算不随扣血下降。</p>
-<p>贴为同区，近为 0～1 区，射为 1～2 区，远为 0～2 区。×2 指同区两个不同目标。首领第一招后标一处预告区，第二招前可以破招，第三招后循环。跳过或被打断也点下一招。</p>
-<p>按每种伤害分别算，抗减 1，弱加 1，免归零。甲未克制则合计减 2，命中克制色拆一层且本次不减，同区操作也能拆。木／冰怕火，火怕水，水怕草冰雷，雷怕冰火草，岩怕钝击、岩或超载。</p>
-<p>改队伍条件会保留已损生命。新增或移除护卫也会重算首领上限。下方记录按实际战况手动填，复原会清空战况。刷新页面前请导出。</p></details>
-<div class="bar"><small>按速度降序，同速玩家先</small><button id="reset">复原战况</button></div>
+<details id="help"><summary>怎样读预算、射程与甲层？</summary>
+<p><strong>群战耐久</strong>　合计敌人的生命，每层计入预算的甲另算 2 点。世界首领按人数、等级与难度换算生命，再扣除护卫耐久。</p>
+<p><strong>伤害峰值</strong>　所有敌人各用最强一招时，全队可能受到的基础直伤总和。稳定合击和地形伤害按上方输入另计。预算不会随扣血减少。还要检查最快两名敌人能否连续击倒同一个人。</p>
+<p><strong>射程</strong>　贴为同区，近为距离 0～1，射为 1～2，远为 0～2。×2 表示同一区域内至多两个不同目标，每人承受一次伤害。世界首领第一招后预告区域，第二招前可以破招，第三招后循环。落空或被打断也点「下一招」。</p>
+<p><strong>抗性和甲</strong>　每种伤害只查一次。抗减 1，弱加 1，免归零。有甲时，若克制就拆一层且本次不减伤，否则合计减 2。同区也可以花一个动作拆甲。木甲和冰甲怕火，火甲怕水，水甲怕草、冰、雷，雷甲怕冰、火、草，岩甲怕钝击、岩或超载。</p>
+<p><strong>改动阵容</strong>　调整队伍条件时保留已损生命。增减护卫会改变首领的生命上限。「复原战况」会重置生命、甲层、招式和笔记，保留阵容。</p></details>
+<div class="bar"><small>按速度从高到低行动，同速玩家先</small><button id="reset">复原战况</button></div>
 </div>
 <div id="roster"></div>
 </div>
@@ -81,14 +87,14 @@ const seqs=(start,end)=>Array.from({length:end-start+1},(_,i)=>[start+i,String(s
 options('preset',[['','自选 · 清空阵容'],...R.map(r=>[r.num,r.num+' '+r.name])]);
 options('people',seqs(3,5));options('level',seqs(1,10));options('diff',['轻松','常规','危险'].map(x=>[x,x]));
 options('kind',[['','全类型'],['普','普通'],['精','精英'],['首','世界首领']]);
-options('element',[['','全抗性'],['常','常规'],...Array.from('火水冰雷风岩草物',k=>[k,k==='物'?'物理':k])]);
+options('element',[['','全部属性'],['常','无特殊抗性'],...Array.from('火水冰雷风岩草物',k=>[k,k==='物'?'物理':k])]);
 function groups(){
  const all=Object.values(C).filter(r=>r.id.startsWith(val('kind')));
  options('group',[['','全族群'],...Array.from(new Set(all.map(r=>r.g))).map(x=>[x,x])])
 }
 function moves(el,r,n){
  const block=append(el,'div','','moves');
- r.skill.split('／').forEach((s,i)=>append(block,'div',(i+1)+'　'+s,i===n?'active':''));
+ r.skill.split('／').forEach((s,i)=>append(block,'div',(i===n?'当前 · ':'')+(i+1)+'　'+s,i===n?'active':''));
  append(el,'p',r.hook,'rule')
 }
 function custom(){title='自选遭遇';story='';$('preset').value=''}
@@ -152,8 +158,8 @@ function render(){
  const extraHp=p*Number(val('solo')),hp=baseHp+extraHp;
  const b=$('budget');b.replaceChildren();
  function stat(label,text,bad){const d=append(b,'div','',bad?'stat warn':'stat');append(d,'span',label);append(d,'b',text)}
- stat(boss?'首领生命 · 下限 '+6*p:'耐久用量 / 上限',boss?(hp>0?String(hp):'请撤护卫'):sum+' / '+cap,high);
- stat('峰值用量 / 上限',hit+' / '+ceiling,hit>ceiling);
+ stat(boss?'首领生命 · 下限 '+6*p:'耐久 / 上限',boss?(hp>0?String(hp):'请撤护卫'):sum+' / '+cap,high);
+ stat('伤害峰值 / 上限',hit+' / '+ceiling,hit>ceiling);
  const msg=[];
  if(high)msg.push(boss?'护卫占用过多，请撤护卫。':'耐久超出 '+(sum-cap)+'，可减少敌人或安排休整。');
  if(hit>ceiling)msg.push('伤害峰值超出 '+(hit-ceiling)+'，先减少同时出手的敌人。');
@@ -162,7 +168,7 @@ function render(){
  if(!msg.length&&team.length)msg.push('两项预算均在范围内。仍需检查集火、反应与队伍能否处理免疫。');
  if(!boss&&sum>0&&sum<cap*.75)msg.push('耐久不足上限的四分之三，适合短战。');
  $('battleName').textContent=title;
- $('meta').textContent=p+' 人　·　'+l+' 级　·　'+val('diff')+'　·　'+team.length+' 个顺序位　·　合击与地形 +'+extra;
+ $('meta').textContent=p+' 人　·　'+l+' 级　·　'+val('diff')+'　·　'+team.length+' 个顺序位　·　合击与地形计入峰值 +'+extra;
  $('warn').textContent=msg.join(' ');$('warn').style.color=high||hit>ceiling?'#963d24':'#235849';
  $('hint').textContent=(story?story+'　':'')+(extraHp?'高星队伍调整，首领生命 '+baseHp+' + '+extraHp+' = '+hp+'。':boss?'已从首领生命扣除护卫耐久 '+sum+'。':'');
  report=$('meta').textContent+'\n\n'+(boss?'首领生命 '+hp+'，护卫耐久 '+sum:'耐久 '+sum+'/'+cap)+'　峰值 '+hit+'/'+ceiling+'\n\n'+msg.join(' ')+'\n\n'+$('hint').textContent;
