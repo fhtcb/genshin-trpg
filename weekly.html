@@ -48,7 +48,7 @@ textarea{resize:vertical;width:100%;display:block;margin-top:8px}input[type=chec
 @media print{body{background:#fff;color:#111;font:10.5pt/1.45 system-ui}button,header,.controls,.tools,.chips,#focus,#track,.screen,textarea{display:none!important}#full{display:block;white-space:pre-wrap}article,.banner,main,.layout{display:block;color:inherit;background:white;margin:0;padding:0;border:none;box-shadow:none}
 .banner :is(.tag,.eyebrow),.eyebrow{color:#333}article,.row,blockquote{break-inside:avoid;margin-bottom:8px}h2{font-size:16pt}.row{padding:6px 0}.band,blockquote{margin:5px 0;padding:5px 10px}.reward{margin:4px 0}}
 </style></head><body>
-<header><div><h1>周本场记<small>原神桌上剧团　/　v0.11</small></h1>
+<header><div><h1>周本场记<small>原神桌上剧团　/　v0.12</small></h1>
 <nav><a href="index.html#weekly1" target="_blank" rel="noopener">换幕与考验 ↗</a><a href="index.html#weekly2" target="_blank" rel="noopener">奖励表 ↗</a><a href="encounter.html">遭遇工坊 ↗</a></nav></div></header>
 <main>
 <div class="controls">
@@ -106,7 +106,7 @@ const hp=k=>k?state.p*Math.max(3,k+state.d-Number(state.short))+state.l-1:0;
 BOOK.forEach((e,i)=>$('choice').add(new Option(e.id+'　'+e.boss,i)));
 for(let p=3;p<=5;p++)$('people').add(new Option(p+' 人',p));
 $('people').value='4';
-for(let l=1;l<=6;l++)$('lv').add(new Option(l+' 级',l));
+for(let l=1;l<=10;l++)$('lv').add(new Option(l+' 级',l));
 function change(fn){
   records.push(JSON.stringify(state));if(records.length>80) records.shift();
   dirty=true;fn();draw()
@@ -114,7 +114,7 @@ function change(fn){
 function start(){
  if(dirty&&!confirm('开新场会清空当前记录和领取勾选，继续吗？'))return;
  const l=+$('lv').value;
- state={short:$('short').checked,id:+$('choice').value,p:+$('people').value,l,d:$('tier').value==='a'?Math.floor((l-1)/2)-1:+$('tier').value,
+ state={short:$('short').checked,id:+$('choice').value,p:+$('people').value,l,d:$('tier').value==='a'?Math.min(1,Math.floor((l-1)/2)-1):+$('tier').value,
  i:0,r:1,due:0,turn:0,done:false,repeat:false,seen:false};
  state.bars=card().stages.map(stage=>{
     let n=hp(stage.k);return !n?[]:stage.name==='双棋'?[Math.ceil(n/2),Math.floor(n/2)]:[n]
