@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="zh-CN"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>原神桌上剧团 · 跑团规则书 v0.15</title>
+<title>原神桌上剧团 · 跑团规则书 v0.16</title>
 <style>
 :root{--ink:#203537;--teal:#146254;--sep:#d8d8ca;--gold:#965d24;--bg:#fbfaf5;--pane:#153c39;--line:#ebede4;--hint:#586b60;color-scheme:light}
 *{box-sizing:border-box}html{scroll-padding-top:78px}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.88 "Microsoft YaHei UI","Noto Sans SC",sans-serif}a{color:var(--teal);text-decoration:underline;text-underline-offset:.22em;text-decoration-thickness:1px}a:hover{color:var(--gold)}
@@ -19,6 +19,9 @@ blockquote{margin:14px 0;padding:13px 18px;border-left:3px solid #bc8d52;color:v
 .scroll{overflow:auto;margin:18px 0 22px;border:1px solid var(--sep);border-radius:8px}table{border-collapse:collapse;width:100%;font-size:14px;line-height:1.68;font-variant-numeric:tabular-nums}th,td{text-align:left;padding:10px 12px;vertical-align:top;border-bottom:1px solid var(--sep);min-width:4.1em}td:first-child{font-weight:600;min-width:6em}td:not(:last-child){border-right:1px solid var(--sep)}tr:last-child td{border-bottom:none}tbody tr:nth-child(even){background:var(--line)}th{background:var(--pane);color:#fff;font-weight:600}code{font: .93em Consolas,monospace;color:var(--gold);white-space:pre-wrap;overflow-wrap:anywhere}mark{background:#ffe1a0;color:#30240d}#empty{text-align:center;padding:10vh 0}button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid #bd873b;outline-offset:2px}
 @media screen{html,body{height:100%;overflow:hidden;scroll-padding-top:0}.shell{height:100vh;height:100dvh;overflow-y:scroll;scrollbar-gutter:stable;scroll-padding-top:62px}}
 @media(max-width:920px){.shell{margin-left:0}aside{display:none;top:60px;height:calc(100dvh - 60px);width:min(87vw,360px);box-shadow:0 10px 50px #0016}body.open aside{display:block}#menu{display:inline-block}header{padding:10px 12px;gap:6px}button{padding:0 8px}#stat{display:none}body{font-size:15px}section{padding-top:24px}.scroll table{min-width:0;line-height:1.58;font-size:13px}.scroll td,.scroll th{min-width:2em;padding:7px 6px}.scroll td:first-child{min-width:4.6em}.scroll table:has(th:nth-child(6)){min-width:580px}.scroll table:has(th:nth-child(9)){min-width:0}.scroll table:has(th:nth-child(9)) :is(td,th){min-width:1.6em;padding:6px 3px;text-align:center}.scroll table:has(th:nth-child(9)) :is(td,th):first-child{min-width:2.8em}#cards1 table:not(:has(th:nth-child(5))) :is(td,th):nth-child(2){min-width:5.4em}#cards1 table:not(:has(th:nth-child(5))) :is(td,th):nth-child(3){min-width:3.3em}}
+#cards2 table:has(th:nth-child(6)) :is(td,th),#rules3 table:has(th:nth-child(7)) :is(td,th){white-space:nowrap;text-align:center}
+@media screen and (max-width:920px){#cards2 table:has(th:nth-child(6)),#rules3 table:has(th:nth-child(7)){min-width:0}
+#cards2 table:has(th:nth-child(6)) :is(td,th),#rules3 table:has(th:nth-child(7)) :is(td,th){min-width:0;padding:7px 5px;font-size:12px}}
 @media(max-width:480px){#whole{display:none}input{padding:0 6px}}
 @media screen{
 @media screen{.marketTable th:nth-child(3),#relics2 .marketTable :is(th,td):nth-child(4){white-space:nowrap}#relics2 .marketTable td:nth-child(2){min-width:7.5em}}
@@ -80,7 +83,7 @@ h1,h2{font-size:18pt;margin-bottom:9pt}h3{margin:13pt 0 4pt;font-size:12pt}h1,h2
 :is(#monsters2,#monsters3,#monsters4) :is(td,th):last-child{width:35%}}
 </style></head>
 <body>
-<aside id="drawer"><div class="logo"><span>✧</span> 原神桌上剧团</div><div class="small">跑团规则书　/　v0.15</div><a class="atelier" href="character.html">打开角色工坊 ↗</a><a class="atelier" href="encounter.html">打开遭遇工坊 ↗</a><a class="atelier" href="weekly.html">打开周本场记 ↗</a><nav><div class="navgroup"><p>规则正文</p>
+<aside id="drawer"><div class="logo"><span>✧</span> 原神桌上剧团</div><div class="small">跑团规则书　/　v0.16</div><a class="atelier" href="character.html">打开角色工坊 ↗</a><a class="atelier" href="encounter.html">打开遭遇工坊 ↗</a><a class="atelier" href="weekly.html">打开周本场记 ↗</a><nav><div class="navgroup"><p>规则正文</p>
 <a href="#rules">卷首与分册</a>
 <a href="#rules1">00　第一次开团</a>
 <a href="#rules2">01　从愿望开始建卡</a>
@@ -239,12 +242,12 @@ h1,h2{font-size:18pt;margin-bottom:9pt}h3{margin:13pt 0 4pt;font-size:12pt}h1,h2
 </div></nav></aside>
 <div class="shell">
 <header><button id="menu" aria-expanded="false" aria-controls="drawer">目录</button><input id="search" type="search" autocomplete="off" aria-label="搜索整本规则书" placeholder="搜索全书，例如 火甲、精28、闪避"><span id="stat" aria-live="polite"></span><button id="one">打印本节</button><button id="whole">打印全书</button></header>
-<main><p id="empty" hidden>没有匹配的章节，试试更短的词。</p><section id="rules"><div class="kicker">规则正文 <em>◆</em> 01 / 00</div><h1>原神桌上剧团 · 跑团规则书</h1><blockquote><strong>v0.15　装备与摩拉版</strong>　｜　1 名主持人（GM），3～5 名玩家　｜　以四人小队为例</blockquote>
+<main><p id="empty" hidden>没有匹配的章节，试试更短的词。</p><section id="rules"><div class="kicker">规则正文 <em>◆</em> 01 / 00</div><h1>原神桌上剧团 · 跑团规则书</h1><blockquote><strong>v0.16　装备星级版</strong>　｜　1 名主持人（GM），3～5 名玩家　｜　以四人小队为例</blockquote>
 <p>「我先放下弓。你看，绞盘的锁已经开了。」渡船上的灯一明一灭。火系剑士却在看队友刚刚挂上的那一层水。再来一箭，还是把机会让给她？</p>
 <p>这是一本以神之眼、元素配合和共同冒险为主题的非官方桌面角色扮演规则书。你们可以接下委托、探查遗迹、和守卫讨价还价，也可以把一枚水标记留给两位同伴接力。玩家控制自己的冒险者，GM 扮演其余人物，描述环境，公开风险，裁定行动。</p>
 <p><strong>第一笔摩拉怎么花。</strong> 开局领齐装备，另有 1000 摩拉。留作补给、把武器交给铁匠升品，或攒钱去工坊订一件奇物，都可在<a href="#relics">图鉴第 9 节</a>查到价格。第 02 章有五档速查。</p>
 <p><strong>从第一场开始，职业就有用。</strong> 1 级抄一条<a href="#classes">主职业常驻</a>，3 级再从<a href="#subclasses">七国子职</a>选一种师承，抄第二条。比如千岩盾卫普攻护队友，举盾保护别人时也护住自己。两条常驻跟着行动反复生效。每战一次的应变可以留给险情。</p>
-<p><a href="#arts">战技与爆发工坊</a>可从 22 个主式、48 项技法和 28 张示范卡中改写技能。设计点只在建卡时计算，角色仍带一技一爆。<a href="#lineages">种族与特殊血统</a>的 72 个来历选项涵盖常人训练、各地族群、血脉、造物和传承。每人记一项日常天赋和一项战时本领。35 处成长地与 35 种背景、70 种专门经验可跨国组合。角色凭经历认出线索，凭行当处理难题。已有角色的熟练、面板和应变次数不用重算。普通敌人读一招，精英轮换两招，世界首领提前预告大招。公共骰池、应变和每回合动作数不随等级增加。原作物品沿用名称与代表性用途，规则数值、奖励情节和职业本领均为本团改编。三份早期讨论稿仅作设计记录。</p></section>
+<p><a href="#arts">战技与爆发工坊</a>可从 22 个主式、48 项技法和 28 张示范卡中改写技能。设计点只在建卡时计算，角色仍带一技一爆。<a href="#lineages">种族与特殊血统</a>的 72 个来历选项涵盖常人训练、各地族群、血脉、造物和传承。每人记一项日常天赋和一项战时本领。35 处成长地与 35 种背景、70 种专门经验可跨国组合。角色凭经历认出线索，凭行当处理难题。已有角色沿用熟练和应变次数，换上高星武器或套装后按第 02 章更新面板。普通敌人读一招，精英轮换两招，世界首领提前预告大招。公共骰池、应变和每回合动作数不随等级增加。原作物品沿用名称与代表性用途，规则数值、奖励情节和职业本领均为本团改编。三份早期讨论稿仅作设计记录。</p></section>
 <section id="rules1"><div class="kicker">规则正文 <em>◆</em> 01 / 01</div><h2>00　第一次开团</h2><div class="scroll"><table><thead>
 <tr><th>谁在读</th><th>从哪里开始</th></tr>
 </thead><tbody>
@@ -335,9 +338,10 @@ h1,h2{font-size:18pt;margin-bottom:9pt}h3{margin:13pt 0 4pt;font-size:12pt}h1,h2
 <tr><td>4★ 名作</td><td>珍稀</td><td>8000，查图鉴的订购或估值</td><td>倾向按名武卡，获得特技选项</td></tr>
 <tr><td>5★ 传世</td><td>传说</td><td>16000 估值</td><td>获得名武特技选项，可凭传承查一条相关公开史实</td></tr>
 </tbody></table></div>
-<p><strong>整备。</strong> 普通武器同种升品只补差价，1★ 到 2★ 花 1000，2★ 到 3★ 花 2000，最高 3★。名武按编号取得，不能补差越级。圣遗物两件套整张 2000，个人任务完成后换四件估值，不加购。奇物与补给逐件计价。换倾向要重抄面板，星级本身不改变伤害、双暴、精通、费用和次数。剧情中把武器换个名字也不会改变品级。</p>
+<p><strong>整备。</strong> 普通武器同种升品只补差价，1★ 到 2★ 花 1000，2★ 到 3★ 花 2000，最高 3★。名武按编号取得，不能补差越级。圣遗物两件套整张 2000，个人任务完成后换四件估值，不加购。奇物与补给逐件计价。换倾向或星级要重抄面板。剧情中把武器换个名字也不会改变品级。</p>
 <p><strong>交易。</strong> 现货到店买，订购在下次安全整备交货付款，4★ 需引荐。估值只供比较，非卖品无售价。赠品、借物、剧情物、消耗品不可回售。卖出完好且自购的可交易 1～3★ 武器、两件套和耐用奇物，交回原卡，取标价的一半。见<a href="#relics">图鉴第 9 节</a>。</p>
-<h3>1. 查一行，直接抄</h3>
+<h3>1. 起始角色直接抄一行</h3>
+<p>下面是 <strong>1★ 武器配 2★ 两件套</strong>。换过装备的角色可直接查<a href="#cards">速查二的完整面板</a>。只在整备时算一次，战斗时读最终数字。</p>
 <div class="scroll"><table><thead>
 <tr><th>武器</th><th>圣遗物</th><th>暴击门槛</th><th>暴击伤害</th><th>元素精通</th><th>适合谁</th></tr>
 </thead><tbody>
@@ -347,9 +351,37 @@ h1,h2{font-size:18pt;margin-bottom:9pt}h3{margin:13pt 0 4pt;font-size:12pt}h1,h2
 <tr><td>猛攻型</td><td>精通套</td><td>19+（10%）</td><td>+2</td><td>1</td><td>经常接反应，愿意用暴击频率换单次伤害</td></tr>
 </tbody></table></div>
 <p><strong>角色卡示例</strong>　火系剑士｜渡鸦短剑（精准）｜雨庭花匠（精通）｜暴击 17+　暴伤 +1　精通 1</p>
-<p>数值的来源很简单。精准型武器自带 17+、暴伤 +1，猛攻型自带 19+、暴伤 +2。双暴套让暴击门槛降低 2、暴伤增加 1。精通套给 1 点精通。面板已包含两件套加值，四件套不再提高这三个数字。</p>
+<p>数值的来源很简单。精准型武器自带 17+、暴伤 +1，猛攻型自带 19+、暴伤 +2。双暴套让暴击门槛降低 2、暴伤增加 1。精通套给 1 点精通。这是起始面板的来源。</p>
+<h3>换装时，先抄伤害，再抄暴击与精通</h3>
+<p><strong>第一步，查武器。</strong> 只抄当前行。粗体是这一星新提高的伤害。2★ 起，暴击门槛比起始面板低 1。3★ 先加强重击与爆发，4★ 再加强普通攻击，5★ 最后加强战技。星级不改费用、射程、体力和充能。</p>
+<div class="scroll"><table><thead>
+<tr><th>武器</th><th>暴击门槛</th><th>物理普攻</th><th>重击</th><th>法器元素普攻</th><th>通用战技</th><th>通用爆发</th></tr>
+</thead><tbody>
+<tr><td>1★</td><td>原值</td><td>2</td><td>3</td><td>1</td><td>3</td><td>6</td></tr>
+<tr><td>2★</td><td>降 1</td><td>2</td><td>3</td><td>1</td><td>3</td><td>6</td></tr>
+<tr><td>3★</td><td>降 1</td><td>2</td><td><strong>4</strong></td><td>1</td><td>3</td><td><strong>7</strong></td></tr>
+<tr><td>4★</td><td>降 1</td><td><strong>3</strong></td><td>4</td><td><strong>2</strong></td><td>3</td><td>7</td></tr>
+<tr><td>5★</td><td>降 1</td><td>3</td><td>4</td><td>2</td><td><strong>4</strong></td><td>7</td></tr>
+</tbody></table></div>
+<p><strong>第二步，查套装。</strong> 从上面的起始组合出发，应用武器和套装各自这一行的调整。每降 1 点门槛，暴击率提高 5 个百分点。暴伤和精通仍是固定点数。若已从速查二抄了最终值，就跳过调整。</p>
+<div class="scroll"><table><thead>
+<tr><th>当前套装</th><th>双暴套对起始面板的调整</th><th>精通套对起始面板的调整</th></tr>
+</thead><tbody>
+<tr><td>2★ 两件</td><td>不变</td><td>不变</td></tr>
+<tr><td>4★ 四件</td><td>暴伤再加 1</td><td>精通提高到 2</td></tr>
+<tr><td>5★ 四件</td><td>暴伤再加 1，门槛再降 1</td><td>精通提高到 2，门槛再降 1</td></tr>
+</tbody></table></div>
+<p>四套常用套装、战狂和教官完成后是 4★，图鉴 A01～A18 完成后是 5★。两件套一律 2★，不按未来四件套的星级提前领数值。<strong>按整套查一行</strong>，不用加总各部位。奇物、补给和剧情物只用卡面效果。</p>
+<p><strong>第三步，抄主目标的三种伤害。</strong> 按「通常／反向／正向」记。拿到 5★ 武器，通用战技就从 <strong>3／5／6</strong> 换成 <strong>4／6／7</strong>。3★ 起，通用爆发从 <strong>6／9／12</strong> 换成 <strong>7／10／13</strong>。没有对应反应的元素只写第一格。以下是所有招式通用的抄卡算法。</p>
+<ul>
+<li>先按招式原文算增幅。武器强化到的那类攻击，给主目标的三个结果<strong>各写高 1 点</strong>。战斗时只读一格，已经含武器，不再加 1。例，火爆发原值 6，打冰读 13。星级的这 1 点不会翻倍。</li>
+<li>招式库和自创技能也按动作类别查。3★ 起强化重击和爆发，4★ 起还强化非重击普攻，5★ 再强化战技。重击只算一次。法器转色、附魔、变换架势先用改写后的原值，再查出手者的武器。</li>
+<li>只强化自己主动攻击时主目标的第一笔正数直伤，与该段同属性，一起查抗性、甲与盾。多段或群攻总共一次。折返先分伤，转出的波及、次目标、追击、反应额外伤害、轮末跳伤、治疗与盾都不加。纯辅助不能凭星级打出伤害。</li>
+</ul>
+<p><strong>换装例。</strong> 火系剑士从精准 1★ 和双暴两件换成「磐岩结绿」与「角斗士的终幕礼」四件。暴击从 15+（30%）变为 13+（40%），暴伤从 +2 变为 +3。对水②用通用战技，掷出 14，原本打 5，现在读反向 6 并加暴伤 3，共 9，仍余水①。若改戴「炽烈的炎之魔女」四件，面板改为 15+、+1、精通 2。同样掷出 14 没暴击，仍打 6 + 2 = 8。</p>
+<p><strong>旧卡升级。</strong> 保留原有库存、价格、解锁和消耗记录。按现有星级重抄伤害、门槛、暴伤和精通。未标星的普通武器按 1★，名武按编号查。</p>
 <h3>2. 普攻看武器，战技与爆发看技能卡</h3>
-<p>每种武器都有精准型和猛攻型。双手剑也可以走精准，弓也可以走猛攻。武器的种类只改变普攻，战技和爆发仍按技能卡处理。</p>
+<p>以下是招式原值，主目标的最终伤害用上表。每种武器都有精准型和猛攻型。双手剑也可以走精准，弓也可以走猛攻。武器的种类只改变普攻，战技和爆发仍按技能卡处理。</p>
 <div class="scroll"><table><thead>
 <tr><th>武器</th><th>普攻射程</th><th>一条规则</th></tr>
 </thead><tbody>
@@ -359,10 +391,10 @@ h1,h2{font-size:18pt;margin-bottom:9pt}h3{margin:13pt 0 4pt;font-size:12pt}h1,h2
 <tr><td>弓</td><td>距离一或两条连线</td><td>可以越过一个区域射击可见目标，不能普攻同区目标。</td></tr>
 <tr><td>法器</td><td>同区或相邻</td><td>若用本色或万能骰支付普攻，可将 2 点物理伤害改为 1 点神之眼元素伤害，正常附着或触发反应。</td></tr>
 </tbody></table></div>
-<p>普攻通常花任意 1 枚，造成 2 点物理伤害并充能 1。武器只改变表中写出的部分。法器的两种普攻在付费前选定，元素模式只打 1 点，不能同时造成 2 点物理。弓在同区可先移动再射，也可以改用战技。不论射程，攻击都需要看见目标。剧情中临时丢失武器时，允许同区徒手普攻，花 1 枚打 1 点物理并充能 1。失去武器期间所有攻击失去暴击，精通照常。</p>
-<h3>3. 两件套定数值，四件套给一次选择</h3>
-<p>整套只记一张卡。拿到套装时勾选“两件”，获得组合表中的数值。完成相关委托后勾选“四件”，保留两件套数值，再解锁一条能力。无需分别记录每个部位、随机副词条或强化次数。</p>
-<p>四件套能力统一<strong>每场战斗限一次</strong>，使用后把卡翻面，战斗结束时翻回。数值已经抄在角色卡上，翻面不会失去两件套效果。</p>
+<p>普攻通常花任意 1 枚，造成 2 点物理伤害并充能 1。武器只改变表中写出的部分。法器的两种普攻在付费前选定，元素模式原值 1 点，与物理模式二选一。弓在同区可先移动再射，也可以改用战技。不论射程，攻击都需要看见目标。剧情中临时丢失武器时，允许同区徒手普攻，花 1 枚打 1 点物理并充能 1。失去武器期间所有攻击失去暴击与武器的星级强化，精通照常。</p>
+<h3>3. 两件套定倾向，四件套升级面板并解锁能力</h3>
+<p>整套只记一张卡。拿到套装时勾选“两件”，获得组合表中的数值。完成相关委托后勾选“四件”，重抄新面板，解锁一条能力。无需分别记录每个部位、随机副词条或强化次数。</p>
+<p>四件套能力统一<strong>每场战斗限一次</strong>，使用后把卡翻面，战斗结束时翻回。数值已经抄在角色卡上，翻面不会降低星级、暴伤或精通，也不会改变常驻门槛。</p>
 <div class="scroll"><table><thead>
 <tr><th>圣遗物套装</th><th>两件套</th><th>四件套能力</th></tr>
 </thead><tbody>
@@ -373,7 +405,7 @@ h1,h2{font-size:18pt;margin-bottom:9pt}h3{margin:13pt 0 4pt;font-size:12pt}h1,h2
 </tbody></table></div>
 <p>使用能力无需额外动作，必须本人清醒。渡口巡卫在扣盾前声明。雨庭花匠把选中的普通①临时拿在手中，其他标记处理完原样放回。灯市乐师指定另一位队友的元素，不能变成万能。多件能力同时触发时，按当轮顺序逐件决定是否使用。</p>
 <h3>4. 选装的判断</h3>
-<p>自己经常先挂元素，优先双暴。平均五次攻击中有三次以上由自己接反应，精通通常更合适。团队打出了五次蒸发，但你五次都在前面挂水，拿到精通加值的是后出手的人。精准与猛攻的长期平均暴击加值相同，短战里一个更常暴击，一个单次更重。</p>
+<p>自己经常先挂元素，优先双暴。平均五次攻击中有三次以上由自己接反应，精通通常更合适。团队打出了五次蒸发，但你五次都在前面挂水，拿到精通加值的是后出手的人。同星同套时，精准比猛攻多 10 个百分点的暴击率，猛攻的单次暴伤多 1。</p>
 <h3>5. 职业常驻与每场一次应变</h3>
 <p><strong>常驻被动不用勾。</strong> 1 级有主职被动，选了子职再多一条。都是本人战斗回合里的固定用法，条件满足就能用。应变或四件套已经用过，两条照常有效。</p>
 <div class="scroll"><table><thead>
@@ -393,7 +425,7 @@ h1,h2{font-size:18pt;margin-bottom:9pt}h3{margin:13pt 0 4pt;font-size:12pt}h1,h2
 <ul>
 <li>四件套的翻面次数独立。<strong>同一人同一动作只能用应变或四件套中的一项。</strong> 不同人可以同时支援。两次独立的动作可分别使用。</li>
 <li>普通补给花一个物品动作并消耗实物，通常不需要应变。进攻、防护料理与炼金药剂只保留一个预备效果。恢复或复苏料理每人每场合计限吃一次。具体时机见<a href="#relics">图鉴</a>。</li>
-<li>装备和补给的固定伤害加值取最高一个，增幅后加入一次。装备和补给的减伤同类取高，降低暴击门槛的效果也取最有利一项。反应、暴伤与精通照常另算。</li>
+<li>武器星级已写入卡片。装备特技和补给的临时固定伤害加值另取最高一个，增幅后加入一次。减伤同类取高。临时降低暴击门槛的效果也只取最有利一项，从最终面板往下降，最低 10+（55%）。反应、暴伤与精通照常另算。</li>
 </ul>
 <p><strong>例</strong>　万民堂外派厨师选圣职者，带着营养袋。第一轮他用「守夜祝祷」救人，已经勾掉本场应变。之后仍可用物品动作喂同伴吃料理，但不能再发动营养袋省去动作。厨师背景让他懂得辨别食材。</p></section>
 <section id="rules4"><div class="kicker">规则正文 <em>◆</em> 01 / 04</div><h2>03　交涉、探索与体力</h2><h3>1. 先问代价，再掷骰</h3>
@@ -530,7 +562,7 @@ h1,h2{font-size:18pt;margin-bottom:9pt}h3{margin:13pt 0 4pt;font-size:12pt}h1,h2
 </ol>
 <p>感电和燃烧按轮末开始时仍在场的标记同时确定，先合计再扣盾和生命。传导不会再次引发传导。若倒地使战斗结束，也先结清已经同时发生的效果。每人只检查自己和自己放置的标记，由 GM 最后确认。</p></section>
 <section id="rules6"><div class="kicker">规则正文 <em>◆</em> 01 / 06</div><h2>05　动作、付费与伤害</h2><h3>1. 选一个动作</h3>
-<p>战技和爆发默认选同区或相邻区域内一名可见目标。卡片写了别的范围就照卡片。普攻用武器射程。已满能量仍可普攻或用战技，超出的能量舍弃。每次动作只结算一次基础充能，纯治疗战技也能充能。名武明确给的额外能量随后结算，上限仍为 2。</p>
+<p>本表写起始值，高星装备按第 02 章抄好的主目标数字结算。战技和爆发默认选同区或相邻区域内一名可见目标。卡片写了别的范围就照卡片。普攻用武器射程。已满能量仍可普攻或用战技，超出的能量舍弃。每次动作只结算一次基础充能，纯治疗战技也能充能。名武明确给的额外能量随后结算，上限仍为 2。</p>
 <div class="scroll"><table><thead>
 <tr><th>动作</th><th>公共骰池支出</th><th>个人能量变化</th><th>起始效果</th></tr>
 </thead><tbody>
@@ -559,7 +591,7 @@ h1,h2{font-size:18pt;margin-bottom:9pt}h3{margin:13pt 0 4pt;font-size:12pt}h1,h2
 <li><strong>查场景。</strong> 立即目标是否达成？战斗是否还在继续？若继续，仍可走完自己剩余的合法移动。回合真正结束再翻过行动牌，轮到下一位。</li>
 </ol>
 <h3>3. 伤害只做一次加法</h3>
-<p><strong>主目标受到的伤害 = 增幅后的直接伤害 + 独立反应伤害 + 暴伤 + 精通 + 适用的物理易伤。</strong> 没发生的项当作 0。反向增幅有小数时向上取整，其他加值在取整后加入。若卡片写“分两段”，只增幅引发反应的那一段。</p>
+<p><strong>主目标受到的伤害 = 卡上直伤（按反应选一格，已含星级） + 独立反应伤害 + 暴伤 + 精通 + 适用的物理易伤与其他加值。</strong> 没发生的项当作 0。反向增幅有小数时向上取整，其他加值在取整后加入。若卡片写“分两段”，只增幅引发反应的那一段。</p>
 <ul>
 <li><strong>暴伤</strong>只给一次，只给主目标。群攻、碎冰、传导、召唤物和草原核均不另掷。治疗、盾值不暴击。</li>
 <li><strong>精通</strong>看本次攻击是否由自己触发至少一次反应。若是，给主目标加精通值一次。若本次产生结晶，改为给其中一面结晶护盾加等量盾值。无论多少段、多少目标，精通总计只加一次。即使仅次目标发生反应，也照此办理。</li>
@@ -571,7 +603,7 @@ h1,h2{font-size:18pt;margin-bottom:9pt}h3{margin:13pt 0 4pt;font-size:12pt}h1,h2
 <p>按总纲算完增幅、暴伤、精通、装备与额外伤害，再按目标、属性各查一次。<strong>抗减 1，弱加 1，免为 0，常不改。</strong> 最低为 0。弱点只加到已有的正数伤害上。免疫只归零该属性的伤害，仍命中、附着并能触发反应。例如 3 雷引爆 4 草时，抗草目标受 3 雷与 3 草。写“底水”的怪物入场挂水①，每个完整动作与轮末结束后，元素位空了才补水①。</p>
 <p><strong>甲独立于盾和元素位。</strong> 每次带甲者被打，命中破甲属性就拆一层，本击不减伤。没打对则这次合计伤害减 2。木甲、冰甲怕火，火甲怕水，水甲怕草冰雷，雷甲怕冰火草，岩甲怕钝击、岩或超载。每个目标每动作最多拆一层，也可在同区花操作动作拆一层。临时盾最后扣。自损、底色和特殊对象详见<a href="#monsters">魔物志第 1 节</a>。</p>
 <h3>4. 六种典型结算</h3>
-<p>例如，猛攻型＋双暴套的火系角色选定带水②的守闸机，花掉一枚火骰和一枚岩骰发动战技，<strong>这时才掷 1d20</strong>。掷出 16，反向蒸发打 5 点。掷出 17，暴击再加 3 点，共 8 点。两种结果都留下水①。</p>
+<p>本节示例均用 1★ 武器和 2★ 套装。猛攻型＋双暴套的火系角色选定带水②的守闸机，花掉一枚火骰和一枚岩骰发动战技，<strong>这时才掷 1d20</strong>。掷出 16，反向蒸发打 5 点。掷出 17，暴击再加 3 点，共 8 点。两种结果都留下水①。</p>
 <div class="scroll"><table><thead>
 <tr><th>已付费的攻击与暴击骰结果</th><th>结算</th><th>结果</th></tr>
 </thead><tbody>
@@ -592,7 +624,7 @@ h1,h2{font-size:18pt;margin-bottom:9pt}h3{margin:13pt 0 4pt;font-size:12pt}h1,h2
 </ol>
 <p><strong>普通元素①就足以打出完整倍率。</strong> 消耗一格时剩下的①通常要在本轮用掉。新挂上的②若没被消耗，轮末只翻到①，下一轮先手还能利用。轮末流程只看第 04 章。</p>
 <h3>2. 蒸发与融化</h3>
-<p>箭头左侧先挂，右侧后打。表里写的是增幅后的直接伤害，<strong>不要再加一遍基础伤害</strong>。</p>
+<p>箭头左侧先挂，右侧后打。下表按招式原值增幅，未含星级。已写好面板的主目标直接读卡，<strong>不要再加一遍基础伤害</strong>。</p>
 <div class="scroll"><table><thead>
 <tr><th>顺序</th><th>反应</th><th>3 点战技打出</th><th>6 点爆发打出</th><th>旧标记</th></tr>
 </thead><tbody>
@@ -601,12 +633,15 @@ h1,h2{font-size:18pt;margin-bottom:9pt}h3{margin:13pt 0 4pt;font-size:12pt}h1,h2
 <tr><td>冰 → 火</td><td>正向融化</td><td>6</td><td>12</td><td>清空</td></tr>
 <tr><td>火 → 冰</td><td>反向融化</td><td>5</td><td>9</td><td>减一格</td></tr>
 </tbody></table></div>
-<p>自创技能把两个数提前写在卡上，正向翻倍，反向加一半，遇到小数向上取整。只放大触发反应的那一击。治疗、额外反应伤害和后续各段照常结算。</p>
+<p>自创技能先看下表。正向翻倍，反向加一半，遇到小数向上取整。只放大触发反应的那一击。治疗、额外反应伤害和后续各段照常结算。</p>
 <div class="scroll"><table><thead>
 <tr><th>基础</th><th>1</th><th>2</th><th>3</th><th>4</th><th>5</th><th>6</th></tr>
 </thead><tbody>
 <tr><td>反向</td><td>2</td><td>3</td><td>5</td><td>6</td><td>8</td><td>9</td></tr>
 <tr><td>正向</td><td>2</td><td>4</td><td>6</td><td>8</td><td>10</td><td>12</td></tr>
+<tr><td>已强化主目标 · 通常</td><td>2</td><td>3</td><td>4</td><td>5</td><td>6</td><td>7</td></tr>
+<tr><td>已强化主目标 · 反向</td><td>3</td><td>4</td><td>6</td><td>7</td><td>9</td><td>10</td></tr>
+<tr><td>已强化主目标 · 正向</td><td>3</td><td>5</td><td>7</td><td>9</td><td>11</td><td>13</td></tr>
 </tbody></table></div>
 <h3>3. 其余组合</h3>
 <p>“＋”表示两种先后都行。只查你们队伍能用到的行。“另受”指追加在技能本身之外。普通附着能碰到的所有组合都在这里或上表，查不到则保留旧标记。</p>
@@ -651,7 +686,7 @@ h1,h2{font-size:18pt;margin-bottom:9pt}h3{margin:13pt 0 4pt;font-size:12pt}h1,h2
 <p><strong>主持人的简记法</strong>　每次行动把一枚硬币正面向上，传递、双反应或催核用掉一次就翻面。只要没有上述冲突，就不用摆这枚硬币。</p></section>
 <section id="rules8"><div class="kicker">规则正文 <em>◆</em> 01 / 08</div><h2>07　七种神之眼与原创招式</h2><p><strong>初次上桌</strong>可以全用通用战技与爆发。想要自己的打法，把通用战技或爆发的效果替换为下表同元素的一项，也可按本章第 3 节自创。书写名字与描述不改变规则。每次出发只带一个战技和一个爆发，战斗中不能临时挑选整列技能。</p>
 <h3>1. 战技库</h3>
-<p>统一花本色 1 ＋ 任意 1，结算后能量 +1。伤害均为自身元素。若写“至多两名”，至少选一名，目标不能重复。</p>
+<p>本章两张技能表均写招式原值。高星武器按第 02 章只强化主目标直伤。战技统一花本色 1 ＋ 任意 1，结算后能量 +1。伤害均为自身元素。若写“至多两名”，至少选一名，目标不能重复。</p>
 <div class="scroll"><table><thead>
 <tr><th>元素</th><th>战技</th><th>完整效果</th></tr>
 </thead><tbody>
@@ -784,7 +819,7 @@ h1,h2{font-size:18pt;margin-bottom:9pt}h3{margin:13pt 0 4pt;font-size:12pt}h1,h2
 <p><strong>桌上复盘</strong>　请每个人指出自己最想保留的那一枚骰。再问一次“如果这次没有暴击，我们还会按原顺序出手吗？”记录查表最多、争论最久的一步，供下次只改一个变量。</p>
 <hr>
 <p>规则组织参考 D&amp;D 五版的《玩家手册 2024》的检定与行动、《城主指南 2024》的交涉、探索、战斗和创建冒险。元素机制参照资料与桌面改写见<a href="#audit">复核附录</a>。人物与委托、敌人及招式示例为本团原创。图鉴中原作名称和用途的出处随各节列出。</p></section>
-<section id="heritage"><div class="kicker">角色志 <em>◆</em> 02 / 00</div><h1>角色志 · 在提瓦特长大的人</h1><blockquote><a href="#rules">规则书 v0.15</a>　·　<a href="#cards">角色卡与预设</a>　·　<a href="#relics">装备与奇物</a>　·　<a href="character.html">打开建卡器</a></blockquote>
+<section id="heritage"><div class="kicker">角色志 <em>◆</em> 02 / 00</div><h1>角色志 · 在提瓦特长大的人</h1><blockquote><a href="#rules">规则书 v0.16</a>　·　<a href="#cards">角色卡与预设</a>　·　<a href="#relics">装备与奇物</a>　·　<a href="character.html">打开建卡器</a></blockquote>
 <p>霄灯放完了，曲舟还在璃月港等船。他看了眼缆绳，伸手拦住要上船的千岩军。绳结是从岸上解的。有人放走了一艘空船，又在岸边演了一场失踪。</p>
 <p>“这个结我见过。那年海灯节，是我教他打的。”</p>
 <p>曲舟什么时候学会了这个绳结？可能是小时候，也可能是上个月才第一次当班。<strong>你只需决定他现在会做什么。</strong> 若还有一位他舍不得放下的人，这趟航行已经有了开头。</p>
@@ -1067,7 +1102,7 @@ h1,h2{font-size:18pt;margin-bottom:9pt}h3{margin:13pt 0 4pt;font-size:12pt}h1,h2
 <h3>把一个愿望变成招式的样子</h3>
 <p>需要把愿望写成不同的实际能力，翻<a href="#arts">战技与爆发工坊</a>。例如从灯塔发信号的人可以选「渡灯引」，给队友留下一次协同追击。水手也能把 C21 和 X08 写成「救生绳」，花战技费用沿通路拉回同伴，再给同区一人 1 盾。冒险家抛索则用应变，费用和会发生的事分别按各自的卡结算。</p>
 <p>同样使用通用水战技，夜泊水手让一道水线缠上缆桩，采珠医师把海雾凝成一颗珍珠，记者让水痕显出一行旧字。三人若都选攻击，仍是本色 1 加任意 1，近处单体 3 水，充能 1。若只带通用水战技，1 级冒险家可以用动作和应变抛索。若想救治，选治疗技能或圣职者本领。战斗中不能靠描述给同一次攻击再加治疗、位移或一次机关操作。</p></section>
-<section id="classes"><div class="kicker">主职业与成长 <em>◆</em> 03 / 00</div><h1>主职业与成长 · 同一门本事，七种活法</h1><blockquote><a href="#rules">规则书 v0.15</a>　·　<a href="#heritage">出身与背景</a>　·　<a href="#lineages">来历与血统</a>　·　<a href="character.html">填写角色卡</a></blockquote>
+<section id="classes"><div class="kicker">主职业与成长 <em>◆</em> 03 / 00</div><h1>主职业与成长 · 同一门本事，七种活法</h1><blockquote><a href="#rules">规则书 v0.16</a>　·　<a href="#heritage">出身与背景</a>　·　<a href="#lineages">来历与血统</a>　·　<a href="character.html">填写角色卡</a></blockquote>
 <p>船沉了。你会先把绳子抛给落水者，守住被人群挤歪的跳板，喊起让所有人一齐用力的号子，还是扑向卡死的绞盘？有人已经在岸边等着，把一块干净的布铺到受伤的人身下。</p>
 <p><strong>选一件你想反复为队友做的事。</strong> 同一个船队可以有五种主职业。所有人都能尝试救人、修东西或安慰他人，主职业决定你在什么地方有可靠的拿手本事。</p>
 <div class="scroll"><table><thead>
@@ -1298,7 +1333,7 @@ h1,h2{font-size:18pt;margin-bottom:9pt}h3{margin:13pt 0 4pt;font-size:12pt}h1,h2
 <li><strong>换子职。</strong> 3 级起，结章后在安全处可以重新拜师，原来的师承故事照旧，规则换成新子职的被动和当前等级的有效行。更换主职业后原子职失效，再从新主职业下选一条。换国、换背景或改称呼不必重选。</li>
 </ol>
 <p><a href="#heritage">回到角色志</a>　·　<a href="#cards">七张预设与空白卡</a>　·　<a href="#arts">设计元素技能</a></p></section>
-<section id="subclasses"><div class="kicker">七国子职 <em>◆</em> 04 / 00</div><h1>七国子职 · 跟谁学的，遇事怎么做</h1><blockquote><a href="#rules">规则书 v0.15</a>　·　<a href="#classes">主职业与成长</a>　·　<a href="#heritage">出身与背景</a>　·　<a href="character.html">打开角色工坊</a></blockquote>
+<section id="subclasses"><div class="kicker">七国子职 <em>◆</em> 04 / 00</div><h1>七国子职 · 跟谁学的，遇事怎么做</h1><blockquote><a href="#rules">规则书 v0.16</a>　·　<a href="#classes">主职业与成长</a>　·　<a href="#heritage">出身与背景</a>　·　<a href="character.html">打开角色工坊</a></blockquote>
 <p>潮水涨过膝盖。曲舟往回望，一名伤员在栈桥那头，两个孩子抓着他的大衣。他会把伤员拉过来，还是带孩子一起渡过急流？<strong>冒险家教会他赶去接应，南十字船队教会他靠舷时给人掩护。</strong> 这两手可以反复用。要抛索拉回伤员，还是带孩子一起渡过急流，才需要选一次应变。</p>
 <p>先找到你的主职业，再找你最想在桌上处理的局面。每个主职业有七条路，分别取材于七国。挑师承时先看常驻那一行，想想上场战斗能用几次。本书使用已有地区、组织、习俗与场所作故事起点，师门分工、职称、考题和本领均为本团创作。表中“师承”也可以是一位见过你出手的前辈。行会录取、官职、宗教身份、血统与古名均须在故事中另行决定。</p>
 <div class="scroll"><table><thead>
@@ -1786,7 +1821,7 @@ h1,h2{font-size:18pt;margin-bottom:9pt}h3{margin:13pt 0 4pt;font-size:12pt}h1,h2
 <li><strong>双相调校师。</strong> 可在明确使用普通能量块的机械装置前替代一枚普通供能。周本里的专属能量、护罩、考验和场景指定钥匙仍按原卡处理。遇到专属考验先说清有没有普通操作检定。没有检定就不能凭优势通过。</li>
 </ul>
 <p><a href="#classes">主职业与成长</a>　·　<a href="#heritage">角色志</a>　·　<a href="#rules">回到总纲</a></p></section>
-<section id="lineages"><div class="kicker">种族与血统 <em>◆</em> 05 / 00</div><h1>种族与特殊血统 · 谁在提瓦特同行</h1><blockquote><a href="#rules">规则总纲 v0.15</a>　·　<a href="#heritage">角色志</a>　·　<a href="character.html">角色工坊</a>　·　<a href="#gm">主持人手册</a></blockquote>
+<section id="lineages"><div class="kicker">种族与血统 <em>◆</em> 05 / 00</div><h1>种族与特殊血统 · 谁在提瓦特同行</h1><blockquote><a href="#rules">规则总纲 v0.16</a>　·　<a href="#heritage">角色志</a>　·　<a href="character.html">角色工坊</a>　·　<a href="#gm">主持人手册</a></blockquote>
 <p>退潮了，渡口只剩一盏倒扣的铜灯。美露莘说灯罩有两层光，里面那一层正轻轻颤动。同行的人类拿出补锅的小锤，敲开卷边。一张被潮气泡软的求救纸条落在他们之间。</p>
 <p>“你早就看见它了？”</p>
 <p>“没有。我以为灯在哭。”</p>
@@ -2006,7 +2041,7 @@ h1,h2{font-size:18pt;margin-bottom:9pt}h3{margin:13pt 0 4pt;font-size:12pt}h1,h2
 <li><strong>等级照旧。</strong> 1～10 级按总纲增加生命、体力、熟练和技能天赋。日常本领在高等级可以带角色认识更复杂的遗迹与更远的地方，边界仍是一个可核对的事实。高阶周本的特殊考验与破甲条件按各自手册执行。</li>
 </ul>
 <p><a href="#rules">回到规则总纲</a>　·　<a href="#heritage">选择出身与背景</a>　·　<a href="character.html">填写角色卡</a></p></section>
-<section id="arts"><div class="kicker">战技与爆发 <em>◆</em> 06 / 00</div><h1>战技与爆发工坊 · 把愿望写成招式</h1><blockquote><a href="#rules">规则总纲 v0.15</a>　·　<a href="character.html">打开角色工坊</a>　·　<a href="#heritage">角色志</a>　·　<a href="#gm">主持人手册</a></blockquote>
+<section id="arts"><div class="kicker">战技与爆发 <em>◆</em> 06 / 00</div><h1>战技与爆发工坊 · 把愿望写成招式</h1><blockquote><a href="#rules">规则总纲 v0.16</a>　·　<a href="character.html">打开角色工坊</a>　·　<a href="#heritage">角色志</a>　·　<a href="#gm">主持人手册</a></blockquote>
 <p>“等潮水退了，我想让每个落水的人都看得见岸。”</p>
 <p>同样许下这个愿望，船医把灯挂在伤员头顶，水手把灯系在绳索上，灯塔守望员却把灯射到敌人的背后，给弓手指路。先想角色最想守住什么，再选一两条规则，让伙伴能看出差别。</p>
 <p><strong>只想马上出发</strong>，去第 7 节挑同元素的一对招式，或继续用总纲里的通用战技和爆发。<strong>想自己写</strong>，读第 1 节，选一个 C 开头的主式，再至多选两项 X 开头的技法。预算只在建卡时用。<strong>要查后台</strong>，第 5 节讲顺序，例子在第 6 节。</p>
@@ -2033,6 +2068,8 @@ h1,h2{font-size:18pt;margin-bottom:9pt}h3{margin:13pt 0 4pt;font-size:12pt}h1,h2
 <p><strong>限制怎么读。</strong> 通用适用于两类技能。写“爆发”的只供 Q。写元素名的只看神之眼，写“非岩”的仅供其他六色。标签“单、双、群”为攻击，“疗、盾、援”为辅助。举例，X11 的“单盾援”允许单目标攻击、护盾和支援三类主式。X42 要求原始直伤至少 2。技法不能修改另一技法的标签。</p>
 <p><strong>小抄</strong>　普通战技 3，点按 2，长按 4 再花 1 体力，爆发 6。选一主式，至多两技法，类别各异。所有人保持一技一爆。没有减伤害换第三项技法、扣生命换设计点或加冷却换免费行动的规则。</p></section>
 <section id="arts2"><div class="kicker">战技与爆发 <em>◆</em> 06 / 02</div><h2>2　主式表</h2><p>默认攻击射程为同区或相邻区。群攻先指定一个主目标，再说其余顺序。最多人数包含主目标，至少选一名敌人，不能重复选同一人。少打一个目标不把差额挪给其他人。表里的直伤是每名直接目标的基础值。</p>
+<p><strong>配方完成再看星级。</strong> 设计点、直伤上限和 X42 的最低要求都看原值。3★ 起的爆发、5★ 的战技（点按和长按都算）只把主目标通常、反向、正向三种结果各提高 1。读其中一格，次目标照旧。C12～C22 的辅助主式、召唤追击、护盾与治疗不提高。详细数表见<a href="#rules">总纲第 06 章</a>。</p>
+<p><strong>折返分伤（X42 折返多段）。</strong> 火系角色持 5★ 武器使用 C02 ＋ X42 战技，主目标带水。集中打时读反向 4。分伤时先留下 1 火，反向增幅至 2，加上武器共 3，另一人只受 1 火波及。暴伤和精通再按主目标结算。</p>
 <p>辅助主式没有直伤、暴击、元素命中或附着。治疗、护盾可以给已满的人，战技照常充能。援助有指定目标时必须存在合法对象。下文的同伴和队友均不含自己，己方含自己。除明文允许扶起或带走，目标须清醒、自愿、可见。</p>
 <div class="scroll"><table><thead>
 <tr><th>编号</th><th>主式</th><th>标签</th><th>点数</th><th>限制</th><th>直伤</th><th>实际效果</th></tr>
@@ -2147,11 +2184,11 @@ h1,h2{font-size:18pt;margin-bottom:9pt}h3{margin:13pt 0 4pt;font-size:12pt}h1,h2
 </tbody></table></div>
 <p>同一区域的敌人有多个时，按牌上写的规则选。放领域、诱饵、召唤物不多占行动者位置，不供骰、挡路、承伤、开箱、代做机关或参与人数判定。跟着施放者移动的效果只看本人位置，固定召唤物以物件所在区为视点。标记追着目标走，不要求施法者再次检查射程。若目标变得无法选取或跨入隔绝空间，则此次落空。只有明确说跟随角色、附在敌人或交给队友的牌才会跟人走。</p>
 <h3>追击和附魔的分界</h3>
-<p><strong>追击是放牌者先前买下的一次效果。</strong> 摘掉牌再处理。没有动作、骰费、能量、暴击、精通、突破、名武、四件套或新一轮连锁。它不能引动任何留场牌，包括另一人的领域。追击独立查抗性和护盾。若前一击打倒敌人，不能改追别的目标。追击不算主动普攻、战技或爆发，也不满足首领要求主动施招的条件。</p>
+<p><strong>追击是放牌者先前买下的一次效果。</strong> 摘掉牌再处理。没有动作、骰费、能量、暴击、精通、武器星级加值、突破、名武、四件套或新一轮连锁。它不能引动任何留场牌，包括另一人的领域。追击独立查抗性和护盾。若前一击打倒敌人，不能改追别的目标。追击不算主动普攻、战技或爆发，也不满足首领要求主动施招的条件。</p>
 <ul>
 <li><strong>写着“可附着”</strong>的追击像一次元素命中，空位正常放②，已有牌可发生一次主反应。没有追加，扩散不向外传、不能催核、感电遇火选一个反应。超载自带波及、推移和结晶等主反应结果仍正常。伤害被盾挡住或免疫仍可附着。</li>
 <li><strong>写着“不附着”</strong>只结算该属性伤害，不动元素牌，不触发碎冰，不催核。物理追击可吃掉物理易伤。追击与引发它的那次行动合计对每个目标最多拆一层普通甲。若已拆过，仍看余甲是否减伤，打对属性仍免这次甲减伤。轮末独立追击自行检查一层。魔物底色在完整动作或轮末后再补，不能插在动作和追击之间。</li>
-<li><strong>附魔与架势</strong>改写下次普攻的基础颜色和数值。使用者花正常的 1 枚任意骰，按自己的面板掷暴击、算精通并充能 1。用武器原有射程，架势另写射程时按架势。已经改为元素攻击就不再是物理普攻，也不能再套法器元素模式、重击或第二次转色。仍属于普攻，武器限定照查。岩伤仍为钝击。</li>
+<li><strong>附魔与架势</strong>改写下次普攻的基础颜色和数值。使用者花正常的 1 枚任意骰。若出手者持 4★ 或 5★ 武器，改写后的普攻在增幅后对主目标多打 1。按自己的面板掷暴击、算精通并充能 1。用武器原有射程，架势另写射程时按架势。已经改为元素攻击就不再是物理普攻，也不能再套法器元素模式、重击或第二次转色。仍属于普攻，武器限定照查。岩伤仍为钝击。</li>
 <li><strong>增伤和减抗</strong>随那次直接攻击，用进攻者面板。新技法给的改骰或传能每项最多一枚或一点。调和天赋或装备另外满足条件才可再改，始终不能凭空造骰、突破个人 2 能量上限或免除本次施放需求。不能用本招将要产生的收益支付自己。</li>
 <li><strong>伤害先后。</strong> 已有留场牌在本动作开始时就可能提供附魔、减伤等帮助。可选一张这样的牌，也可全部留着，等攻击后的追击机会。动作结束后要放新牌又有旧牌待触发，先结已经选定的旧牌，再问是否换新牌。追击被替换不会提前引爆。</li>
 </ul>
@@ -2170,7 +2207,7 @@ h1,h2{font-size:18pt;margin-bottom:9pt}h3{margin:13pt 0 4pt;font-size:12pt}h1,h2
 <section id="arts6"><div class="kicker">战技与爆发 <em>◆</em> 06 / 06</div><h2>6　把招式跑一遍</h2><h3>一位灯塔守望员的第一场战斗</h3>
 <p><strong>水战技「渡灯引」</strong>，C01 ＋ X21，1 ＋ 2 ＝ 3。弩箭上的灯芯被潮气点亮。照常花水 1 和任意 1，打 1 水，放协同印，自己回 1 能量。此印至自己下个实际回合开始。提前告诉同伴“谁先打它，谁就带出那一下水”。</p>
 <p><strong>水爆发「潮声诊室」</strong>，C14 ＋ X30，4 ＋ 2 ＝ 6。花水 1、任意 2、能量 2。自己与同区至多两人各回 2 生命，能扶起。再把灯挂在自己当前区域。下一位在此直接攻击的队友若剩 5 生命或更少，攻击前回 2，否则主目标增伤 1。到自己下个实际回合结束收灯。队友走出这一区再开火就吃不到这次支援。</p>
-<p><strong>实战顺序。</strong> 敌人无甲，抗性正常，没有初始附着，以下都未暴击、精通 0。守望员先打 1 水挂水②。火系队友用普通火战技，反向蒸发打 5，水②降到①。队友完成攻击后，印记追击 1 水，刷新至水②。三次合计 7，守望员只拿第一次的 1 能量。若改用普通 3 水开局，两人共打 8，剩水①。前一种少打 1，但下一轮还有水可用。若敌人在火战技后已倒下，那一点追击也没有。</p>
+<p><strong>实战顺序。</strong> 敌人无甲，抗性正常，没有初始附着，以下均为起始配装，未暴击、精通 0。守望员先打 1 水挂水②。火系队友用普通火战技，反向蒸发打 5，水②降到①。队友完成攻击后，印记追击 1 水，刷新至水②。三次合计 7，守望员只拿第一次的 1 能量。若改用普通 3 水开局，两人共打 8，剩水①。前一种少打 1，但下一轮还有水可用。若敌人在火战技后已倒下，那一点追击也没有。</p>
 <h3>两式、附魔与反击</h3>
 <ul>
 <li><strong>雷系调律师「调律叉」。</strong> 点按 C01 ＋ X47，共 2 点，触发反应才可重掷一枚余骰。长按 C02 ＋ X32，共 4 点，打 2 雷再摆出架势。3 级加护身总计用 2 体力，6 级仍用 1。下回合可正常花一骰，用同区 2 雷普攻引发超激化，基础 2 加反应 2，仍用自己的暴击和精通。</li>
@@ -2227,7 +2264,7 @@ h1,h2{font-size:18pt;margin-bottom:9pt}h3{margin:13pt 0 4pt;font-size:12pt}h1,h2
 <tr><td>风</td><td>战技</td><td>双面信</td><td>C02 X42</td><td>沿折痕把一张信笺分给同区的两个收件人</td></tr>
 <tr><td>岩</td><td>爆发</td><td>磨盘阵</td><td>C03 X17 X25</td><td>击碎目标的岩甲，在另一处岩道设伏</td></tr>
 </tbody></table></div></section>
-<section id="arts8"><div class="kicker">战技与爆发 <em>◆</em> 06 / 08</div><h2>8　用旧招校准</h2><p>通用战技就是 C03，通用爆发就是 C06。下面列出第 07 章原有招式的等价配方，用于检验同价位的能力。已有角色直接照旧卡，保留招名、原有用语和对应的特殊判定。</p>
+<section id="arts8"><div class="kicker">战技与爆发 <em>◆</em> 06 / 08</div><h2>8　用旧招校准</h2><p>通用战技就是 C03，通用爆发就是 C06。下面列出第 07 章原有招式的等价配方，用于检验同价位的能力。已有角色按星级重抄直伤，保留招名、原有用语和对应的特殊判定。</p>
 <div class="scroll"><table><thead>
 <tr><th>元素</th><th>栏位</th><th>第07章招式</th><th>配方</th></tr>
 </thead><tbody>
@@ -2249,7 +2286,7 @@ h1,h2{font-size:18pt;margin-bottom:9pt}h3{margin:13pt 0 4pt;font-size:12pt}h1,h2
 <section id="arts9"><div class="kicker">战技与爆发 <em>◆</em> 06 / 09</div><h2>9　主持人怎样审核一张新卡</h2><h3>先用两分钟查四件事</h3>
 <ol>
 <li><strong>合法。</strong> 每式正好一个主式，技法至多两个且类别不同，核对标签、点数、限定元素和战技／爆发限制。神之眼、技能色、武器倾向和技能天赋分开写。</li>
-<li><strong>总伤害。</strong> 写下空白目标、反向、正向三种基础结果。双目标或群攻只在各自真能反应时才增幅。核对暴击只加一次、精通只加一次、追击不重复吃。固定首领不能推时，这一招还有什么用？</li>
+<li><strong>总伤害。</strong> 写下空白目标、反向、正向三种基础结果。双目标或群攻只在各自真能反应时才增幅。核对星级只强化主目标一次、暴击只加一次、精通只加一次、追击不重复吃。固定首领不能推时，这一招还有什么用？</li>
 <li><strong>支援。</strong> 能扶起几个人？改变多少枚余骰？自己是否既改色又免费获得能量？移动能否绕过整场机关？必经流程、场景专有印记和首领免疫不得由叙述跳过。</li>
 <li><strong>手边记录。</strong> 每人一张牌能否记完？如果需要三只独立召唤物、两个倒计时或掷完攻击再挑模式，就把外观合并，恢复一次触发。主持人能否只听卡面就说出什么时候收牌？</li>
 </ol>
@@ -2281,7 +2318,7 @@ h1,h2{font-size:18pt;margin-bottom:9pt}h3{margin:13pt 0 4pt;font-size:12pt}h1,h2
 <li><a href="https://wiki.biligame.com/ys/班尼特">鼓舞领域</a>、<a href="https://wiki.biligame.com/ys/芙宁娜">生命变化与气氛值</a>、<a href="https://wiki.biligame.com/ys/阿蕾奇诺">生命之契</a>、<a href="https://wiki.biligame.com/ys/优菈">积蓄后引爆</a>、<a href="https://wiki.biligame.com/ys/玛拉妮">夜魂加持</a>取各自的一次关键选择。X39 是自愿的简化契印，不能抵消、兼作或替换魔物与周本的同名机制。</li>
 </ul>
 <p><a href="#rules">回到规则总纲</a>　·　<a href="#audit">查技能复核</a>　·　<a href="character.html">写进角色卡</a></p></section>
-<section id="relics"><div class="kicker">装备与奇物 <em>◆</em> 07 / 00</div><h1>装备与奇物图鉴 · 把战利品带上桌</h1><blockquote><a href="#rules">规则书 v0.15</a>　·　<a href="#heritage">角色志</a>　·　<a href="character.html">建卡器</a></blockquote>
+<section id="relics"><div class="kicker">装备与奇物 <em>◆</em> 07 / 00</div><h1>装备与奇物图鉴 · 把战利品带上桌</h1><blockquote><a href="#rules">规则书 v0.16</a>　·　<a href="#heritage">角色志</a>　·　<a href="character.html">建卡器</a></blockquote>
 <p>这本图鉴把原作名称与本团规则分开。下表中的名武、圣遗物、奇物、药剂和料理均取名自《原神》。原作线索是辨认物件的提示。<strong>面板倾向、星级、价格、具体效果、所在委托和取得条件都是本团设计。</strong> 不把游戏限定物件说成随处可以买到的商品。原作中有明确主人、时限或特殊使用条件的物品，优先写成短期借用、守护人同行或一次委托中的授权。</p>
 <p><strong>按用途查找</strong>　整本共 140 项。在阅读版搜索编号或名称即可定位。第一次建卡领 1★ 武器、2★ 两件套、两件起始小物，另记 1000 摩拉。普通委托通常可领 2000 摩拉。</p>
 <p><strong>读价签。</strong> 1★ 普通、2★ 精良、3★ 卓越、4★ 名作、5★ 传世。数字用摩拉。现货当场买，订购等交货，估值只作比较，非卖不能交易。套装按“两件／四件”分列。第 9 节有稀有度、基础价目、升品和回售办法。</p>
@@ -2309,17 +2346,17 @@ h1,h2{font-size:18pt;margin-bottom:9pt}h3{margin:13pt 0 4pt;font-size:12pt}h1,h2
 <p><strong>应变只记一个勾。</strong> 每人每场战斗可在来历的战时本领、主职业和子职应变、名武特技、奇物战斗用途里任选一项发动一次。具体用哪项可以等到时机出现再选。勾掉后其他选项也不能再发动。不会失去武器的基础特性、面板、背景知识和<a href="#lineages">来历的日常天赋</a>。连续增援仍算同一场。每场最多另有一次四件套能力。单次行动中，同一角色最多动用一项应变或四件套，不能把两项合在一个动作里。</p>
 <p><strong>体力单独结算。</strong> 名武和四件套写“普攻”的能力可用于重击，重击本身不获基础充能。免骰不免体力。闪避减伤与道具减伤只取最高，发动前先看已有的防护。装备允许的额外步法不收冲刺费，仍受自己回合最多主动走两段的上限约束。免检定不等于免体力。</p>
 <p><strong>先看时机。</strong> 写“动作”时占唯一动作。写“宣告时”要在付费前决定，不能看完暴击骰再倒推。写“命中后”“受伤前”可在对应时点发动，其他人回合也有效。发动者必须清醒。每次战斗中，改公共骰的效果先征得队友同意，不能挪用已支付的骰。未写额外费用的特技不再花骰、充能或掷骰。武器与圣遗物的额外伤害均按原规则只加一次，不能触发下一次附着。移动、推拉、视线、倒地都受总纲限制。卡片若引发目标变化，先检查新目标是否合法。</p>
-<p><strong>叠加到哪里停。</strong> 装备或消耗品写“伤害 +1”时，在增幅后给主目标加一次，同次来自这些物品的伤害加值只取最高。与面板的暴伤、精通可并存。减伤同类取高，先减伤再扣盾。非装备的反应伤害照常。优势不叠加，能量上限 2，改色不增加骰数。费用仍受留骰限制，除非明写免付。</p>
+<p><strong>叠加到哪里停。</strong> 武器星级强化已含在角色卡直伤内。特技或消耗品临时写“伤害 +1”时，在增幅后给主目标加一次，同次来自这些物品的伤害加值只取最高。与面板的伤害、暴伤、精通可并存。临时降低暴击门槛的效果只取最大，最低 10+。例，精准 4★ 配战狂四件，常驻 14+，低生命翻卡后按 10+。减伤同类取高，先减伤再扣盾。非装备的反应伤害照常。优势不叠加，能量上限 2，改色不增加骰数。费用仍受留骰限制，除非明写免付。</p>
 <p><strong>场外物品</strong>在不受威胁的合适场景使用。每次使用只解决表中那一步，不能代替整次委托。没有使用限制的探索工具可以复用，反复搜索同一地点不会生成更多线索。共同营地可储存其他物品，出发时只能启用各自携带的装备。</p>
 <h3>GM 怎样发奖励</h3>
 <ul>
 <li><strong>日常补给</strong>　建卡时填两格。之后每份新委托首次从安全聚落出发，每人最多免费补一件普通小物或 F01～F10 的一份食物。要有空格，不能套现。两件普通补给可换一份常见药剂，换来的也不回售。</li>
 <li><strong>普通委托</strong>　每人默认可领 2000 摩拉，或改领一把 2★ 武器、另一张两件套或一份约好的进阶料理，四选一。调查为主的团也可事先议定全队借用一件指定奇物作为报酬。</li>
-<li><strong>个人章节</strong>　完成表中线索对应的任务，交付一张四件套能力、一把名武或一次长期借用权。由当事玩家三选一。发名武时要告诉玩家新倾向，允许留下旧武器。</li>
+<li><strong>个人章节</strong>　完成表中线索对应的任务，交付一张四件套能力、一把名武或一次长期借用权。由当事玩家三选一。发名武时要告诉玩家新倾向，允许留下旧武器。建议先让每人取得一次四件套或 4★ 名武，再把 5★ 武器作为长线委托的收尾。已有剧情承诺照常兑现。</li>
 <li><strong>剧情遗物</strong>　GM 先摆出相关地形或待解问题，再给遗物。若需要归还，初次借用时就讲清时限。错过遗物仍能绕路、求助或付出代价推进剧情。</li>
 <li><strong>重复掉落</strong>　自有的重复奖励可在交付时改选同档奖励或转赠。授权、借用和任务物按原文，不能拿估值换钱。没有精炼、附魔槽或随机词条。</li>
 </ul></section>
-<section id="relics2"><div class="kicker">装备与奇物 <em>◆</em> 07 / 02</div><h2>2　名武 · 五类武器各七把</h2><p>物件名称和类别可查<a href="https://wiki.biligame.com/ys/武器图鉴">原神中文武器图鉴</a>。配装只抄“倾向”，名武特技由个人应变支付。武器说明中的“自身元素”只取角色神之眼的属性。没有冷却计时、生命百分比换算或叠层计数。</p>
+<section id="relics2"><div class="kicker">装备与奇物 <em>◆</em> 07 / 02</div><h2>2　名武 · 五类武器各七把</h2><p>物件名称和类别可查<a href="https://wiki.biligame.com/ys/武器图鉴">原神中文武器图鉴</a>。按星级和倾向查主目标伤害与暴击面板，名武特技由个人应变支付。武器说明中的“自身元素”只取角色神之眼的属性。没有冷却计时、生命百分比换算或叠层计数。</p>
 <h3>单手剑</h3>
 <div class="scroll marketTable"><table><thead>
 <tr><th>编号</th><th>名武</th><th>品质与价格（摩拉）</th><th>武器与倾向</th><th>原作线索</th><th>本团特技 · 消耗应变</th><th>获取委托</th></tr>
@@ -2388,7 +2425,7 @@ h1,h2{font-size:18pt;margin-bottom:9pt}h3{margin:13pt 0 4pt;font-size:12pt}h1,h2
 <tr><td>W35</td><td>忍冬之果</td><td><a class="priceTag" data-star="4" href="#relics9" title="查看品质与交易规则">4★ 估值 8000</a></td><td>法器·猛攻</td><td>冰晶坠落</td><td>物理普攻命中后，主目标同区另一名敌人受 1 点物理伤害。若主目标带冰或冻结，改为 2 点</td><td>帮驻山的学者取回一册忍冬树生长记录，再护送刻图回营</td></tr>
 </tbody></table></div>
 <p>原作可查<a href="https://wiki.biligame.com/ys/天目影打刀">天目影打刀</a>、<a href="https://wiki.biligame.com/ys/雪葬的星银">雪葬的星银</a>、<a href="https://wiki.biligame.com/ys/龙脊长枪">龙脊长枪</a>、<a href="https://wiki.biligame.com/ys/破魔之弓">破魔之弓</a>与<a href="https://wiki.biligame.com/ys/忍冬之果">忍冬之果</a>。雪葬的星银、龙脊长枪和忍冬之果统一以<strong>这次攻击前</strong>的冰或冻结判定。额外落冰造成物理伤害，不附冰、不碎冰、不再掷暴击。</p></section>
-<section id="relics3"><div class="kicker">装备与奇物 <em>◆</em> 07 / 03</div><h2>3　原作圣遗物 · 二十套</h2><p>可与总纲四套原创常用套装并列选择。价签的左侧是两件整套购价，右侧是四件整套估值。两件套依然只给双暴或精通面板。四件套能力在个人任务后开启，每场一次，单独翻面，不花应变。原作的多件套效果、条件和部位见<a href="https://wiki.biligame.com/ys/圣遗物图鉴">圣遗物图鉴</a>。两件套的归类仅供桌面配装。</p>
+<section id="relics3"><div class="kicker">装备与奇物 <em>◆</em> 07 / 03</div><h2>3　原作圣遗物 · 二十套</h2><p>可与总纲四套原创常用套装并列选择。价签的左侧是两件整套购价，右侧是四件整套估值。两件套按 2★ 抄面板。四件套按右侧星级重抄，双暴多 1 暴伤，精通多 1 精通。5★ 还让暴击门槛降低 1。四件套能力在个人任务后开启，每场一次，单独翻面，不花应变。原作的多件套效果、条件和部位见<a href="https://wiki.biligame.com/ys/圣遗物图鉴">圣遗物图鉴</a>。两件套的归类仅供桌面配装。</p>
 <h3>武技、元素与治疗</h3>
 <div class="scroll marketTable"><table><thead>
 <tr><th>编号</th><th>套装</th><th>品质与价格（摩拉）</th><th>两件</th><th>原作线索</th><th>四件套 · 每战一次</th><th>个人任务</th></tr>
@@ -2419,7 +2456,7 @@ h1,h2{font-size:18pt;margin-bottom:9pt}h3{margin:13pt 0 4pt;font-size:12pt}h1,h2
 <tr><td>A19</td><td>战狂</td><td><a class="priceTag" data-star="2" href="#relics9" title="查看品质与交易规则">2★ 现货 2000</a><a class="priceTag" data-star="4" href="#relics9" title="查看品质与交易规则">4★ 估值 8000</a></td><td>双暴</td><td>低生命暴击</td><td>宣告攻击时，若自己剩余生命不超过 5，本次暴击门槛降低 5</td><td>归还败者的徽章</td></tr>
 <tr><td>A20</td><td>教官</td><td><a class="priceTag" data-star="2" href="#relics9" title="查看品质与交易规则">2★ 现货 2000</a><a class="priceTag" data-star="4" href="#relics9" title="查看品质与交易规则">4★ 估值 8000</a></td><td>精通</td><td>团队反应</td><td>同区队友触发反应后，给该队友 2 盾。此能力由佩戴者翻卡</td><td>教会学徒不误伤同伴</td></tr>
 </tbody></table></div>
-<p><strong>例</strong>　佩戴绝缘之旗印四件套的精准型长柄角色用「渔获」打爆发，有两种选择。翻套装卡，花本色 1、任意 1 和能量 2，正常按 15+ 暴击。或勾应变，按原价花三枚骰与能量 2，用「渔获」把这次门槛降到 13+。在付费前二选一，不会叠到同一次攻击上。</p></section>
+<p><strong>例</strong>　佩戴绝缘之旗印四件套的精准型长柄角色用「渔获」打爆发，有两种选择。翻套装卡，花本色 1、任意 1 和能量 2，按 13+ 暴击。或勾应变，按原价花三枚骰与能量 2，用「渔获」把这次门槛降到 11+。两条路线都按 4★ 武器与 5★ 套装结算，通用爆发打 7，暴伤 +3。在付费前二选一，不会叠到同一次攻击上。</p></section>
 <section id="relics4"><div class="kicker">装备与奇物 <em>◆</em> 07 / 04</div><h2>4　奇物 · 能用来打架，也能把人带回家</h2><p>一人只带一件奇物。<strong>战</strong>在冲突中可使用，<strong>探</strong>在场外使用，<strong>两用</strong>各有一种用法。战时一律勾应变，不能借场外描述在战斗中免费起效。未写“消耗”的奇物可重复用于后续合适场景。对照<a href="https://wiki.biligame.com/ys/道具一览">道具一览</a>、<a href="https://wiki.biligame.com/ys/声望">声望奖励</a>和<a href="https://wiki.biligame.com/ys/锻造">锻造图纸</a>。本团不要求账号实际持有这些物品。</p>
 <h3>机动、治疗与战场支援</h3>
 <div class="scroll marketTable"><table><thead>
@@ -2563,7 +2600,7 @@ h1,h2{font-size:18pt;margin-bottom:9pt}h3{margin:13pt 0 4pt;font-size:12pt}h1,h2
 <tr><td>F20</td><td>稠汁蔬菜炖肉</td><td><a class="priceTag" data-star="2" href="#relics9" title="查看品质与交易规则">2★ 现货 400</a></td><td>旅行</td><td>本次翻越风雪地形时，抵消自己首次寒冷环境伤害</td><td>雪山营地的热锅</td></tr>
 </tbody></table></div>
 <h3>讨伐后去哪里交材料</h3>
-<p><a href="#weekly">周本讨伐手册第 2 节</a>的专材可换现成补给，或在营地提前重选一项已学天赋。原胚开启 W31～W35 的锻造委托。A01、A02 作为险战队奖只给两件面板。表中后续委托指向的名武、四件能力与借用权照常占用个人篇奖励。没有新增佩戴槽或第五种暴击面板。</p></section>
+<p><a href="#weekly">周本讨伐手册第 2 节</a>的专材可换现成补给，或在营地提前重选一项已学天赋。原胚开启 W31～W35 的锻造委托。A01、A02 作为险战队奖只给两件面板。表中后续委托指向的名武、四件能力与借用权照常占用个人篇奖励。佩戴槽位不变，仍从四种倾向组合中选一列，再按星级读数。</p></section>
 <section id="relics8"><div class="kicker">装备与奇物 <em>◆</em> 07 / 08</div><h2>8　给 GM 的六份奖励包</h2><p>掷 1d6，或选与人物有关的一行。每次只给一栏中的一件，三栏是一条可延续的奖励线。物品出现前，先安排一次“如果带了它，会有另一种解法”的场面。</p>
 <div class="scroll"><table><thead>
 <tr><th>d6</th><th>委托</th><th>眼下能用</th><th>找到线索后</th><th>个人篇终点</th></tr>
@@ -2588,7 +2625,7 @@ h1,h2{font-size:18pt;margin-bottom:9pt}h3{margin:13pt 0 4pt;font-size:12pt}h1,h2
 <li><strong>交付。</strong> 救出学徒，决定是否当众读信。公开邀他们和解则两家共同署名，保密则由当事人私下交付。两种结局都能获得 W33 龙脊长枪。把牙齿交给铁匠作锻材，划掉 Q04。记下一位愿意接待你的铁匠，归还借来的工具。若这是独立的一章，全队记 1 个里程碑。若只是同一章的支线，随主线一起结算。</li>
 </ol>
 <p><strong>两条走法</strong>　修灯师读懂灯芯，绳钩过桥，避风填一格，天目流刀匠找到锁销，返程时桥还开着。另一队问值夜人、过桥检定失手、躲风各填一格。即使风雪已经封桥，仍可撬门救人，代价是绕路返回。时钟满后不用再画格。</p>
-<p><strong>实战验算</strong>　猛攻长柄配双暴套，门槛 17+、暴伤 +3、精通 0。目标带冰，同区有一名帮手。宣告龙脊长枪特技并勾应变，花一枚任意骰，掷出 17。主目标受 2 + 3 = 5 点物理，帮手受 2 点物理，自己充能 1。长柄普攻不带钝击，主目标的冰附着不变。若只有一个敌人，同一次暴击改为主目标受 6 点，不能再追加 2 点。</p>
+<p><strong>实战验算</strong>　4★ 猛攻长柄配 2★ 双暴套，门槛 16+、暴伤 +3、精通 0。目标带冰，同区有一名帮手。宣告龙脊长枪特技并勾应变，花一枚任意骰，掷出 17。主目标受 3 + 3 = 6 点物理，帮手受 2 点物理，自己充能 1。长柄普攻不带钝击，主目标的冰附着不变。若只有一个敌人，同一次暴击改为主目标受 7 点，不能再追加 2 点。</p>
 <h3>派发前最后四问</h3>
 <ol>
 <li>队伍在哪里会用到它？至少准备一条可实际改变的路线。</li>
@@ -2615,13 +2652,13 @@ h1,h2{font-size:18pt;margin-bottom:9pt}h3{margin:13pt 0 4pt;font-size:12pt}h1,h2
 <li><strong>非卖</strong>　权限、同行、借用品与任务物没有可交易价格。它们不值“零摩拉”，也不能拿来抵押。以原主的意愿、使用范围和归还条件为准。</li>
 </ul>
 <h3>普通武器也能跟你一起成长</h3>
-<p>五种武器一律同价。拿到时选精准或猛攻，两种倾向只用一种。选好后按<a href="#rules">总纲第 02 章</a>查面板。星级不加攻击、双暴、精通、充能、动作、格子或应变次数。</p>
+<p>五种武器一律同价。拿到时选精准或猛攻，两种倾向只用一种。选好后按<a href="#rules">总纲第 02 章</a>查面板。武器和套装的战斗数值见<a href="#cards">换装速查</a>。同类攻击累计最多提高 1 点直伤。充能、动作、格子与应变次数照旧。</p>
 <div class="scroll marketTable"><table><thead>
 <tr><th>价目代号</th><th>货品</th><th>品质与价格（摩拉）</th><th>实际用法</th></tr>
 </thead><tbody>
-<tr><td>基础一</td><td>普通武器</td><td><a class="priceTag" data-star="1" href="#relics9" title="查看品质与交易规则">1★ 现货 1000</a></td><td>固定一种倾向。起始武器就是这一档</td></tr>
-<tr><td>基础二</td><td>精良武器</td><td><a class="priceTag" data-star="2" href="#relics9" title="查看品质与交易规则">2★ 现货 2000</a></td><td>在有铁匠的安全聚落，可免费重调倾向</td></tr>
-<tr><td>基础三</td><td>卓越武器</td><td><a class="priceTag" data-star="3" href="#relics9" title="查看品质与交易规则">3★ 订购 4000</a></td><td>可在安全营地自行重调倾向，无须铁匠</td></tr>
+<tr><td>基础一</td><td>普通武器</td><td><a class="priceTag" data-star="1" href="#relics9" title="查看品质与交易规则">1★ 现货 1000</a></td><td>固定倾向，起始武器</td></tr>
+<tr><td>基础二</td><td>精良武器</td><td><a class="priceTag" data-star="2" href="#relics9" title="查看品质与交易规则">2★ 现货 2000</a></td><td>暴击门槛降 1，可找铁匠免费重调倾向</td></tr>
+<tr><td>基础三</td><td>卓越武器</td><td><a class="priceTag" data-star="3" href="#relics9" title="查看品质与交易规则">3★ 订购 4000</a></td><td>保留门槛提升，重击和爆发各强化 1，可在安全营地自行调校</td></tr>
 <tr><td>入门套装</td><td>总纲四套任选</td><td><a class="priceTag" data-star="2" href="#relics9" title="查看品质与交易规则">2★ 现货 2000</a><a class="priceTag" data-star="4" href="#relics9" title="查看品质与交易规则">4★ 估值 8000</a></td><td>前值为两件，后值为完成个人任务的四件</td></tr>
 <tr><td>M0</td><td>包扎布</td><td><a class="priceTag" data-star="1" href="#relics9" title="查看品质与交易规则">1★ 现货 200</a></td><td>一份，消耗</td></tr>
 <tr><td>M1</td><td>绳钩</td><td><a class="priceTag" data-star="1" href="#relics9" title="查看品质与交易规则">1★ 现货 200</a></td><td>占一格，可回收使用</td></tr>
@@ -2630,8 +2667,8 @@ h1,h2{font-size:18pt;margin-bottom:9pt}h3{margin:13pt 0 4pt;font-size:12pt}h1,h2
 <tr><td>M4</td><td>便当</td><td><a class="priceTag" data-star="1" href="#relics9" title="查看品质与交易规则">1★ 现货 100</a></td><td>一份，消耗</td></tr>
 </tbody></table></div>
 <p><strong>升品。</strong> 在能交付目标档的铁匠处交回同一把普通武器，付两档标价的差额。1★ 到 2★ 付 1000，2★ 到 3★ 付 2000，1★ 直升 3★ 付 3000。按目标档决定交期。交付前仍用旧卡，交付时只换档，不多得一把。不能换武器种类。3★ 到顶，不能用差额造出一把名武。所有调校都在战斗外完成，改好重抄面板。</p>
-<p><strong>4★、5★ 名武。</strong> 按编号固定倾向，自带图鉴里的一项应变选项。用过其他应变仍能正常攻击。5★ 有可追溯的传承。持有者在相关组织出示实物及来历证明，可以直接确认一条与该物件有关的公开史实，例如旧主效力的队伍。私密情报、通行与援军仍需另谈。未获许可的借用者不能借此冒充原主。</p>
-<p><strong>圣遗物只记一个价。</strong> 总纲四套和 A01～A20 的起始两件都是 2★。完成对应个人任务后，整张卡换成表中右侧的 4★ 或 5★，只开启原有四件能力。把旧价划去，仍一套一格。持有 5★ 套装也能查一条相关公开史实。奇物、料理与药剂照表使用，不升品。稀有度不改变原有适用条件。</p>
+<p><strong>4★、5★ 名武。</strong> 沿用 3★ 的常驻强化。4★ 加强普通攻击，5★ 再加强战技。按编号固定倾向，自带图鉴里的一项应变选项。用过其他应变仍能正常攻击。5★ 有可追溯的传承。持有者在相关组织出示实物及来历证明，可以直接确认一条与该物件有关的公开史实，例如旧主效力的队伍。私密情报、通行与援军仍需另谈。未获许可的借用者不能借此冒充原主。</p>
+<p><strong>圣遗物只记一个价。</strong> 总纲四套和 A01～A20 的起始两件都是 2★。完成对应个人任务后，整张卡换成表中右侧的 4★ 或 5★，重抄面板并开启四件能力。把旧价划去，仍一套一格。持有 5★ 套装也能查一条相关公开史实。奇物、料理与药剂照表使用，不升品。稀有度不改变原有适用条件。</p>
 <h3>钱从哪里来</h3>
 <div class="scroll"><table><thead>
 <tr><th>情况</th><th>每人如何记账</th></tr>
@@ -2654,7 +2691,7 @@ h1,h2{font-size:18pt;margin-bottom:9pt}h3{margin:13pt 0 4pt;font-size:12pt}h1,h2
 <tr><td>迟霜</td><td>钱袋有 8000。西风长枪可以凭引荐订购，「渔获」只能估值</td><td>选择夜钓委托拿「渔获」，交付后钱袋仍是 8000，不能再领同一份现金</td></tr>
 </tbody></table></div>
 <p><strong>开工坊。</strong> <a href="character.html">角色工坊</a>第 04 栏按当前装备列价。预览和换装不会扣款。收货时只选本次要买、升品或回售的行，核对后记账。账本不替你判断产权、保管背包或推进剧情，卖掉的物品要从装备栏换下。导出前确认余额，刷新页面会清空输入。</p></section>
-<section id="cards"><div class="kicker">玩家速查 <em>◆</em> 08 / 00</div><h1>桌边速查与七名预设角色</h1><blockquote>玩家用页　｜　<a href="#rules">规则书 v0.15</a>　｜　第一次开团先选一位角色，记住自己能用的几行反应即可。</blockquote></section>
+<section id="cards"><div class="kicker">玩家速查 <em>◆</em> 08 / 00</div><h1>桌边速查与七名预设角色</h1><blockquote>玩家用页　｜　<a href="#rules">规则书 v0.16</a>　｜　第一次开团先选一位角色，记住自己能用的几行反应即可。</blockquote></section>
 <section id="cards1"><div class="kicker">玩家速查 <em>◆</em> 08 / 01</div><h2>速查一　轮到我了</h2><p><strong>叙事检定</strong>　1d20 + 一项属性 + 适用熟练 2 ≥ 难度即成功。简单 10、一般 15、困难 20。有优势掷两枚取高，劣势取低，相互抵消。没风险直接做。说清目标和办法再掷。</p>
 <p><strong>战斗准备</strong>　体力按入场时余量，开局通常 3 点，4～7 级上限 4，8 级起上限 5。每轮先清空“花过体力、闪避过”的勾。每位清醒玩家掷 2d8，交到公共池，全队只重掷一次选中的骰。先留需要的颜色。每位尚未行动的清醒队友留一枚，除非本人放弃。</p>
 <div class="scroll"><table><thead>
@@ -2669,7 +2706,7 @@ h1,h2{font-size:18pt;margin-bottom:9pt}h3{margin:13pt 0 4pt;font-size:12pt}h1,h2
 <p><strong>我的回合</strong>　① 开始时旧盾消失。② 走一区、从表中选一个动作，顺序自定。③ 需要赶路花 1 体力冲刺多走一区，可以在两段之间出招。④ 处理回合结束效果，翻牌。冲刺和其他额外移动合计最多多走一区。说短话、拔武器不占动作。未花的行动不能留到下轮。冻结时不能主动移动，本回合对每个目标的伤害减 2，结束解冻。</p>
 <p><strong>别人行动时</strong>　被敌人直接攻击，完成代挡后、结算元素前，可花 2 体力闪避，每轮最多一次。本人本次总伤害减 2，与其他减伤取高，再扣盾。仍命中、附着、推拉。不换区，不花应变。倒地、冻结、背负倒地者时不能闪避，波及、核、轮末和地形伤害也不行。</p>
 <div class="scroll"><table><thead>
-<tr><th>选择</th><th>公共骰</th><th>个人能量</th><th>结算</th></tr>
+<tr><th>选择</th><th>公共骰</th><th>个人能量</th><th>起始效果 · 高星读角色卡</th></tr>
 </thead><tbody>
 <tr><td>普攻</td><td>任意 1</td><td>+1</td><td>物理 2，看武器特性</td></tr>
 <tr><td>重击</td><td>任意 1，另花 1 体力</td><td>不变</td><td>物理普攻改打 3，保留特性，无基础充能</td></tr>
@@ -2681,7 +2718,7 @@ h1,h2{font-size:18pt;margin-bottom:9pt}h3{margin:13pt 0 4pt;font-size:12pt}h1,h2
 <tr><td>协助、机关、物品、其他</td><td>无</td><td>不变</td><td>帮同区队友检定、操作、吃药、背人、即兴或用写着“动作”的能力，选一</td></tr>
 </tbody></table></div>
 <p><strong>上山下水</strong>　攀爬、游泳、滑翔每段花 1 体力，极险段花 2，冲刺那段另加 1。先付费，有风险才掷。体力可恰好用完，付不起不能硬走。0 体力仍能平地移动、攻击和施法。意外失足可付 1 自救，否则到约定落点受 2 伤害。</p>
-<p><strong>攻击</strong>　选招与目标 → 付清骰、能量和体力 → 掷一次 d20 → 按旧标记判反应 → 算增幅，加入独立伤害、暴伤、精通 → 减伤、盾、生命 → 处理位移与充能。一次群攻指定一名主目标，暴伤与精通只各加一次。</p>
+<p><strong>攻击</strong>　选招与目标 → 付清骰、能量和体力 → 掷一次 d20 → 按旧标记判反应 → 读卡上直伤，加入独立伤害、暴伤、精通和适用加值 → 抗性、甲、减伤、盾、生命 → 处理位移与充能。一次群攻指定一名主目标，暴伤与精通只各加一次。</p>
 <ul>
 <li>暴击只看自然骰面，未暴击也命中。精通只奖励反应触发者，结晶加盾。刷新已有状态不加。普通攻击和战技均可攒能，最多 2。</li>
 <li>生命降到 0 倒地。仍保留顺序位置。若在回合前被扶起可以行动，错过的回合不补。倒地者下轮不供骰，复起不补掷。</li>
@@ -2689,7 +2726,7 @@ h1,h2{font-size:18pt;margin-bottom:9pt}h3{margin:13pt 0 4pt;font-size:12pt}h1,h2
 </ul></section>
 <section id="cards2"><div class="kicker">玩家速查 <em>◆</em> 08 / 02</div><h2>速查二　元素与装备</h2><p>水火冰雷草可挂②，同色刷新②。风、岩不留标记。格数不决定伤害强弱。减一格即②变①或①消失，无反应保留旧标记。箭头左侧是旧附着。</p>
 <div class="scroll"><table><thead>
-<tr><th>组合</th><th>标记怎么变</th><th>直接效果</th></tr>
+<tr><th>组合</th><th>标记怎么变</th><th>直接效果 · 增幅例按原值</th></tr>
 </thead><tbody>
 <tr><td>火→水、冰→火</td><td>清空</td><td>正向蒸发、融化，3 变 6，6 变 12</td></tr>
 <tr><td>水→火、火→冰</td><td>减一格</td><td>反向蒸发、融化，3 变 5，6 变 9</td></tr>
@@ -2708,6 +2745,7 @@ h1,h2{font-size:18pt;margin-bottom:9pt}h3{margin:13pt 0 4pt;font-size:12pt}h1,h2
 <p><strong>有甲先找破法</strong>　木、冰甲用火，火甲用水，水甲用草冰雷，雷甲用冰火草，岩甲用钝击、岩或超载。符合任一种就去一层且本次不减，否则合计减 2。缺克制可同区花一个动作卸一层。首领亮出大招落点后，可以撤出预告区、去拆机关或提前上盾。</p>
 <p><strong>一个技能最多追加一次</strong>　扩散传给第二人打 1 并挂元素或反应，或火打感电同时蒸发和超载并清空，或火雷命中有核的区域催动一枚。额外伤害不能继续传递。感电若只反应一次，在水、雷里选一种可反应的元素。</p>
 <p><strong>草原核</strong>　自然迸发对区内所有敌人打 2。超绽放打区内一人 4。烈绽放打区内所有敌人 3。三者都是草伤，不挂草。自然爆按生成方认敌，催动按催动方认敌。</p>
+<h3>起始配装 · 1★ 武器与 2★ 两件套</h3>
 <div class="scroll"><table><thead>
 <tr><th>配装</th><th>暴击</th><th>暴伤</th><th>精通</th></tr>
 </thead><tbody>
@@ -2716,9 +2754,30 @@ h1,h2{font-size:18pt;margin-bottom:9pt}h3{margin:13pt 0 4pt;font-size:12pt}h1,h2
 <tr><td>精准＋精通</td><td>17+</td><td>+1</td><td>1</td></tr>
 <tr><td>猛攻＋精通</td><td>19+</td><td>+2</td><td>1</td></tr>
 </tbody></table></div>
+<h3>换装速查 · 一行抄完</h3>
+<p><strong>先看武器和整套各几星，再选倾向那一列。</strong> 格内是「暴击门槛／暴伤加值／精通」，已包含常驻加值。2～5★ 武器共用同一档暴击门槛，伤害再查下表。例，4★ 精准武器和 5★ 双暴套抄 13+、暴伤 +3、精通 0。临时降门槛只取最大一项，最低 10+。翻四件套或用掉应变不改这一行。</p>
+<div class="scroll"><table><thead>
+<tr><th>武器</th><th>套装</th><th>精准双暴</th><th>猛攻双暴</th><th>精准精通</th><th>猛攻精通</th></tr>
+</thead><tbody>
+<tr><td>1★</td><td>2★</td><td>15+／2／0</td><td>17+／3／0</td><td>17+／1／1</td><td>19+／2／1</td></tr>
+<tr><td>1★</td><td>4★</td><td>15+／3／0</td><td>17+／4／0</td><td>17+／1／2</td><td>19+／2／2</td></tr>
+<tr><td>1★</td><td>5★</td><td>14+／3／0</td><td>16+／4／0</td><td>16+／1／2</td><td>18+／2／2</td></tr>
+<tr><td>2～5★</td><td>2★</td><td>14+／2／0</td><td>16+／3／0</td><td>16+／1／1</td><td>18+／2／1</td></tr>
+<tr><td>2～5★</td><td>4★</td><td>14+／3／0</td><td>16+／4／0</td><td>16+／1／2</td><td>18+／2／2</td></tr>
+<tr><td>2～5★</td><td>5★</td><td>13+／3／0</td><td>15+／4／0</td><td>15+／1／2</td><td>17+／2／2</td></tr>
+</tbody></table></div>
+<p><strong>再抄主目标伤害。</strong> 斜线依次为通常／反向／正向。只读一格，别再放大。法器元素模式仅限用本色或万能骰。自创技能与次目标看<a href="#rules">总纲第 02、06 章</a>。</p>
+<div class="scroll"><table><thead>
+<tr><th>武器</th><th>普攻</th><th>重击</th><th>法器转色</th><th>通用战技</th><th>通用爆发</th></tr>
+</thead><tbody>
+<tr><td>1～2★</td><td>2</td><td>3</td><td>1／2／2</td><td>3／5／6</td><td>6／9／12</td></tr>
+<tr><td>3★</td><td>2</td><td>4</td><td>1／2／2</td><td>3／5／6</td><td>7／10／13</td></tr>
+<tr><td>4★</td><td>3</td><td>4</td><td>2／3／3</td><td>3／5／6</td><td>7／10／13</td></tr>
+<tr><td>5★</td><td>3</td><td>4</td><td>2／3／3</td><td>4／6／7</td><td>7／10／13</td></tr>
+</tbody></table></div>
 <h3>整备时查价</h3>
 <p><strong>开局</strong>　1★ 武器、任一 2★ 两件套和两件起始小物都免费，另有 1000 摩拉。普通任务成功，每人通常领 2000 或一份约好的实物。物品按<a href="#relics">图鉴第 9 节</a>查价。现货直接买，订购下次整备付钱取货，4★ 先要引荐。估值和非卖都不能买卖。</p>
-<p><strong>普通武器</strong>　1★ 固定倾向，2★ 可找铁匠调整，3★ 可在营地自己调。同一把按 1000、2000、4000 补差升品。4★ 和 5★ 名武按卡取得，星级不给面板额外加值。买断的完好 1～3★ 武器、两件套和耐用奇物半价回售。初始、奖励、借用和消耗品不回售。</p></section>
+<p><strong>普通武器</strong>　1★ 固定倾向，2★ 可找铁匠调整，3★ 可在营地自己调。同一把按 1000、2000、4000 补差升品。4★ 和 5★ 名武按卡取得，交货或换装后重抄上表。买断的完好 1～3★ 武器、两件套和耐用奇物半价回售。初始、奖励、借用和消耗品不回售。</p></section>
 <section id="cards3"><div class="kicker">玩家速查 <em>◆</em> 08 / 03</div><h2>速查三　委托结章后</h2><p>每次完整结章全队共记 1 个里程碑，回安全处看这一行。最后两列是累计上限，生命还要加体质。单次委托不重复记。进阶天赋逐条见<a href="#rules">总纲第 08 章</a>。</p>
 <div class="scroll"><table><thead>
 <tr><th>里程碑</th><th>等级</th><th>这次学到什么</th><th>生命基数</th><th>体力</th></tr>
@@ -2852,6 +2911,11 @@ h1,h2{font-size:18pt;margin-bottom:9pt}h3{margin:13pt 0 4pt;font-size:12pt}h1,h2
 <tr><td>套装星级、价格、来源</td><td>____ 星　______　□ 配发　□ 自购　□ 奖励或借用</td></tr>
 <tr><td>圣遗物</td><td>______　□ 两件　□ 四件　□ 本场已用</td></tr>
 <tr><td>暴击门槛／暴伤／精通</td><td>______+ ／ +______ ／ ______</td></tr>
+<tr><td>物理普攻／重击</td><td>______ ／ ______</td></tr>
+<tr><td>主目标直伤</td><td>通常 ／ 反向 ／ 正向（已含武器）</td></tr>
+<tr><td>法器转色／附魔</td><td>______ ／ ______ ／ ______</td></tr>
+<tr><td>战技／长按</td><td>___ ／ ___ ／ ___　·　___ ／ ___ ／ ___</td></tr>
+<tr><td>爆发</td><td>______ ／ ______ ／ ______</td></tr>
 <tr><td>普攻特性</td><td>______________________________</td></tr>
 <tr><td>设计点与配方</td><td>E ____ ／ ____　Q ____ ／ ____</td></tr>
 <tr><td>战技、目标、效果</td><td>______________________________</td></tr>
@@ -2881,7 +2945,7 @@ h1,h2{font-size:18pt;margin-bottom:9pt}h3{margin:13pt 0 4pt;font-size:12pt}h1,h2
 <p><strong>轮末</strong>　□ 轮末技能　□ 感电与燃烧　□ 到期草原核　□ 花匠保留　□ 收①翻②　□ 未耗体者回 1　□ 清池　□ 检查目标　□ 恢复顺序</p>
 <p><strong>结章</strong>　累计里程碑 ____　全队等级 ____　奖励或代价 ____________________</p>
 <p><strong>场后</strong>　________________________________　<strong>最慢的一次裁定</strong>　________________________________</p></section>
-<section id="gm"><div class="kicker">主持人手册 <em>◆</em> 09 / 00</div><h1>主持人手册 · 从一张地图到一段旅程</h1><blockquote><a href="#rules">规则书 v0.15</a>　·　<a href="#start">入门委托</a>　·　<a href="#cards">桌边速查</a></blockquote>
+<section id="gm"><div class="kicker">主持人手册 <em>◆</em> 09 / 00</div><h1>主持人手册 · 从一张地图到一段旅程</h1><blockquote><a href="#rules">规则书 v0.16</a>　·　<a href="#start">入门委托</a>　·　<a href="#cards">桌边速查</a></blockquote>
 <blockquote>本册的预算是备团起点。最后一节的扩展模块逐项启用，入门委托不需要它们。</blockquote></section>
 <section id="gm1"><div class="kicker">主持人手册 <em>◆</em> 09 / 01</div><h2>1　用六个问题准备一场委托</h2><div class="scroll"><table><thead>
 <tr><th>写下什么</th><th>盐仓回声示例</th></tr>
@@ -2950,6 +3014,17 @@ h1,h2{font-size:18pt;margin-bottom:9pt}h3{margin:13pt 0 4pt;font-size:12pt}h1,h2
 <tr><td>10</td><td>39／9</td><td>46／10</td><td>53／11</td><td>两段有联系的目标，允许撤离或交涉获胜，不增加首领行动次数</td></tr>
 </tbody></table></div>
 <p>首领单独按印刷生命 + 9 ×（人数 − 4）+ 等级 − 1 起算。轻松减人数，危险加人数。扣掉护卫预算耐久后不得低于 6 × 人数，过低就撤护卫。首领战峰值上限至少 6。详例与 36 套可选阵容见魔物志第 5、6 节。</p>
+<h3>高星队伍是否需要多加生命</h3>
+<p>先让好装备缩短战斗。若队伍经常两轮打完，你希望下场世界首领能出第三招，可以在开场前选一次下表。只用于<strong>常规难度、没有护卫或限时目标的单体世界首领</strong>。先按正常公式算生命，再按整队选一行。不能叠用，公布生命后就固定。</p>
+<div class="scroll"><table><thead>
+<tr><th>出战配装</th><th>给该首领加多少生命</th></tr>
+</thead><tbody>
+<tr><td>至少半队持 5★ 武器并穿四件套</td><td>每名队员折算 2 点，四人共加 8</td></tr>
+<tr><td>其余队伍中，至少半队持 4★ 以上武器并穿四件套</td><td>每名队员折算 1 点，四人共加 4</td></tr>
+<tr><td>其余情况，或想让一场战斗更短</td><td>照常</td></tr>
+</tbody></table></div>
+<p>“半队”向上取整，按同一人同时符合武器和套装来数。四人 10 级打首14，基准 44 生命，按上表可选 48 或 52。只调一次生命，抗性、伤害、行动与掉落不动。<a href="encounter.html">遭遇工坊</a>默认照常，备团时可手选。具体试算见<a href="#audit">设计复核</a>。混装建议是估算。</p>
+<p>群战可让敌人分散站位。固定剧情、分幕周本、护送和抢时间的战斗保留原值，尤其不要每一幕再加一次。若高星角色总在队友出手前清场，下一战安排两处同时需要响应的目标。</p>
 <h3>固定剧本与旧模板的生命参考</h3>
 <p>以下用于守闸机、潮线吊车和初版自制敌人。它按原始生命和一轮预期直伤估计，已给出剧情数值的场景无需再按通用战斗加一次血。</p>
 <p><strong>先问要打多久。</strong> 起始人物通常要花两个动作充能，第三次出手才有机会爆发。短战适合展示武器，三轮左右才容易看见完整配合。目标的生命池只是起点，多个敌人的行动数、距离、控制和支线动作往往更重要。</p>
@@ -3063,7 +3138,7 @@ h1,h2{font-size:18pt;margin-bottom:9pt}h3{margin:13pt 0 4pt;font-size:12pt}h1,h2
 <p>让玩家把通用战技替换为“留印”。照常付费、充能，打 1 点自身元素伤害并在目标旁放一枚自己的印。<strong>下一位队友</strong>直接攻击该目标并结算完毕后，若目标仍在场，移除印并补 1 点同元素伤害，允许一次附着和一次主反应。没有暴击、精通、充能或追加机会。施印者下个实际回合开始或倒地时移除未用印。全队最多一枚，新印要经旧印持有人同意才覆盖。这个教学招等同于 C01 加 X21，不额外多给一枚印。用它演示后台接力，先别再加独立召唤物回合。</p>
 <h3>D. 长线旅行</h3>
 <p>一段危险旅途只问三个问题。向导选路，后勤解决水与食物，守夜人应对夜间意外。每项交给不同玩家。合理资源能直接解决，仍有风险时才做 DC 10 或 15 检定。每次失败选一项事先公开的代价，例如消耗一次性物品、晚到一步、暴露踪迹。旅途事件给下一场的地图或谈判增加一个具体条件。若旅途本身没有决定要做，直接抵达。</p></section>
-<section id="monsters"><div class="kicker">魔物志 <em>◆</em> 10 / 00</div><h1>提瓦特魔物志 · 主持人用书</h1><blockquote><a href="#rules">规则总纲 v0.15</a>　·　<a href="encounter.html">打开遭遇工坊</a>　·　<a href="#gm">主持人手册</a>　·　<a href="#cards">桌边速查</a></blockquote>
+<section id="monsters"><div class="kicker">魔物志 <em>◆</em> 10 / 00</div><h1>提瓦特魔物志 · 主持人用书</h1><blockquote><a href="#rules">规则总纲 v0.16</a>　·　<a href="encounter.html">打开遭遇工坊</a>　·　<a href="#gm">主持人手册</a>　·　<a href="#cards">桌边速查</a></blockquote>
 <p><strong>单独开周本</strong>　多阶段挑战另见<a href="#weekly">周本讨伐手册</a>和<a href="weekly.html">周本场记</a>。本册 40 组世界首领单独计数，周本不用本册的生命缩放与增援预算。</p>
 <p>守在井边的岩盾丘丘暴徒不肯追人。两名射手一左一右，却连一箭都不往水桶上放。等冒险者看清盾后藏着的小脚印，这一仗就有了别的打法。</p>
 <p>这里有 <strong>96 种普通敌人、80 种精英、40 组世界首领</strong>。编号可以直接在规则书或遭遇工坊中搜索。同一类的不同元素与武装各占一行，多体首领作为一场遭遇。只带要用的几行上桌即可。</p></section>
@@ -3490,6 +3565,7 @@ h1,h2{font-size:18pt;margin-bottom:9pt}h3{margin:13pt 0 4pt;font-size:12pt}h1,h2
 <p><strong>同一批敌人换队伍</strong>　精01 木盾丘丘暴徒、普19 丘丘人和普25 射手，耐久为 13 + 2 + 5 + 4 = 24，峰为 3 + 1 + 2 = 6。四人 1 级低于耐久上限且刚好用满峰值。三人 1 级撤射手，变成 20／4。五人 1 级再加普22 木盾丘丘人，合为 32／7。四人 6 级可以把普19 换成精03 冰盾丘丘暴徒，变成 34／8。不要同时加血、加速和加伤。</p>
 <p><strong>反应会让账面失真</strong>　精54 与精55 合计 30／8，四人 6 级常规档看似够用。若两者总能贴到同一人，单算两次首招就有 3 雷 + 3 火 + 2 超载，旁人还可能受波及。多留 2 点后峰成 10，超出常规的 8。可让第二名从另一处入口较晚入场，或只留一名并给他带一位普通斥候。能否稳定合击由出场位置和选人条件决定。</p>
 <h3>世界首领的独立算法</h3>
+<p>高星配装默认沿用原预算。常规档无护卫、无限时的单体世界首领若要争取第三轮，可选<a href="#gm">主持人手册第 3 节</a>的调整。半数以上队员同时穿四件套并持 4★ 以上武器时加队伍人数，半数以上同时穿四件套并持 5★ 时改为加两倍人数。开战前选一档，禁止叠用。其他战斗照旧。</p>
 <p>世界首领使用<strong>单体生命公式</strong>，不再套群战耐久。单独出一张首领卡，以四人 1 级的印刷生命为起点。</p>
 <div class="scroll"><table><thead>
 <tr><th>要调整的事</th><th>怎么改</th></tr>
@@ -3568,7 +3644,7 @@ h1,h2{font-size:18pt;margin-bottom:9pt}h3{margin:13pt 0 4pt;font-size:12pt}h1,h2
 <li><strong>特殊机制</strong>对照<a href="https://wiki.biligame.com/ys/蕴光月幻蝶">蕴光月幻蝶</a>、<a href="https://wiki.biligame.com/ys/霜夜巡天灵主">霜夜巡天灵主</a>和<a href="https://wiki.biligame.com/ys/深黯魇语之主">深黯魇语之主</a>。本团不额外要求月兆、夜魂等角色系统，用现有七元素、体力、治疗和场景动作替代。</li>
 <li><strong>全部数值、技能简称、攻击顺序、机关与奖励情节</strong>均为本团设计。预算有规则和算例校验，尚未进行整团真人平衡测试。</li>
 </ul></section>
-<section id="weekly"><div class="kicker">周本讨伐 <em>◆</em> 11 / 00</div><h1>周本讨伐手册 · 十五场长战</h1><blockquote><a href="#rules">规则总纲 v0.15</a>　·　<a href="weekly.html">周本场记</a>　·　<a href="#monsters">魔物志</a>　·　<a href="#relics">装备与奇物</a></blockquote>
+<section id="weekly"><div class="kicker">周本讨伐 <em>◆</em> 11 / 00</div><h1>周本讨伐手册 · 十五场长战</h1><blockquote><a href="#rules">规则总纲 v0.16</a>　·　<a href="weekly.html">周本场记</a>　·　<a href="#monsters">魔物志</a>　·　<a href="#relics">装备与奇物</a></blockquote>
 <p><strong>第一场推荐周01。</strong> 画三座平台，拿两枚硬币压住龙爪。告诉玩家哪座平台将裂开，再让他们商量谁来松爪，谁把爆发留到下一幕。只用纸笔时，撕下所选的一页，放在本册第 1 节旁边即可。</p>
 <p>以下包含原作后期讨伐机制与名称。每场保留一个值得玩家一起破解的难题。原作单人挑战也可整队参加。卡面另起桌面场名，地形、动作、分幕、伤害和战利品用途都是本团设计。按<a href="https://genshinimpact.th.gl/guides/all-weekly-and-world-bosses">征讨与狼领挑战清单</a>和<a href="https://gamewith.jp/genshin/article/show/421523">分地区周本目录</a>核对至永恒超验统辖矩阵。两场博士相关挑战各有入口和材料。北风的王狼用野外试炼开场。</p>
 <div class="scroll"><table><thead>
@@ -4026,10 +4102,39 @@ h1,h2{font-size:18pt;margin-bottom:9pt}h3{margin:13pt 0 4pt;font-size:12pt}h1,h2
 <li><strong>想经营人情</strong>　小骆愿做向导，但他希望冒险者陪他一起去认错。</li>
 <li><strong>想扩展装备</strong>　持有渡口巡卫两件套的人可接下“重新校准制动线”个人任务。验收完毕再解锁四件套。</li>
 </ul></section>
-<section id="audit"><div class="kicker">设计复核 <em>◆</em> 13 / 00</div><h1>设计复核 · v0.15 的选择与试跑依据</h1><blockquote><a href="#rules">回到规则书</a>　｜　这是给组团者和规则作者的附录。首次游玩可以跳过。</blockquote>
+<section id="audit"><div class="kicker">设计复核 <em>◆</em> 13 / 00</div><h1>设计复核 · v0.16 的选择与试跑依据</h1><blockquote><a href="#rules">回到规则书</a>　｜　这是给组团者和规则作者的附录。首次游玩可以跳过。</blockquote>
 <blockquote>本次执行的是条文审读、案例推演、装备期望计算和固定策略模拟。没有组织真人试玩，也没有测量真实查表时间。以下概率不能直接视作胜率。</blockquote></section>
-<section id="audit1"><div class="kicker">设计复核 <em>◆</em> 13 / 01</div><h2>新版　装备、摩拉与职业成长</h2><h3>五档品质买到了什么</h3>
-<p>价签是本团的经济规则。玩家只要抄星级、购价或取得条件，钱袋用一个整数。升品改善调整配装的便利性，名武提供原有的特技，传世物件可以追查来历。物品的故事价值和战斗面板分开。保留四种暴击与精通组合，技能点、敌人生命、伤害和每战次数都不随星级提高。</p>
+<section id="audit1"><div class="kicker">设计复核 <em>◆</em> 13 / 01</div><h2>新版　装备、摩拉与职业成长</h2><h3>一把武器和一套圣遗物能差多少</h3>
+<p>原作的武器基础攻击、圣遗物主副词条、暴击率、暴伤与精通都会影响配装。本团用武器决定哪些招式提高 1 点，套装保留双暴或精通的选择。星级提高常驻数字，特技仍按原次数使用。为避免蒸发、融化把这 1 点变成 2 点，按招式原值增幅后才写入。没有新增掷骰或每轮次数。一次换装最多改三项面板和几行技能直伤。</p>
+<p><strong>把五次出手拆开看。</strong> 下表只算每次攻击的平均额外点数（暴击概率乘固定暴伤，另加精通乘反应占比），不计武器直伤、特技和抗性。假定五次中有两次亲自触发可加伤的反应，结晶的精通应单列为盾。</p>
+<div class="scroll"><table><thead>
+<tr><th>武器与套装</th><th>精准双暴</th><th>猛攻双暴</th><th>精准精通</th><th>猛攻精通</th></tr>
+</thead><tbody>
+<tr><td>1★ 与 2★</td><td>0.60</td><td>0.60</td><td>0.60</td><td>0.60</td></tr>
+<tr><td>3★ 与 4★</td><td>1.05</td><td>1.00</td><td>1.05</td><td>1.10</td></tr>
+<tr><td>5★ 与 5★</td><td>1.20</td><td>1.20</td><td>1.10</td><td>1.20</td></tr>
+</tbody></table></div>
+<p>五星双暴配精准是 40% × 3，配猛攻是 30% × 4。五星精通配精准是 30% × 1 再加每次反应 2 点，配猛攻是 20% × 2 再加每次反应 2 点。五次有三次自己触发时，两条精通路线分别是 1.50 与 1.60。五次全是先手，精通就只剩 0.30 和 0.40。主目标直伤另看武器。无反应通用战技的精准双暴平均由 3.60 变为 5.20，而正向爆发由 12.60 变为 14.20。便宜的一骰普攻在四星时已打 3，战技的元素、附着和射程此时更重要。</p>
+<h3>首14 · 相同骰序换装备</h3>
+<p>用后文同一支水岩火雷队、相同站位与行动策略，各跑 5000 次。四人换成表中相同的星级，保留各自倾向与套装类型。四件套只计常驻数值。全攻按爆发、战技、普攻依次选择，破招方案第二轮让岩角色改做操作。下表是<strong>两轮内击倒比例</strong>，没有假定玩家能稳定打出最优连招。</p>
+<div class="scroll"><table><thead>
+<tr><th>等级</th><th>武器与套装</th><th>首领生命</th><th>全攻</th><th>破招</th></tr>
+</thead><tbody>
+<tr><td>5</td><td>1★ 与 2★</td><td>39</td><td>1.9%</td><td>0.1%</td></tr>
+<tr><td>5</td><td>3★ 与 4★</td><td>39</td><td>14.5%</td><td>3.2%</td></tr>
+<tr><td>5</td><td>4★ 与 5★</td><td>39</td><td>23.0%</td><td>6.1%</td></tr>
+<tr><td>5</td><td>4★ 与 5★</td><td>43</td><td>4.5%</td><td>0.5%</td></tr>
+<tr><td>8</td><td>5★ 与 5★</td><td>42</td><td>70.7%</td><td>28.4%</td></tr>
+<tr><td>8</td><td>5★ 与 5★</td><td>50</td><td>6.8%</td><td>0.4%</td></tr>
+<tr><td>10</td><td>1★ 与 2★</td><td>44</td><td>0.0%</td><td>0.0%</td></tr>
+<tr><td>10</td><td>4★ 与 5★</td><td>44</td><td>2.8%</td><td>0.1%</td></tr>
+<tr><td>10</td><td>5★ 与 5★</td><td>44</td><td>49.3%</td><td>14.0%</td></tr>
+<tr><td>10</td><td>5★ 与 5★</td><td>52</td><td>2.6%</td><td>0.0%</td></tr>
+</tbody></table></div>
+<p><strong>为什么四星先强化普攻。</strong> 同一批 5 级全攻、4★ 配 5★、39 生命的试算中，若换成先强化战技，两轮内击倒从 23.0% 升到 89.7%。该策略优先花本色骰打战技，高频直伤过早提高会挤掉破招和爆发。保留四星普攻的收益。10 级、双五星、52 生命这一行，三轮内击倒的两种方案均为 100.0%。GM 确实希望看到第三轮时，才建议用<a href="#gm">主持人手册第 3 节</a>的可选档。</p>
+<p><strong>复核。</strong> 随机种子 614，百分数取一位小数。这里只测试一名抗物首领，未覆盖多目标、自创技能、重击优先队、首领免疫或混合星级。真人试团可记录每场第一次爆发在第几轮、普攻是否挤掉战技、四件套翻面后有没有误减常驻数值。</p>
+<h3>五档品质买到了什么</h3>
+<p>价签是本团的经济规则。玩家只要抄星级、购价或取得条件，钱袋用一个整数。升品改善调整配装的便利性，名武提供原有的特技，传世物件可以追查来历。星级与倾向一起决定战斗面板，技能设计点、敌人基础生命和每战次数不受影响。</p>
 <div class="scroll"><table><thead>
 <tr><th>假设</th><th>账面结果</th><th>回看设计</th></tr>
 </thead><tbody>
@@ -4215,7 +4320,7 @@ h1,h2{font-size:18pt;margin-bottom:9pt}h3{margin:13pt 0 4pt;font-size:12pt}h1,h2
 </thead><tbody>
 <tr><td>旧人物曲舟加入港口出身和船员职业</td><td>仍有说服、察觉、航海训练三项熟练，速度仍为 6</td></tr>
 <tr><td>万民堂外派厨师带营养袋与两份食物</td><td>一场最多有一次不花动作的喂食。下一次须花动作，不能重复喂同一人恢复料理</td></tr>
-<tr><td>精准「渔获」和绝缘四件同时可用</td><td>原面板 15+、+2、0。可选择省一骰，或按原价把本次门槛降到 13+。不能同一次两项全开</td></tr>
+<tr><td>精准「渔获」和绝缘四件同时可用</td><td>常驻面板 13+、+3、0。可选择省一骰，或按原价把本次门槛降到 11+。不能同一次两项全开</td></tr>
 <tr><td>身上有来自料理的 +1 和名武的 +2</td><td>固定物品加值只取 +2，暴伤和精通按角色卡另结</td></tr>
 <tr><td>没带日常物品，只带一件奇物</td><td>若营养袋里没食物不能凭空复苏。基础急救依然可用</td></tr>
 <tr><td>任务遗物与奇物借用完毕</td><td>钥匙按任务消耗，不占奇物位。暂借奇物交还后，清掉它的能力</td></tr>
@@ -4249,7 +4354,7 @@ h1,h2{font-size:18pt;margin-bottom:9pt}h3{margin:13pt 0 4pt;font-size:12pt}h1,h2
 <section id="audit10"><div class="kicker">设计复核 <em>◆</em> 13 / 10</div><h2>3　第一遍复核 · 从空白人物到收场</h2><div class="scroll"><table><thead>
 <tr><th>遇到的问题</th><th>改动</th><th>复查的例子</th></tr>
 </thead><tbody>
-<tr><td>旧预设只有三种，混搭后可能重复获得暴伤</td><td>只抄四行组合表之一，旧稿标注归档</td><td>精准法器＋精通套为 17+、+1、1，不能再加预设</td></tr>
+<tr><td>旧预设只有三种，混搭后可能重复获得暴伤</td><td>起始装备只抄四行组合表之一，旧稿标注归档</td><td>精准法器＋精通套为 17+、+1、1，不能再加预设</td></tr>
 <tr><td>同一把弓在通则和武器表中的射程冲突</td><td>普攻只查武器，战技与爆发另查技能</td><td>同区不能用弓普攻，可以用水战技或退一区</td></tr>
 <tr><td>付骰前先掷暴击会改变队伍分配</td><td>目标、费用、追加选择先确定，支付后掷</td><td>猛攻双暴火战技打水②，16 打 5，17 打 8，都剩水①</td></tr>
 <tr><td>延后的人是否还占留骰与点名位</td><td>只挪自己的顺序牌，原速度不变</td><td>水系延后，守闸机仍打曲舟。等待期间继续留一枚</td></tr>
@@ -4288,7 +4393,7 @@ h1,h2{font-size:18pt;margin-bottom:9pt}h3{margin:13pt 0 4pt;font-size:12pt}h1,h2
 </tbody></table></div>
 <p><strong>改动一</strong>　原先统一的 32 生命让五人全攻时几乎看不到爆发。新例把机关战和纯战斗分开。开闸按 24、32、40 起步，因为要分人操作。想稳定进入第三轮的单目标战用每人约 9～10 点首领生命起步。实际调整先看目标是否会反击、队伍是否需要救援。</p>
 <p><strong>改动二</strong>　四色队伍通常能配齐，但纯色队争同色。每枚骰重掷前后至少一次得到火或万能的概率为 7/16。八枚里至少四枚可用的精确概率约 49.38%，与模拟相近。保留一次全队重掷、后手留骰和灯市乐师的改色。先教分配，暂不再添加可兑换的资源。</p>
-<h3>双暴与精通</h3>
+<h3>双暴与精通 · 起始装备</h3>
 <p>每次攻击的平均暴击加值为精准双暴 0.6、猛攻双暴 0.6、精准精通 0.2、猛攻精通 0.2。每五次攻击只要有两次自己触发反应且精通用于伤害，四种组合的期望额外伤害都是 3。多于两次时精通偏强，少于两次时双暴偏强。结晶需把 1 点收益列为护盾。此比较没有计入武器的机动性和四件效果。</p>
 <h3>复现范围</h3>
 <p>测试使用固定随机种子、开闸三条路线、关键反应数值、配装与文本交叉检查。试跑脚本只实现这几支单靶队的必要行为。上面的范围连锁、剧情和便利性通过逐步推演审读，没有用程序模拟一整桌人的判断。</p></section>

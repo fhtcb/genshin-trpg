@@ -64,6 +64,15 @@ input:not([type=checkbox]),select,textarea{width:100%;display:block;margin-top:3
 #turnStatus{padding:10px 0 8px;font-size:14px}#play button{font-size:14px;min-height:34px;padding:6px 9px}
 #play .btns{gap:6px;margin:0 0 6px}#play .hint{margin-top:5px}
 #play .check{margin-top:8px}select:disabled,input:disabled{color:#687b74;background:#f1f2ec}
+#gearView{border:1px solid #b8cfc3;background:#f0f6ef;border-radius:10px;padding:12px 14px;color:#143e38;font-size:14px}
+#gearView h3{font-size:15px;display:flex;align-items:center;gap:8px;margin:0}
+#gearStats{margin:6px 0;font-weight:bold}
+#gearView table{width:100%;border-collapse:collapse;text-align:center;font-variant-numeric:tabular-nums}
+#gearView th,#gearView td{padding:3px 0;border-bottom:1px solid #d3e3d7;text-align:center}
+#gearView tr>:first-child{text-align:left}
+#gearView th{font-size:13px;color:#496658}
+#gearView td:not(:first-child){font-weight:bold}
+#gearView p.hint{margin:7px 0 0;color:#52695c}
 #moneyBox{padding:14px;background:#f8f5eb;border:1px solid #dfd6bc;border-radius:9px;font-size:14px;line-height:1.6}
 #moneyBox h3{display:flex;align-items:center;gap:6px;margin-bottom:5px}
 .moneyHead,.priceRow{display:grid;grid-template-columns:minmax(0,1fr) minmax(145px,38%);gap:10px;align-items:center}
@@ -84,7 +93,7 @@ input:not([type=checkbox]),select,textarea{width:100%;display:block;margin-top:3
 @media print{@page{size:A4;margin:14mm}body,main,article,#card{background:white;display:block;position:static;overflow:visible;padding:0;margin:0;max-height:none;box-shadow:none}form,header,.btns,#status,.hint,#play{display:none}#card{padding-top:8px}#card p{font-size:10pt;margin:3pt 0;line-height:1.45;break-inside:avoid}#card h3{margin:7pt 0 3pt;font-size:11pt;break-after:avoid}#nums{padding:6px 0}#card h2{font-size:18pt}}
 </style></head>
 <body>
-<header><h1>角色工坊 <small>原神桌上剧团　/　v0.15</small></h1><a id="jump" href="#player">角色卡与回合助手</a><a href="index.html#heritage" target="_blank" rel="noopener">查阅角色志与图鉴 ↗</a></header>
+<header><h1>角色工坊 <small>原神桌上剧团　/　v0.16</small></h1><a id="jump" href="#player">角色卡与回合助手</a><a href="index.html#heritage" target="_blank" rel="noopener">查阅角色志与图鉴 ↗</a></header>
 <main>
 <form id="editor" autocomplete="off" onsubmit="return false">
 <div class="panel"><h3><i>01</i>出身与背景</h3>
@@ -158,7 +167,13 @@ input:not([type=checkbox]),select,textarea{width:100%;display:block;margin-top:3
 <label class="wide" id="gradeBox">普通武器品质<select id="weaponGrade"></select></label>
 <p id="weaponTerms" class="wide hint"></p>
 <label class="wide">圣遗物<select id="relic"></select></label>
-<label class="wide check"><input type="checkbox" id="four">已解锁四件套能力</label>
+<label class="wide check"><input type="checkbox" id="four">已解锁四件套 · 更新星级与能力</label>
+<div id="gearView" class="wide" aria-live="polite">
+<h3><span id="gearHeading"></span><a class="rulelink" href="index.html#rules3" target="_blank" rel="noopener">查星级规则 ↗</a></h3>
+<p id="gearStats"></p>
+<table aria-label="含武器星级的主目标直伤"><thead><tr><th>主目标</th><th>通常</th><th>反向</th><th>正向</th></tr></thead><tbody id="gearHits"></tbody></table>
+<p class="hint">直伤已含星级，每次只读一格。暴击加暴伤，触发反应加精通，结晶改加盾。次目标、追击和波及用原值。</p>
+</div>
 <label class="wide">随身奇物<select id="gadget"></select></label>
 <label>小物一<select id="item1"></select></label><label>小物二<select id="item2"></select></label>
 <label class="wide">受托保管的剧情遗物（不占格）<select id="quest"></select></label>
@@ -493,11 +508,13 @@ function describeRecipe(key,element){
   const expiry=parts.includes('X21')?'自己下个实际回合开始':parts.some(p=>['X22','X29','X35'].includes(p))?'本轮末':'自己下个实际回合结束';
   notes.push('□ 留场一次，至'+expiry+'。'+(lingering[5].includes('追击')?'全队一张追击牌。追击不暴击、不加精通、不充能、无追加。':''))
  }
- if(b[4]&&('水火冰'.includes(element)||parts.includes('X19'))){
-  const d=b[4];
-  const rate=n=>element==='冰'?'反向 '+Math.ceil(n*1.5):element==='水'?'正向 '+2*n:'反向 '+Math.ceil(n*1.5)+'，正向 '+2*n;
-  notes.push((parts.includes('X19')?'借色后按相应属性增幅。':'')+'若触发增幅，每名直击 '+d+'，'+rate(d)+'。'+(parts.includes('X42')?'折返分伤时主目标按 '+(d-1)+'，'+rate(d-1)+'。':''))
+ if(b[4]){
+  const d=b[4],star=panel().boost[key],color=parts.includes('X19')?'借色':element;
+  notes[0]='招式原值，'+notes[0];
+  notes.push((color==='借色'?'借色后按实际颜色选增幅。':'')+'主目标 '+hitText(d,star,color)+'。'+(b[1]==='单'?'':'次目标 '+hitText(d,0,color)+'。'));
+  if(parts.includes('X42')&&d>=2)notes.push('折返分伤时主目标 '+hitText(d-1,star,color)+'，另一人仅受 1 点波及。')
  }
+ if(parts.includes('X31')||parts.includes('X32'))notes.push('转色普攻按出手者武器，4★ 起主目标增幅后再加 1，只有一次。');
  return {key,mode,ids,notes,spent,cap,errors,lingering:!!lingering}
 }
 function renderRecipe(key,element){
@@ -569,7 +586,7 @@ function loadoutPrices(){
  const notes={'1':'固定当前倾向。','2':'在安全聚落找铁匠可免费重调倾向。','3':'安全营地可自行重调倾向。'};
  $('weaponTerms').textContent=named?'名武按图鉴固定倾向，特技占应变。'+D[w][4]:notes[rank]+' 改倾向后重查面板，战斗中锁定。';
  const rows=[['weapon',named?w:'普通'+rank,named?D[w][0]:D[w.slice(0,2)][0]+' · '+w.slice(2)],
-  ['relic',(r.startsWith('S')?'S':r)+(four?'+':''),D[r][0]+(four?' · 四件':' · 两件')]];
+  ['relic',relicKey(r,four),D[r][0]+(four?' · 四件':' · 两件')]];
  for(const id of ['gadget','item1','item2','quest'])if(v(id))rows.push([id,v(id),D[v(id)][0]]);
  return rows;
 }
@@ -657,14 +674,18 @@ $('undoMora').onclick=()=>{
  }
 };
 $('mora').addEventListener('input',()=>{receipt=null;refresh()});
+function relicOptions(){
+ const four=$('four').checked;
+ choose('relic',[...keys('S'),...keys('A')].map(k=>[k,D[k][0]+' · '+D[k][1]+(four?'　四件 ':'　两件 ')+priceTag(relicKey(k,four),true)]));
+}
 function equipment(){
  const adv=$('advanced').checked;
  choose('weaponGrade',['1','2','3'].map(star=>[star,priceTag('普通'+star)+' 摩拉']),adv?v('weaponGrade'):'1');
  let base=keys('T').flatMap(k=>['精准','猛攻'].map(c=>[k+c,D[k][0]+' · '+c]));
  if(adv)base=base.concat(keys('W').map(k=>[k,k+' '+D[k][0]+' · '+D[k][1]+'　'+priceTag(k,true)]));
  choose('weapon',base);
- choose('relic',[...keys('S'),...keys('A')].map(k=>[k,D[k][0]+' · '+D[k][1]+'　'+priceTag(k.startsWith('S')?'S':k,true)]));
  $('four').disabled=!adv;if(!adv)$('four').checked=false;
+ relicOptions();
  choose('gadget',[['','未携带'],...(adv?offers('G'):[])]);
  $('gadget').disabled=!adv;
  choose('quest',[['','未受托'],...(adv?offers('Q'):[])]);
@@ -684,13 +705,64 @@ function attrSetup(){
  })
 }
 attrSetup();
-function panel(w,a){
+function relicKey(id,four){return (id.startsWith('S')?'S':id)+(four?'+':'')}
+function panel(w=v('weapon'),a=v('relic'),grade=v('weaponGrade'),four=$('four').checked){
  const named=w[0]==='W';
  let [type,style]=named?D[w][1].split('·'):[D[w.slice(0,2)][0],w.slice(2)];
  if(type==='长柄')type='长柄武器';
  const normal=keys('T').map(k=>D[k]).find(row=>row[0]===type);
  const acc=style==='精准',duo=D[a][1]==='双暴';
- return {named,type,style,normal,crit:(acc?17:19)-(duo?2:0),bonus:(acc?1:2)+(duo?1:0),em:duo?0:1};
+ const ws=market.tags[named?w:'普通'+grade][0],as=market.tags[relicKey(a,four)][0];
+ const crit=(acc?17:19)-(duo?2:0)-(ws>=2)-(as===5);
+ const bonus=(acc?1:2)+(duo?(as>=4?2:1):0),em=duo?0:(as>=4?2:1);
+ return {named,type,style,normal,crit,bonus,em,ws,as,rate:5*(21-crit),
+  boost:{normal:Number(ws>=4),heavy:Number(ws>=3),skill:Number(ws>=5),hold:Number(ws>=5),burst:Number(ws>=3)}};
+}
+// 只增幅招式原值，星级只写入主目标三格各一次。
+function values(n,extra,element){
+ const reverse='火冰'.includes(element)||element==='借色',forward='火水'.includes(element)||element==='借色';
+ return n?[n+extra,reverse?Math.ceil(n*1.5)+extra:'—',forward?2*n+extra:'—']:['辅助','—','—'];
+}
+function hitText(n,extra,element){
+ const [base,rev,fwd]=values(n,extra,element);
+ return String(base)+(rev==='—'?'':'，反向 '+rev)+(fwd==='—'?'':'，正向 '+fwd)
+}
+function presetBase(key,element){
+ const slot=key==='skill'?'战技':'爆发';
+ const base=v(key)==='0'?(key==='skill'?'C03':'C06'):forgeData.old.find(r=>r[0]===element&&r[1]===slot)[3].split(' ')[0];
+ return forgeData.base[base]
+}
+function presetPower(key,element){return presetBase(key,element)[4]}
+function technique(key,element,custom,kit){
+ if(custom[key])return custom[key].name;
+ const skill=key==='skill',n=presetPower(key,element),preset=D['K'+element][skill?0:1];
+ if(!n)return preset;
+ const hit='主目标 '+hitText(n,kit.boost[key],element)+'（'+element+'）。';
+ if(v(key)==='0')return hit;
+ const [name,effect]=preset.split(' · ');
+ const multi=presetBase(key,element)[1]==='双';
+ const rest=effect.replace(/^.*?\d+(?: 点[水火冰雷风岩草]伤)?[，。]/,'');
+ return name+' · '+(multi?'同一可见区域至多两人。':'')+hit+(multi?'次目标 '+hitText(n,0,element)+'。':'')+rest
+}
+function preview(kit,element,custom){
+ const {ws,as,boost,crit,rate,bonus,em,type}=kit;
+ $('gearHeading').textContent='武器 '+ws+'★　套装 '+as+'★';
+ $('gearStats').textContent='暴击 '+crit+'+（'+rate+'%）　暴伤 +'+bonus+'　精通 '+em;
+ const body=$('gearHits');body.replaceChildren();
+ function row(label,n,action,color){
+  const r=body.insertRow();
+  for(const item of [label,...values(n,boost[action],color)])r.insertCell().textContent=item
+ }
+ row('普攻',2,'normal','物');row('重击',3,'heavy','物');
+ if(type==='法器')row('法器转色',1,'normal',element);
+ for(const [key,label] of [['skill','战技'],['burst','爆发']]){
+  if(!custom[key])row(label,presetPower(key,element),key,element);
+  else for(const m of custom[key].modes){
+   const n=forgeData.base[m.ids[0]][4],color=m.ids.includes('X19')?'借色':element;
+   row(m.mode,n,m.key,color);
+   if(m.ids.includes('X42')&&n>=2)row('折返分伤',n-1,m.key,color)
+  }
+ }
 }
 const ranks=keys('L').map(k=>D[k]);
 const rankAt=m=>ranks.filter(r=>Number(r[0])<=m).length;
@@ -754,7 +826,7 @@ function refresh(){
  const bg=backgroundProfile();storyPreview(bg);
  const {origin,source,mix,note:lineageRule}=lineagePreview();
  const home=get('home'),w=v('weapon'),art=get('relic');
- const {named,type,style,normal,crit,bonus,em}=panel(w,v('relic'));
+ const kit=panel(),{named,type,style,normal,crit,bonus,em,boost}=kit;
  const count=Number(v('stones')),level=rankAt(count),row=ranks[level-1],cap=Number(row[2]),next=ranks[level];
  const prof=[v('js'),v('freeSkill'),v('third')], element=v('vision'),hp=10+stats[2]+Number(row[1]),speed=3+stats[1];
  const progress=level+' 级　'+(next?'再记 '+(Number(next[0])-count)+' 个升级':'等级已满');
@@ -776,8 +848,9 @@ function refresh(){
    prof.push(v(k))
  }
  tracker(level,cap);
- const talents=D['K'+element],four=$('four').checked;
+ const four=$('four').checked;
  const built=makeSkills(element),custom=built.custom;
+ preview(kit,element,custom);
  const goods=showPrices(),balance=currentMora();
  const messages=built.errors.slice();
  if(balance===null)messages.push('钱袋应为非负整数');
@@ -797,7 +870,7 @@ function refresh(){
   let p=put('p','');put('strong',label+'　',p);p.append(body);
   md+='- **'+label+'**　'+safe(body)+'\n'
  }
- const name=v('hero')||'未命名的旅人',stamp='原神桌上剧团　/　v0.15　·　'+element+'神之眼';
+ const name=v('hero')||'未命名的旅人',stamp='原神桌上剧团　/　v0.16　·　'+element+'神之眼';
  put('div',stamp).id='stamp';put('h2',name+' · '+c.name);
  md='# '+safe(name)+' · '+c.name+'\n\n'+stamp+'\n\n';
  line('出身',home[0]+' · '+home[1]);
@@ -813,6 +886,8 @@ function refresh(){
  const metrics=[['生命',hp],['体力',cap],['速度',speed],['暴击',crit+'+'],['暴伤','+'+bonus],['精通',em]];
  for(const [label,val] of metrics)put('b',val,put('span',label,nums));
  md+='- '+metrics.map(([k,n])=>k+' '+n).join('　')+'\n';
+ line('攻击面板','武器 '+kit.ws+'★ · 套装 '+kit.as+'★。暴击率 '+kit.rate+'%，临时降门槛只取最高，最低 10+。');
+ line('直伤','主目标数字已含星级，按通常、反向或正向选一个。暴击才加暴伤，触发反应才加精通，各一次。结晶改加盾。');
  line('属性',attrs.map((s,i)=>s+' '+plus(stats[i])).join('　'));
  line('熟练 +2',prof.map(x=>x||'待选').join('、')+'。同次检定只加一次。');
  sub('常驻被动 · 不花应变');
@@ -826,14 +901,14 @@ function refresh(){
  line('闪避','直接受击前花 2，本次减伤 2，每轮一次，仍附着。冻结、倒地、背人时不能用。');
  line('恢复','回气占动作，回 2。整轮未耗体且清醒，轮末回 1。安全喘息回满。');
  line('本场','□ 应变已用　'+(four?'□ 四件套已用　':'')+'□ 已吃恢复或复苏料理');
- line('普攻','任意 1，能量 +1。'+type+'，'+normal[1]+'，通常 2 物理。'+normal[2]);
- line('重击','任意 1，体力 −1，打 3 物理，沿用武器特性，无基础充能。');
+ line('普攻','任意 1，能量 +1。'+type+'，'+normal[1]+'，打 '+(2+boost.normal)+' 物理。'+(type==='法器'?'用本色或万能骰时可改打'+element+'，主目标 '+hitText(1,boost.normal,element)+'，照常附着或反应。':normal[2]));
+ line('重击','任意 1，体力 −1，打 '+(3+boost.heavy)+' 物理，沿用武器特性，无基础充能。');
  line('零骰动作','掩护给 2 盾、急救扶起至 1、回气、协助、操作、用物品或按本领花动作，选一。');
- line('战技',element+' 1 ＋ 任意 1，能量 +1。'+(custom.skill?custom.skill.name:(v('skill')==='1'?talents[0]:'造成 3 点'+element+'元素伤害。')));
+ line('战技',element+' 1 ＋ 任意 1，能量 +1。'+technique('skill',element,custom,kit));
  printCustom('skill',custom,line);
  if(level>=9)line('战技天赋 · 每次至多一项','免天赋体力费。'+keys('E').map(k=>D[k].join('。')).join('。')+'。');
  else if(level>=3)line('战技天赋 · '+get('talentE')[0],(level>=6?'免天赋体力费。':'发动多花 1 体力。')+get('talentE')[1]);
- line('爆发',element+' 1 ＋ 任意 2，能量 −2。'+(custom.burst?custom.burst.name:(v('burst')==='1'?talents[1]:'造成 6 点'+element+'元素伤害。')));
+ line('爆发',element+' 1 ＋ 任意 2，能量 −2。'+technique('burst',element,custom,kit));
  printCustom('burst',custom,line);
  if(Object.values(custom).some(x=>x.modes.some(m=>m.lingering)))line('留场','个人至多一张，单次事件全队只触发一张。持有人倒地就收走。目标或区域 ______');
  if(level>=10)line('爆发天赋 · 每次至多一项','结算后清醒可选。'+keys('U').map(k=>D[k].join('。')).join('。')+'。');
@@ -898,6 +973,7 @@ $('editor').addEventListener('change',e=>{
  if(id==='js'&&v('job')==='own')ownSkill=v('js');
  if(id==='vision'){picks();forgeOptions()}
  if(id==='advanced')equipment();
+ if(id==='four')relicOptions();
  refresh()
 });
 function randomRoots(local){
