@@ -64,12 +64,27 @@ input:not([type=checkbox]),select,textarea{width:100%;display:block;margin-top:3
 #turnStatus{padding:10px 0 8px;font-size:14px}#play button{font-size:14px;min-height:34px;padding:6px 9px}
 #play .btns{gap:6px;margin:0 0 6px}#play .hint{margin-top:5px}
 #play .check{margin-top:8px}select:disabled,input:disabled{color:#687b74;background:#f1f2ec}
+#moneyBox{padding:14px;background:#f8f5eb;border:1px solid #dfd6bc;border-radius:9px;font-size:14px;line-height:1.6}
+#moneyBox h3{display:flex;align-items:center;gap:6px;margin-bottom:5px}
+.moneyHead,.priceRow{display:grid;grid-template-columns:minmax(0,1fr) minmax(145px,38%);gap:10px;align-items:center}
+.priceRow{padding:9px 0;border-top:1px solid #e4decb;overflow-wrap:anywhere}
+.moneyHead{margin-bottom:10px}
+.priceRow span{display:block;font-size:13px}
+.priceRow strong{display:block;font-weight:600}
+.priceRow select{margin:0;font-size:14px;padding:7px}
+.priceRow [data-star="1"]{color:#555c5c}.priceRow [data-star="2"]{color:#28613a}.priceRow [data-star="3"]{color:#215d87}.priceRow [data-star="4"]{color:#704890}.priceRow [data-star="5"]{color:#8f5109}
+#estimate{background:#e6efe7;border-radius:6px;padding:8px 10px;color:#1c5847;font-weight:600;margin:3px 0 10px}
+#estimate[data-short=true]{color:#8c3c2b;background:#fbe9de}
+#lastReceipt{overflow-wrap:anywhere;margin-top:6px;color:#725529}
+#moneyBox .hint{color:#5a6358;margin:6px 0}
+#moneyBox .btns{gap:7px;margin:0;position:static}
+@media(max-width:530px){.moneyHead,.priceRow{grid-template-columns:minmax(0,1fr);gap:5px}#moneyBox{padding:10px}}
 @media(max-width:900px){main{display:block;padding:12px}article{position:static;max-height:none;overflow:visible}#jump{display:inline}header{padding:14px}#card,.panel{padding:16px}#card{scroll-margin:80px}h1{font-size:23px}}
 @media(max-width:420px){.grid{grid-template-columns:1fr}#attrs{grid-template-columns:repeat(3,1fr)}#nums{grid-template-columns:repeat(3,1fr);gap:9px 0}#nums span{font-size:12px}#nums b{font-size:19px}}
 @media print{@page{size:A4;margin:14mm}body,main,article,#card{background:white;display:block;position:static;overflow:visible;padding:0;margin:0;max-height:none;box-shadow:none}form,header,.btns,#status,.hint,#play{display:none}#card{padding-top:8px}#card p{font-size:10pt;margin:3pt 0;line-height:1.45;break-inside:avoid}#card h3{margin:7pt 0 3pt;font-size:11pt;break-after:avoid}#nums{padding:6px 0}#card h2{font-size:18pt}}
 </style></head>
 <body>
-<header><h1>角色工坊 <small>原神桌上剧团　/　v0.14</small></h1><a id="jump" href="#player">角色卡与回合助手</a><a href="index.html#heritage" target="_blank" rel="noopener">查阅角色志与图鉴 ↗</a></header>
+<header><h1>角色工坊 <small>原神桌上剧团　/　v0.15</small></h1><a id="jump" href="#player">角色卡与回合助手</a><a href="index.html#heritage" target="_blank" rel="noopener">查阅角色志与图鉴 ↗</a></header>
 <main>
 <form id="editor" autocomplete="off" onsubmit="return false">
 <div class="panel"><h3><i>01</i>出身与背景</h3>
@@ -138,15 +153,29 @@ input:not([type=checkbox]),select,textarea{width:100%;display:block;margin-top:3
 <label>战技<select id="skill"></select></label><label>爆发<select id="burst"></select></label>
 <div id="skillCraft" hidden class="wide craft"></div><div id="burstCraft" hidden class="wide craft"></div>
 <p class="wide hint">想自己配招，在上方选择「自创」。战技和爆发分别编辑，预算只在建卡时计算。</p>
-<label class="wide check"><input id="advanced" type="checkbox">已获委托奖励，开放名武、奇物、药剂和四件套</label>
+<label class="wide check"><input id="advanced" type="checkbox">进阶配装 · 购买、奖励与借用（含升品、名武和四件套）</label>
 <label class="wide">武器与倾向<select id="weapon"></select></label>
+<label class="wide" id="gradeBox">普通武器品质<select id="weaponGrade"></select></label>
+<p id="weaponTerms" class="wide hint"></p>
 <label class="wide">圣遗物<select id="relic"></select></label>
 <label class="wide check"><input type="checkbox" id="four">已解锁四件套能力</label>
 <label class="wide">随身奇物<select id="gadget"></select></label>
 <label>小物一<select id="item1"></select></label><label>小物二<select id="item2"></select></label>
 <label class="wide">受托保管的剧情遗物（不占格）<select id="quest"></select></label>
+<div class="wide" id="moneyBox">
+<h3>钱袋与价签 <a class="rulelink" href="index.html#relics9" target="_blank" rel="noopener">查交易规则 ↗</a></h3>
+<div class="moneyHead"><label>现有摩拉<input id="mora" type="number" inputmode="numeric" min="0" step="1" value="1000" required></label><button id="earnMora" type="button">领普通委托款 ＋2000</button></div>
+<p class="hint">开局装备免费。选装只看价，实际交货时再选交易。已领实物的委托不再领钱。</p>
+<div id="quoteLines"></div>
+<p id="termsHint" class="hint" hidden></p>
+<p id="estimate" role="status"></p>
+<div class="btns"><button class="major" type="button" id="settle">确认记账</button><button type="button" id="undoMora">撤销上一笔</button></div>
+<p id="lastReceipt"></p>
+<details><summary>交易条件与回售</summary><p class="hint">现货到店买。订购等下次整备，4★ 还需引荐。估值和非卖不交易。自购的完好 1～3★ 耐用品按半价回售。配发、奖励、借物和消耗品不能卖。普通武器升品只付差价，旧武器须交回。</p>
+<p class="hint">记账只改余额，回售后请自行换下旧物。换装时未确认的报价会清空。手填余额可记录其他收支，会清除上次收据。导出卡片前核对钱袋。</p></details>
+</div>
 <label class="wide">借用条件、信物与其他物品<textarea rows="2" id="note" placeholder="注明归还期限。普通物件可在这里补写。"></textarea></label>
-</div><p class="hint">角色资料只在当前页面处理。离开前请导出卡片，刷新后不会保存。关闭奖励选项会移除奖励装备。</p></div>
+</div><p class="hint">角色资料只在当前页面处理。离开前请导出卡片，刷新后不会保存。取消进阶配装会重置进阶物品和普通武器品级。</p></div>
 </form>
 <article id="player"><div class="btns"><button class="major" id="save">导出角色卡 .md</button><button id="print">打印角色卡</button><button id="edit">回到编辑区</button></div><details id="play"><summary>回合助手　<span id="meter"></span></summary>
 <div id="turnStatus" aria-live="polite"></div>
@@ -520,18 +549,127 @@ function picks(){
  choose('skill',[['0','通用战技'],['1',sk.split(' · ')[0]],['custom','自创战技 · 自由配招']]);
  choose('burst',[['0','通用爆发'],['1',bu.split(' · ')[0]],['custom','自创爆发 · 自由配招']]);
 }
+const market={"grades":{"1":["普通","常见"],"2":["精良","少见"],"3":["卓越","稀有"],"4":["名作","珍稀"],"5":["传世","传说"]},"tags":{"W01":[4,"订购",8000],"W02":[4,"估值",8000],"W03":[5,"估值",16000],"W04":[5,"估值",16000],"W05":[5,"估值",16000],"W06":[4,"估值",8000],"W07":[4,"订购",8000],"W08":[4,"估值",8000],"W09":[4,"订购",8000],"W10":[5,"估值",16000],"W11":[5,"估值",16000],"W12":[5,"估值",16000],"W13":[4,"订购",8000],"W14":[4,"订购",8000],"W15":[4,"估值",8000],"W16":[4,"估值",8000],"W17":[5,"估值",16000],"W18":[5,"估值",16000],"W19":[4,"订购",8000],"W20":[4,"估值",8000],"W21":[4,"订购",8000],"W22":[5,"估值",16000],"W23":[5,"估值",16000],"W24":[5,"估值",16000],"W25":[4,"订购",8000],"W26":[4,"估值",8000],"W27":[4,"估值",8000],"W28":[4,"订购",8000],"W29":[5,"估值",16000],"W30":[5,"估值",16000],"W31":[4,"估值",8000],"W32":[4,"估值",8000],"W33":[4,"估值",8000],"W34":[4,"估值",8000],"W35":[4,"估值",8000],"A01":[2,"现货",2000],"A01+":[5,"估值",16000],"A02":[2,"现货",2000],"A02+":[5,"估值",16000],"A03":[2,"现货",2000],"A03+":[5,"估值",16000],"A04":[2,"现货",2000],"A04+":[5,"估值",16000],"A05":[2,"现货",2000],"A05+":[5,"估值",16000],"A06":[2,"现货",2000],"A06+":[5,"估值",16000],"A07":[2,"现货",2000],"A07+":[5,"估值",16000],"A08":[2,"现货",2000],"A08+":[5,"估值",16000],"A09":[2,"现货",2000],"A09+":[5,"估值",16000],"A10":[2,"现货",2000],"A10+":[5,"估值",16000],"A11":[2,"现货",2000],"A11+":[5,"估值",16000],"A12":[2,"现货",2000],"A12+":[5,"估值",16000],"A13":[2,"现货",2000],"A13+":[5,"估值",16000],"A14":[2,"现货",2000],"A14+":[5,"估值",16000],"A15":[2,"现货",2000],"A15+":[5,"估值",16000],"A16":[2,"现货",2000],"A16+":[5,"估值",16000],"A17":[2,"现货",2000],"A17+":[5,"估值",16000],"A18":[2,"现货",2000],"A18+":[5,"估值",16000],"A19":[2,"现货",2000],"A19+":[4,"估值",8000],"A20":[2,"现货",2000],"A20+":[4,"估值",8000],"G01":[3,"订购",4000],"G02":[3,"订购",3000],"G03":[3,"订购",4000],"G04":[3,"订购",4000],"G05":[4,"非卖",null],"G06":[5,"非卖",null],"G07":[2,"现货",1600],"G08":[2,"现货",1200],"G09":[4,"订购",6000],"G10":[3,"订购",3000],"G11":[2,"现货",400],"G12":[2,"现货",1600],"G13":[4,"非卖",null],"G14":[4,"非卖",null],"G15":[5,"非卖",null],"G16":[5,"非卖",null],"G17":[4,"非卖",null],"G18":[3,"非卖",null],"G19":[3,"非卖",null],"G20":[4,"非卖",null],"G21":[2,"现货",1200],"G22":[3,"订购",2400],"G23":[2,"现货",2000],"G24":[4,"订购",6000],"G25":[3,"订购",2600],"G26":[3,"订购",2400],"G27":[3,"订购",3000],"G28":[5,"非卖",null],"G29":[3,"订购",3000],"G30":[3,"订购",3000],"G31":[3,"订购",3000],"G32":[3,"订购",3000],"G33":[3,"订购",3000],"G34":[3,"订购",3000],"G35":[4,"非卖",null],"G36":[4,"非卖",null],"G37":[3,"订购",3000],"G38":[2,"现货",1200],"G39":[2,"现货",1600],"G40":[2,"现货",1200],"G41":[3,"订购",2600],"Q01":[4,"非卖",null],"Q02":[4,"非卖",null],"Q03":[4,"非卖",null],"Q04":[4,"非卖",null],"Q05":[5,"非卖",null],"Q06":[4,"非卖",null],"Q07":[5,"非卖",null],"Q08":[4,"非卖",null],"Q09":[5,"非卖",null],"Q10":[5,"非卖",null],"P01":[2,"现货",400],"P02":[2,"现货",400],"P03":[2,"现货",400],"P04":[2,"现货",400],"P05":[2,"现货",400],"P06":[2,"现货",400],"P07":[2,"现货",400],"P08":[2,"现货",400],"P09":[2,"现货",400],"P10":[2,"现货",400],"P11":[2,"现货",400],"P12":[2,"现货",400],"P13":[2,"现货",400],"P14":[2,"现货",400],"F01":[1,"现货",100],"F02":[1,"现货",100],"F03":[1,"现货",100],"F04":[2,"现货",400],"F05":[1,"现货",200],"F06":[2,"现货",300],"F07":[1,"现货",200],"F08":[1,"现货",200],"F09":[2,"现货",300],"F10":[2,"现货",300],"F11":[4,"订购",1200],"F12":[3,"订购",600],"F13":[2,"现货",400],"F14":[2,"现货",300],"F15":[2,"现货",500],"F16":[3,"订购",800],"F17":[2,"现货",500],"F18":[2,"现货",400],"F19":[2,"现货",500],"F20":[2,"现货",400],"普通1":[1,"现货",1000],"普通2":[2,"现货",2000],"普通3":[3,"订购",4000],"S":[2,"现货",2000],"S+":[4,"估值",8000],"M0":[1,"现货",200],"M1":[1,"现货",200],"M2":[1,"现货",100],"M3":[1,"现货",200],"M4":[1,"现货",100]}};
+const fmtMora=n=>n.toLocaleString('en-US');
+function priceTag(key,short=false){
+ const [star,mode,cost]=market.tags[key], [grade,rarity]=market.grades[star];
+ return star+'★'+(short?'':grade+' · '+rarity)+' · '+mode+(cost===null?'':' '+fmtMora(cost));
+}
+const offers=prefix=>keys(prefix).map(k=>[k,k+' '+D[k][0]+'　'+priceTag(k,true)]);
+const isForSale=tag=>['现货','订购'].includes(tag[1]);
+function canResell(key){
+ const tag=market.tags[key];
+ return isForSale(tag)&&tag[0]<=3&&/^(普通|S|A|G)/.test(key)&&key!=='G11';
+}
+function loadoutPrices(){
+ const w=v('weapon'),r=v('relic'),named=w.startsWith('W'),rank=v('weaponGrade');
+ const four=$('four').checked;
+ $('gradeBox').hidden=named;
+ $('weaponGrade').disabled=named||!$('advanced').checked;
+ const notes={'1':'固定当前倾向。','2':'在安全聚落找铁匠可免费重调倾向。','3':'安全营地可自行重调倾向。'};
+ $('weaponTerms').textContent=named?'名武按图鉴固定倾向，特技占应变。'+D[w][4]:notes[rank]+' 改倾向后重查面板，战斗中锁定。';
+ const rows=[['weapon',named?w:'普通'+rank,named?D[w][0]:D[w.slice(0,2)][0]+' · '+w.slice(2)],
+  ['relic',(r.startsWith('S')?'S':r)+(four?'+':''),D[r][0]+(four?' · 四件':' · 两件')]];
+ for(const id of ['gadget','item1','item2','quest'])if(v(id))rows.push([id,v(id),D[v(id)][0]]);
+ return rows;
+}
+const slotNames={weapon:'武器',relic:'套装',gadget:'奇物',item1:'小物一',item2:'小物二',quest:'遗物'};
+let priceSignature='',receipt=null;
+function buildQuotes(rows){
+ const signature=JSON.stringify(rows);
+ if(signature===priceSignature)return;
+ priceSignature=signature;
+ const list=$('quoteLines');list.replaceChildren();
+ for(const [slot,key,name] of rows){
+  const [star,mode,price]=market.tags[key];
+  const row=document.createElement('div'),desc=document.createElement('div'),title=document.createElement('strong'),tag=document.createElement('span');
+  row.className='priceRow';title.textContent=slotNames[slot]+' · '+name;
+  tag.textContent=priceTag(key);tag.dataset.star=star;
+  desc.append(title,tag);row.append(desc);
+  if(isForSale(market.tags[key])){
+   const select=document.createElement('select');
+   select.id='trade_'+slot;select.setAttribute('aria-label',slotNames[slot]+'交易 · '+name);
+   select.add(new Option('仅查看',''));
+   select.add(new Option((mode==='订购'?'取货':'购入')+' −'+fmtMora(price),-price));
+   if(key.startsWith('普通'))for(let i=1;i<star;i++){
+    const diff=price-market.tags['普通'+i][2];
+    select.add(new Option('从 '+i+'★ 升品 −'+fmtMora(diff),-diff));
+   }
+   if(canResell(key))select.add(new Option('自购回售 ＋'+fmtMora(price/2),price/2));
+   row.append(select);
+  }else{
+   const text=document.createElement('span');
+   text.textContent=mode==='估值'?'仅供估值，按委托取得':'不可交易，按授权使用';row.append(text);
+  }
+  list.append(row);
+ }
+}
+function currentMora(){
+ const amount=$('mora').valueAsNumber;
+ return Number.isSafeInteger(amount)&&amount>=0?amount:null;
+}
+function quote(rows){
+ let spent=0,received=0;
+ const parts=[];
+ for(const [id,key,name] of rows){
+  const choice=$('trade_'+id);
+  if(!choice||!choice.value)continue;
+  const value=Number(choice.value);
+  if(value<0)spent-=value;else received+=value;
+  parts.push(name+' '+choice.selectedOptions[0].textContent);
+ }
+ const before=currentMora(),after=before===null?null:before+received-spent;
+ return {before,after,received,spent,parts};
+}
+function showPrices(){
+ const rows=loadoutPrices();
+ buildQuotes(rows);
+ const {before,after,spent,received,parts}=quote(rows);
+ const reminders=[];
+ const orders=rows.filter(([id,key])=>market.tags[key][1]==='订购'&&Number($('trade_'+id)?.value)<0);
+ if(orders.length)reminders.push(orders.some(([,key])=>market.tags[key][0]===4)?'4★ 订购需先有引荐，取货时再付款。':'订购在下次安全整备交货时付款。');
+ if(received)reminders.push('回售前核对来源。只收自购完好的耐用品，配发、借物与奖励不收。卖掉后请换下。');
+ if($('trade_weapon')?.selectedOptions[0]?.textContent.includes('升品'))reminders.push('升品须交回原武器，配发武器升品后仍不能回售。');
+ $('termsHint').textContent=reminders.join(' ');$('termsHint').hidden=!reminders.length;
+ const ok=Number.isSafeInteger(after)&&after>=0;
+ $('settle').disabled=!parts.length||!ok;
+ $('earnMora').disabled=before===null||!Number.isSafeInteger(before+2000);
+ $('undoMora').disabled=!receipt||before!==receipt.after;
+ $('lastReceipt').textContent=receipt?'上次记账　'+receipt.text:'';
+ $('estimate').dataset.short=String(!ok);
+ $('estimate').textContent=before===null?'请填入非负整数余额':!Number.isSafeInteger(after)?'金额超出可记范围':!parts.length?'余额 '+fmtMora(before)+' 摩拉 · 尚未选择交易':
+  '支出 '+fmtMora(spent)+'　收入 '+fmtMora(received)+(after<0?'　还差 '+fmtMora(-after):'　结余 '+fmtMora(after))+' 摩拉';
+ return rows;
+}
+function writeReceipt(before,after,text){
+ if(currentMora()!==before||before===null||!Number.isSafeInteger(after)||after<0)return;
+ receipt={before,after,text:text+'　'+fmtMora(before)+' → '+fmtMora(after)+' 摩拉'};
+ $('mora').value=String(after);priceSignature='';refresh();
+}
+$('settle').onclick=()=>{
+ const tx=quote(showPrices());
+ if(tx.parts.length)writeReceipt(tx.before,tx.after,tx.parts.join('、'));
+};
+$('earnMora').onclick=()=>{const old=currentMora();writeReceipt(old,old+2000,'普通委托款 ＋2,000')};
+$('undoMora').onclick=()=>{
+ if(receipt&&currentMora()===receipt.after){
+  $('mora').value=String(receipt.before);receipt=null;priceSignature='';refresh();
+ }
+};
+$('mora').addEventListener('input',()=>{receipt=null;refresh()});
 function equipment(){
  const adv=$('advanced').checked;
+ choose('weaponGrade',['1','2','3'].map(star=>[star,priceTag('普通'+star)+' 摩拉']),adv?v('weaponGrade'):'1');
  let base=keys('T').flatMap(k=>['精准','猛攻'].map(c=>[k+c,D[k][0]+' · '+c]));
- if(adv)base=base.concat(keys('W').map(k=>[k,D[k][0]+' · '+D[k][1]]));
+ if(adv)base=base.concat(keys('W').map(k=>[k,k+' '+D[k][0]+' · '+D[k][1]+'　'+priceTag(k,true)]));
  choose('weapon',base);
- choose('relic',[...keys('S'),...keys('A')].map(k=>[k,D[k][0]+' · '+D[k][1]]));
+ choose('relic',[...keys('S'),...keys('A')].map(k=>[k,D[k][0]+' · '+D[k][1]+'　'+priceTag(k.startsWith('S')?'S':k,true)]));
  $('four').disabled=!adv;if(!adv)$('four').checked=false;
- choose('gadget',[['','未携带'],...(adv?listing('G'):[])]);
+ choose('gadget',[['','未携带'],...(adv?offers('G'):[])]);
  $('gadget').disabled=!adv;
- choose('quest',[['','未受托'],...(adv?listing('Q'):[])]);
+ choose('quest',[['','未受托'],...(adv?offers('Q'):[])]);
  $('quest').disabled=!adv;
- const stack=[['','空格'],...keys('M').map(k=>[k,D[k][0]]),...listing('F').slice(0,adv?20:10),...(adv?listing('P'):[])];
+ const stack=[['','空格'],...offers('M'),...offers('F').slice(0,adv?20:10),...(adv?offers('P'):[])];
  choose('item1',stack);choose('item2',stack)
 }
 equipment();
@@ -640,7 +778,9 @@ function refresh(){
  tracker(level,cap);
  const talents=D['K'+element],four=$('four').checked;
  const built=makeSkills(element),custom=built.custom;
+ const goods=showPrices(),balance=currentMora();
  const messages=built.errors.slice();
+ if(balance===null)messages.push('钱袋应为非负整数');
  if(v('job')==='own'&&!v('ownName'))messages.push('请写下背景名称');
  if(prof.includes('')||new Set(prof).size!==prof.length)messages.push('请填齐不同的熟练');
  const bad=!!messages.length;
@@ -657,7 +797,7 @@ function refresh(){
   let p=put('p','');put('strong',label+'　',p);p.append(body);
   md+='- **'+label+'**　'+safe(body)+'\n'
  }
- const name=v('hero')||'未命名的旅人',stamp='原神桌上剧团　/　v0.14　·　'+element+'神之眼';
+ const name=v('hero')||'未命名的旅人',stamp='原神桌上剧团　/　v0.15　·　'+element+'神之眼';
  put('div',stamp).id='stamp';put('h2',name+' · '+c.name);
  md='# '+safe(name)+' · '+c.name+'\n\n'+stamp+'\n\n';
  line('出身',home[0]+' · '+home[1]);
@@ -709,6 +849,11 @@ function refresh(){
  const g=get('gadget');
  if(g&&g[1]!=='探')line(v('gadget')+' '+g[0]+'（'+g[1]+'）',g[3]);
  if(four)line('时机','同一次行动中，应变与四件套只能用其中一项。');
+ sub('钱袋与价签');
+ line('摩拉余额',balance===null?'待填写':fmtMora(balance)+' 摩拉');
+ for(const [slot,key,name] of goods)line(slotNames[slot]+' · '+name,priceTag(key)+(market.tags[key][2]===null?'':' 摩拉'));
+ if(!named)line('武器调校',$('weaponTerms').textContent);
+ if(receipt)line('上次记账',receipt.text);
  sub('行囊与委托');
  if(!g)line('奇物','未携带');
  else if(g[1]==='探')line(v('gadget')+' '+g[0]+'（探）',g[3]);

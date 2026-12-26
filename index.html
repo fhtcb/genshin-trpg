@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="zh-CN"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>原神桌上剧团 · 跑团规则书 v0.14</title>
+<title>原神桌上剧团 · 跑团规则书 v0.15</title>
 <style>
 :root{--ink:#203537;--teal:#146254;--sep:#d8d8ca;--gold:#965d24;--bg:#fbfaf5;--pane:#153c39;--line:#ebede4;--hint:#586b60;color-scheme:light}
 *{box-sizing:border-box}html{scroll-padding-top:78px}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.88 "Microsoft YaHei UI","Noto Sans SC",sans-serif}a{color:var(--teal);text-decoration:underline;text-underline-offset:.22em;text-decoration-thickness:1px}a:hover{color:var(--gold)}
@@ -21,6 +21,17 @@ blockquote{margin:14px 0;padding:13px 18px;border-left:3px solid #bc8d52;color:v
 @media(max-width:920px){.shell{margin-left:0}aside{display:none;top:60px;height:calc(100dvh - 60px);width:min(87vw,360px);box-shadow:0 10px 50px #0016}body.open aside{display:block}#menu{display:inline-block}header{padding:10px 12px;gap:6px}button{padding:0 8px}#stat{display:none}body{font-size:15px}section{padding-top:24px}.scroll table{min-width:0;line-height:1.58;font-size:13px}.scroll td,.scroll th{min-width:2em;padding:7px 6px}.scroll td:first-child{min-width:4.6em}.scroll table:has(th:nth-child(6)){min-width:580px}.scroll table:has(th:nth-child(9)){min-width:0}.scroll table:has(th:nth-child(9)) :is(td,th){min-width:1.6em;padding:6px 3px;text-align:center}.scroll table:has(th:nth-child(9)) :is(td,th):first-child{min-width:2.8em}#cards1 table:not(:has(th:nth-child(5))) :is(td,th):nth-child(2){min-width:5.4em}#cards1 table:not(:has(th:nth-child(5))) :is(td,th):nth-child(3){min-width:3.3em}}
 @media(max-width:480px){#whole{display:none}input{padding:0 6px}}
 @media screen{
+@media screen{.marketTable th:nth-child(3),#relics2 .marketTable :is(th,td):nth-child(4){white-space:nowrap}#relics2 .marketTable td:nth-child(2){min-width:7.5em}}
+.marketTable table:has(th:nth-child(6)){min-width:760px}.marketTable th,.marketTable td{padding:9px;min-width:4em}
+.marketTable :is(td,th):nth-child(2){min-width:6em}.marketTable :is(td,th):nth-child(3){width:10em;min-width:10em}
+.marketTable table:has(th:nth-child(7)) td:nth-child(6){width:29%;min-width:12em}
+.marketTable td:nth-child(3) .priceTag{font-size:13px;font-weight:600;color:#515754;background:#eeefeb;text-decoration:none;border-left:3px solid currentColor;padding:3px 5px;display:block;white-space:nowrap}
+.marketTable td:nth-child(3) [data-star="2"]{color:#256442;background:#e6f1e5}
+.marketTable td:nth-child(3) [data-star="3"]{color:#225983;background:#e1eef7}
+.marketTable td:nth-child(3) [data-star="4"]{color:#65438a;background:#efeaf7}
+.marketTable td:nth-child(3) [data-star="5"]{color:#825009;background:#faefd5}
+.priceTag+.priceTag{margin-top:4px}.priceTag:hover{outline:1px solid currentColor}
+@media print{.marketTable td:nth-child(3) .priceTag{font-size:8pt;white-space:normal;color:#222;padding:1pt;background:transparent}.marketTable td:nth-child(3){width:10em}}
 #heritage4 table:has(th:nth-child(7)){min-width:850px}
 #heritage4 table:not(:has(th:nth-child(7))){min-width:670px}#heritage4 table:not(:has(th:nth-child(7))) td:first-child{width:19%}
 #heritage4 table:has(th:nth-child(7)) th{white-space:nowrap}
@@ -69,7 +80,7 @@ h1,h2{font-size:18pt;margin-bottom:9pt}h3{margin:13pt 0 4pt;font-size:12pt}h1,h2
 :is(#monsters2,#monsters3,#monsters4) :is(td,th):last-child{width:35%}}
 </style></head>
 <body>
-<aside id="drawer"><div class="logo"><span>✧</span> 原神桌上剧团</div><div class="small">跑团规则书　/　v0.14</div><a class="atelier" href="character.html">打开角色工坊 ↗</a><a class="atelier" href="encounter.html">打开遭遇工坊 ↗</a><a class="atelier" href="weekly.html">打开周本场记 ↗</a><nav><div class="navgroup"><p>规则正文</p>
+<aside id="drawer"><div class="logo"><span>✧</span> 原神桌上剧团</div><div class="small">跑团规则书　/　v0.15</div><a class="atelier" href="character.html">打开角色工坊 ↗</a><a class="atelier" href="encounter.html">打开遭遇工坊 ↗</a><a class="atelier" href="weekly.html">打开周本场记 ↗</a><nav><div class="navgroup"><p>规则正文</p>
 <a href="#rules">卷首与分册</a>
 <a href="#rules1">00　第一次开团</a>
 <a href="#rules2">01　从愿望开始建卡</a>
@@ -150,6 +161,7 @@ h1,h2{font-size:18pt;margin-bottom:9pt}h3{margin:13pt 0 4pt;font-size:12pt}h1,h2
 <a href="#relics6">6　炼金补给　七种精油与七种防护药剂</a>
 <a href="#relics7">7　战地料理与旅行干粮</a>
 <a href="#relics8">8　给 GM 的六份奖励包</a>
+<a href="#relics9">9　装备品质、稀有度与摩拉</a>
 </div>
 <div class="navgroup"><p>玩家速查</p>
 <a href="#cards">速查入口</a>
@@ -211,7 +223,7 @@ h1,h2{font-size:18pt;margin-bottom:9pt}h3{margin:13pt 0 4pt;font-size:12pt}h1,h2
 </div>
 <div class="navgroup"><p>设计复核</p>
 <a href="#audit">复核说明</a>
-<a href="#audit1">新版　职业被动与十级成长</a>
+<a href="#audit1">新版　装备、摩拉与职业成长</a>
 <a href="#audit2">前版　技能强度怎样定价</a>
 <a href="#audit3">前版　普通人和特殊来历怎样同行</a>
 <a href="#audit4">背景与主职业怎样一起试</a>
@@ -227,9 +239,10 @@ h1,h2{font-size:18pt;margin-bottom:9pt}h3{margin:13pt 0 4pt;font-size:12pt}h1,h2
 </div></nav></aside>
 <div class="shell">
 <header><button id="menu" aria-expanded="false" aria-controls="drawer">目录</button><input id="search" type="search" autocomplete="off" aria-label="搜索整本规则书" placeholder="搜索全书，例如 火甲、精28、闪避"><span id="stat" aria-live="polite"></span><button id="one">打印本节</button><button id="whole">打印全书</button></header>
-<main><p id="empty" hidden>没有匹配的章节，试试更短的词。</p><section id="rules"><div class="kicker">规则正文 <em>◆</em> 01 / 00</div><h1>原神桌上剧团 · 跑团规则书</h1><blockquote><strong>v0.14　职业常驻版</strong>　｜　1 名主持人（GM），3～5 名玩家　｜　以四人小队为例</blockquote>
+<main><p id="empty" hidden>没有匹配的章节，试试更短的词。</p><section id="rules"><div class="kicker">规则正文 <em>◆</em> 01 / 00</div><h1>原神桌上剧团 · 跑团规则书</h1><blockquote><strong>v0.15　装备与摩拉版</strong>　｜　1 名主持人（GM），3～5 名玩家　｜　以四人小队为例</blockquote>
 <p>「我先放下弓。你看，绞盘的锁已经开了。」渡船上的灯一明一灭。火系剑士却在看队友刚刚挂上的那一层水。再来一箭，还是把机会让给她？</p>
 <p>这是一本以神之眼、元素配合和共同冒险为主题的非官方桌面角色扮演规则书。你们可以接下委托、探查遗迹、和守卫讨价还价，也可以把一枚水标记留给两位同伴接力。玩家控制自己的冒险者，GM 扮演其余人物，描述环境，公开风险，裁定行动。</p>
+<p><strong>第一笔摩拉怎么花。</strong> 开局领齐装备，另有 1000 摩拉。留作补给、把武器交给铁匠升品，或攒钱去工坊订一件奇物，都可在<a href="#relics">图鉴第 9 节</a>查到价格。第 02 章有五档速查。</p>
 <p><strong>从第一场开始，职业就有用。</strong> 1 级抄一条<a href="#classes">主职业常驻</a>，3 级再从<a href="#subclasses">七国子职</a>选一种师承，抄第二条。比如千岩盾卫普攻护队友，举盾保护别人时也护住自己。两条常驻跟着行动反复生效。每战一次的应变可以留给险情。</p>
 <p><a href="#arts">战技与爆发工坊</a>可从 22 个主式、48 项技法和 28 张示范卡中改写技能。设计点只在建卡时计算，角色仍带一技一爆。<a href="#lineages">种族与特殊血统</a>的 72 个来历选项涵盖常人训练、各地族群、血脉、造物和传承。每人记一项日常天赋和一项战时本领。35 处成长地与 35 种背景、70 种专门经验可跨国组合。角色凭经历认出线索，凭行当处理难题。已有角色的熟练、面板和应变次数不用重算。普通敌人读一招，精英轮换两招，世界首领提前预告大招。公共骰池、应变和每回合动作数不随等级增加。原作物品沿用名称与代表性用途，规则数值、奖励情节和职业本领均为本团改编。三份早期讨论稿仅作设计记录。</p></section>
 <section id="rules1"><div class="kicker">规则正文 <em>◆</em> 01 / 01</div><h2>00　第一次开团</h2><div class="scroll"><table><thead>
@@ -242,7 +255,7 @@ h1,h2{font-size:18pt;margin-bottom:9pt}h3{margin:13pt 0 4pt;font-size:12pt}h1,h2
 <tr><td>想亲手建卡</td><td><a href="#heritage">角色志</a>选出身和背景，再选种族与<a href="#classes">主职业</a>，或用<a href="character.html">角色工坊</a>生成可打印的卡片</td></tr>
 <tr><td>想自己写技能</td><td><a href="#arts">战技与爆发工坊</a>第 1 节看预算，第 5 节查追击，第 7 节选示范</td></tr>
 <tr><td>想选种族与传承</td><td><a href="#lineages">种族与特殊血统</a>第 1 节查普通人、混血与异形，第 2～10 节选天赋，第 11 节看预设和裁定</td></tr>
-<tr><td>想选装备或发战利品</td><td><a href="#relics">装备与奇物图鉴</a>收录 140 个原作条目、6 条奖励线和一场雪山锻造短委托</td></tr>
+<tr><td>想选装备或发战利品</td><td><a href="#relics">装备与奇物图鉴</a>收录 140 个原作条目及价签、6 条奖励线和一场雪山锻造短委托</td></tr>
 <tr><td>第一次主持</td><td>准备<a href="#start">《涨潮前开闸》</a>，可把第 09 章当彩排</td></tr>
 <tr><td>准备一场遭遇</td><td>查<a href="#monsters">提瓦特魔物志</a>的 216 张卡和 24 份遭遇，或用<a href="encounter.html">遭遇工坊</a>按队伍等级与人数配敌</td></tr>
 <tr><td>准备多阶段讨伐</td><td><a href="#weekly">周本讨伐手册</a>收录 15 场挑战与 45 种专属材料。用<a href="weekly.html">周本场记</a>换算每幕生命、倒计时和战利品</td></tr>
@@ -307,11 +320,23 @@ h1,h2{font-size:18pt;margin-bottom:9pt}h3{margin:13pt 0 4pt;font-size:12pt}h1,h2
 <tr><td>能量</td><td>个人 0/2。与元素骰分开，不能互借</td></tr>
 <tr><td>攻击面板</td><td>抄第 02 章一行，写成“暴击 17+、暴伤 +3、精通 0”</td></tr>
 <tr><td>防护与状态</td><td>护盾 0、元素位空、物理易伤未勾、顺序牌正面朝上</td></tr>
-<tr><td>行囊</td><td>背景工具、信物与两格小物，奇物位通常留空。信物、钥匙不占小物格</td></tr>
+<tr><td>行囊</td><td>背景工具、信物、两格小物与 1000 摩拉，奇物位通常留空。信物、钥匙不占小物格</td></tr>
 <tr><td>勾选</td><td>□ 本场已应变　□ 四件套已用（如已解锁）　□ 本场吃过恢复或复苏料理</td></tr>
 </tbody></table></div>
 <p><strong>示例</strong>　船员曲舟将力量、敏捷、体质、智力、感知、魅力依次填为 −1、+3、+1、0、+1、+2。熟练说服、察觉和航海训练。生命 11，体力 3，速度 6。他的水神之眼能把甲板上的盐雾聚成一小杯水。他选精准型弓和渡口巡卫，面板为 15+、+2、0。</p></section>
-<section id="rules3"><div class="kicker">规则正文 <em>◆</em> 01 / 03</div><h2>02　武器、圣遗物与最终面板</h2><p>每人装备<strong>一把武器、一张套装卡，另可携一件奇物和两格小物</strong>。开局自选普通武器的种类与倾向，并从总纲或图鉴领取一张两件套。名武与奇物通常由冒险取得。战斗外有机会整理行囊时可换成自己持有的装备。战斗中锁定。没有逐件副词条、星级和强化素材。普通升级不再增加双暴与精通。</p>
+<section id="rules3"><div class="kicker">规则正文 <em>◆</em> 01 / 03</div><h2>02　武器、圣遗物与最终面板</h2><p>每人装备<strong>一把武器、一张套装卡，另可携一件奇物和两格小物</strong>。开局免费领取一把 1★ 普通武器（自选种类与倾向）、任意一张 2★ 两件套和两件起始小物。另有 1000 摩拉，钱袋不占格。战斗外有机会整理行囊时可换成自己持有的装备。战斗中锁定。星级只在备团、委托交付和整备时查看，没有逐件副词条或强化素材。</p>
+<h3>五档品质，一张价签</h3>
+<div class="scroll"><table><thead>
+<tr><th>品质</th><th>稀有度</th><th>武器价格或估值（摩拉）</th><th>拿在手里的区别</th></tr>
+</thead><tbody>
+<tr><td>1★ 普通</td><td>常见</td><td>1000 现货</td><td>选好精准或猛攻后固定</td></tr>
+<tr><td>2★ 精良</td><td>少见</td><td>2000 现货</td><td>在有铁匠的安全聚落免费调整倾向</td></tr>
+<tr><td>3★ 卓越</td><td>稀有</td><td>4000 订购</td><td>在安全营地自行调整倾向</td></tr>
+<tr><td>4★ 名作</td><td>珍稀</td><td>8000，查图鉴的订购或估值</td><td>倾向按名武卡，获得特技选项</td></tr>
+<tr><td>5★ 传世</td><td>传说</td><td>16000 估值</td><td>获得名武特技选项，可凭传承查一条相关公开史实</td></tr>
+</tbody></table></div>
+<p><strong>整备。</strong> 普通武器同种升品只补差价，1★ 到 2★ 花 1000，2★ 到 3★ 花 2000，最高 3★。名武按编号取得，不能补差越级。圣遗物两件套整张 2000，个人任务完成后换四件估值，不加购。奇物与补给逐件计价。换倾向要重抄面板，星级本身不改变伤害、双暴、精通、费用和次数。剧情中把武器换个名字也不会改变品级。</p>
+<p><strong>交易。</strong> 现货到店买，订购在下次安全整备交货付款，4★ 需引荐。估值只供比较，非卖品无售价。赠品、借物、剧情物、消耗品不可回售。卖出完好且自购的可交易 1～3★ 武器、两件套和耐用奇物，交回原卡，取标价的一半。见<a href="#relics">图鉴第 9 节</a>。</p>
 <h3>1. 查一行，直接抄</h3>
 <div class="scroll"><table><thead>
 <tr><th>武器</th><th>圣遗物</th><th>暴击门槛</th><th>暴击伤害</th><th>元素精通</th><th>适合谁</th></tr>
@@ -698,6 +723,7 @@ h1,h2{font-size:18pt;margin-bottom:9pt}h3{margin:13pt 0 4pt;font-size:12pt}h1,h2
 <p><strong>子职怎么跟着升。</strong> 3、6、9 级分别对应第 3、9、15 个里程碑。按<a href="#subclasses">子职分册</a>抄被动和当前一招，6 级起再抄一条场外手艺。主职业应变保留，子职进阶只替换子职旧招。第 10 级掌握的是主职业最终应变。不会增加技能预算、熟练、请托、装备格、应变次数或角色面板。中途加入或旧卡补选时直接按当前等级填写。换师门在结章后的安全处处理。</p>
 <p><strong>等级与故事奖励分开记。</strong> 等级保证全队都能成长。名武、四件套、奇物、家园、人脉、副业、备用招式按故事取得，可能与升级同场发生，也可能先于升级。突破时用一次简短回忆或演练解释你学到了什么，无需另刷材料。熟练不会提高暴击率，升级也不改属性、速度、每轮供骰数、爆发能量上限、面板双暴、元素精通或每回合动作数。</p>
 <p><strong>加入与续团。</strong> 新队友直接按小队等级建卡，逐行补选。旧团保留原有装备与技能，将旧行当应变换成所选主职业的当前应变，按已经结章的委托数补记，无法追溯就从 1 级起。旧卡若已有额外熟练，2 级仍学一个新的，已有熟练绝不重复加值。10 级封顶，每章照常发展装备、联系人、家园和故事。即使离队一章，回来仍与队友同级。</p>
+<p><strong>一章只结一次约好的钱。</strong> 普通有偿委托每人选 2000 摩拉或一份实物。达成事先约好的危险目标可改领 3000。记录里程碑不自动领钱，打倒魔物、周本换幕和重复演练都不单独发薪。个人篇完成时直接发承诺的奖励，不收标价。</p>
 <p><strong>周本首胜和复战。</strong> 击败最终幕才结算战利品。首胜给个人篇线索，复战按故事周期领材料。只有事先约定该场会改变章节走向时才记里程碑。每一幕都属于同一场战斗。</p>
 <h3>5. 突破时选什么</h3>
 <p>3 级、5 级分别选一个战技、爆发天赋，写在招式旁边。通用、第 07 章和自创的同类招式都可用，换招时天赋保留。只强化自己主动施放的招式，不强化追击、物品或别人的技能。天赋不占应变或四件套，不能让一击重复施放。每次结章，可用一次训练把一项已学天赋换成同栏另一项，不增加栏位。</p>
@@ -758,7 +784,7 @@ h1,h2{font-size:18pt;margin-bottom:9pt}h3{margin:13pt 0 4pt;font-size:12pt}h1,h2
 <p><strong>桌上复盘</strong>　请每个人指出自己最想保留的那一枚骰。再问一次“如果这次没有暴击，我们还会按原顺序出手吗？”记录查表最多、争论最久的一步，供下次只改一个变量。</p>
 <hr>
 <p>规则组织参考 D&amp;D 五版的《玩家手册 2024》的检定与行动、《城主指南 2024》的交涉、探索、战斗和创建冒险。元素机制参照资料与桌面改写见<a href="#audit">复核附录</a>。人物与委托、敌人及招式示例为本团原创。图鉴中原作名称和用途的出处随各节列出。</p></section>
-<section id="heritage"><div class="kicker">角色志 <em>◆</em> 02 / 00</div><h1>角色志 · 在提瓦特长大的人</h1><blockquote><a href="#rules">规则书 v0.14</a>　·　<a href="#cards">角色卡与预设</a>　·　<a href="#relics">装备与奇物</a>　·　<a href="character.html">打开建卡器</a></blockquote>
+<section id="heritage"><div class="kicker">角色志 <em>◆</em> 02 / 00</div><h1>角色志 · 在提瓦特长大的人</h1><blockquote><a href="#rules">规则书 v0.15</a>　·　<a href="#cards">角色卡与预设</a>　·　<a href="#relics">装备与奇物</a>　·　<a href="character.html">打开建卡器</a></blockquote>
 <p>霄灯放完了，曲舟还在璃月港等船。他看了眼缆绳，伸手拦住要上船的千岩军。绳结是从岸上解的。有人放走了一艘空船，又在岸边演了一场失踪。</p>
 <p>“这个结我见过。那年海灯节，是我教他打的。”</p>
 <p>曲舟什么时候学会了这个绳结？可能是小时候，也可能是上个月才第一次当班。<strong>你只需决定他现在会做什么。</strong> 若还有一位他舍不得放下的人，这趟航行已经有了开头。</p>
@@ -1041,7 +1067,7 @@ h1,h2{font-size:18pt;margin-bottom:9pt}h3{margin:13pt 0 4pt;font-size:12pt}h1,h2
 <h3>把一个愿望变成招式的样子</h3>
 <p>需要把愿望写成不同的实际能力，翻<a href="#arts">战技与爆发工坊</a>。例如从灯塔发信号的人可以选「渡灯引」，给队友留下一次协同追击。水手也能把 C21 和 X08 写成「救生绳」，花战技费用沿通路拉回同伴，再给同区一人 1 盾。冒险家抛索则用应变，费用和会发生的事分别按各自的卡结算。</p>
 <p>同样使用通用水战技，夜泊水手让一道水线缠上缆桩，采珠医师把海雾凝成一颗珍珠，记者让水痕显出一行旧字。三人若都选攻击，仍是本色 1 加任意 1，近处单体 3 水，充能 1。若只带通用水战技，1 级冒险家可以用动作和应变抛索。若想救治，选治疗技能或圣职者本领。战斗中不能靠描述给同一次攻击再加治疗、位移或一次机关操作。</p></section>
-<section id="classes"><div class="kicker">主职业与成长 <em>◆</em> 03 / 00</div><h1>主职业与成长 · 同一门本事，七种活法</h1><blockquote><a href="#rules">规则书 v0.14</a>　·　<a href="#heritage">出身与背景</a>　·　<a href="#lineages">来历与血统</a>　·　<a href="character.html">填写角色卡</a></blockquote>
+<section id="classes"><div class="kicker">主职业与成长 <em>◆</em> 03 / 00</div><h1>主职业与成长 · 同一门本事，七种活法</h1><blockquote><a href="#rules">规则书 v0.15</a>　·　<a href="#heritage">出身与背景</a>　·　<a href="#lineages">来历与血统</a>　·　<a href="character.html">填写角色卡</a></blockquote>
 <p>船沉了。你会先把绳子抛给落水者，守住被人群挤歪的跳板，喊起让所有人一齐用力的号子，还是扑向卡死的绞盘？有人已经在岸边等着，把一块干净的布铺到受伤的人身下。</p>
 <p><strong>选一件你想反复为队友做的事。</strong> 同一个船队可以有五种主职业。所有人都能尝试救人、修东西或安慰他人，主职业决定你在什么地方有可靠的拿手本事。</p>
 <div class="scroll"><table><thead>
@@ -1272,7 +1298,7 @@ h1,h2{font-size:18pt;margin-bottom:9pt}h3{margin:13pt 0 4pt;font-size:12pt}h1,h2
 <li><strong>换子职。</strong> 3 级起，结章后在安全处可以重新拜师，原来的师承故事照旧，规则换成新子职的被动和当前等级的有效行。更换主职业后原子职失效，再从新主职业下选一条。换国、换背景或改称呼不必重选。</li>
 </ol>
 <p><a href="#heritage">回到角色志</a>　·　<a href="#cards">七张预设与空白卡</a>　·　<a href="#arts">设计元素技能</a></p></section>
-<section id="subclasses"><div class="kicker">七国子职 <em>◆</em> 04 / 00</div><h1>七国子职 · 跟谁学的，遇事怎么做</h1><blockquote><a href="#rules">规则书 v0.14</a>　·　<a href="#classes">主职业与成长</a>　·　<a href="#heritage">出身与背景</a>　·　<a href="character.html">打开角色工坊</a></blockquote>
+<section id="subclasses"><div class="kicker">七国子职 <em>◆</em> 04 / 00</div><h1>七国子职 · 跟谁学的，遇事怎么做</h1><blockquote><a href="#rules">规则书 v0.15</a>　·　<a href="#classes">主职业与成长</a>　·　<a href="#heritage">出身与背景</a>　·　<a href="character.html">打开角色工坊</a></blockquote>
 <p>潮水涨过膝盖。曲舟往回望，一名伤员在栈桥那头，两个孩子抓着他的大衣。他会把伤员拉过来，还是带孩子一起渡过急流？<strong>冒险家教会他赶去接应，南十字船队教会他靠舷时给人掩护。</strong> 这两手可以反复用。要抛索拉回伤员，还是带孩子一起渡过急流，才需要选一次应变。</p>
 <p>先找到你的主职业，再找你最想在桌上处理的局面。每个主职业有七条路，分别取材于七国。挑师承时先看常驻那一行，想想上场战斗能用几次。本书使用已有地区、组织、习俗与场所作故事起点，师门分工、职称、考题和本领均为本团创作。表中“师承”也可以是一位见过你出手的前辈。行会录取、官职、宗教身份、血统与古名均须在故事中另行决定。</p>
 <div class="scroll"><table><thead>
@@ -1760,7 +1786,7 @@ h1,h2{font-size:18pt;margin-bottom:9pt}h3{margin:13pt 0 4pt;font-size:12pt}h1,h2
 <li><strong>双相调校师。</strong> 可在明确使用普通能量块的机械装置前替代一枚普通供能。周本里的专属能量、护罩、考验和场景指定钥匙仍按原卡处理。遇到专属考验先说清有没有普通操作检定。没有检定就不能凭优势通过。</li>
 </ul>
 <p><a href="#classes">主职业与成长</a>　·　<a href="#heritage">角色志</a>　·　<a href="#rules">回到总纲</a></p></section>
-<section id="lineages"><div class="kicker">种族与血统 <em>◆</em> 05 / 00</div><h1>种族与特殊血统 · 谁在提瓦特同行</h1><blockquote><a href="#rules">规则总纲 v0.14</a>　·　<a href="#heritage">角色志</a>　·　<a href="character.html">角色工坊</a>　·　<a href="#gm">主持人手册</a></blockquote>
+<section id="lineages"><div class="kicker">种族与血统 <em>◆</em> 05 / 00</div><h1>种族与特殊血统 · 谁在提瓦特同行</h1><blockquote><a href="#rules">规则总纲 v0.15</a>　·　<a href="#heritage">角色志</a>　·　<a href="character.html">角色工坊</a>　·　<a href="#gm">主持人手册</a></blockquote>
 <p>退潮了，渡口只剩一盏倒扣的铜灯。美露莘说灯罩有两层光，里面那一层正轻轻颤动。同行的人类拿出补锅的小锤，敲开卷边。一张被潮气泡软的求救纸条落在他们之间。</p>
 <p>“你早就看见它了？”</p>
 <p>“没有。我以为灯在哭。”</p>
@@ -1980,7 +2006,7 @@ h1,h2{font-size:18pt;margin-bottom:9pt}h3{margin:13pt 0 4pt;font-size:12pt}h1,h2
 <li><strong>等级照旧。</strong> 1～10 级按总纲增加生命、体力、熟练和技能天赋。日常本领在高等级可以带角色认识更复杂的遗迹与更远的地方，边界仍是一个可核对的事实。高阶周本的特殊考验与破甲条件按各自手册执行。</li>
 </ul>
 <p><a href="#rules">回到规则总纲</a>　·　<a href="#heritage">选择出身与背景</a>　·　<a href="character.html">填写角色卡</a></p></section>
-<section id="arts"><div class="kicker">战技与爆发 <em>◆</em> 06 / 00</div><h1>战技与爆发工坊 · 把愿望写成招式</h1><blockquote><a href="#rules">规则总纲 v0.14</a>　·　<a href="character.html">打开角色工坊</a>　·　<a href="#heritage">角色志</a>　·　<a href="#gm">主持人手册</a></blockquote>
+<section id="arts"><div class="kicker">战技与爆发 <em>◆</em> 06 / 00</div><h1>战技与爆发工坊 · 把愿望写成招式</h1><blockquote><a href="#rules">规则总纲 v0.15</a>　·　<a href="character.html">打开角色工坊</a>　·　<a href="#heritage">角色志</a>　·　<a href="#gm">主持人手册</a></blockquote>
 <p>“等潮水退了，我想让每个落水的人都看得见岸。”</p>
 <p>同样许下这个愿望，船医把灯挂在伤员头顶，水手把灯系在绳索上，灯塔守望员却把灯射到敌人的背后，给弓手指路。先想角色最想守住什么，再选一两条规则，让伙伴能看出差别。</p>
 <p><strong>只想马上出发</strong>，去第 7 节挑同元素的一对招式，或继续用总纲里的通用战技和爆发。<strong>想自己写</strong>，读第 1 节，选一个 C 开头的主式，再至多选两项 X 开头的技法。预算只在建卡时用。<strong>要查后台</strong>，第 5 节讲顺序，例子在第 6 节。</p>
@@ -2255,9 +2281,10 @@ h1,h2{font-size:18pt;margin-bottom:9pt}h3{margin:13pt 0 4pt;font-size:12pt}h1,h2
 <li><a href="https://wiki.biligame.com/ys/班尼特">鼓舞领域</a>、<a href="https://wiki.biligame.com/ys/芙宁娜">生命变化与气氛值</a>、<a href="https://wiki.biligame.com/ys/阿蕾奇诺">生命之契</a>、<a href="https://wiki.biligame.com/ys/优菈">积蓄后引爆</a>、<a href="https://wiki.biligame.com/ys/玛拉妮">夜魂加持</a>取各自的一次关键选择。X39 是自愿的简化契印，不能抵消、兼作或替换魔物与周本的同名机制。</li>
 </ul>
 <p><a href="#rules">回到规则总纲</a>　·　<a href="#audit">查技能复核</a>　·　<a href="character.html">写进角色卡</a></p></section>
-<section id="relics"><div class="kicker">装备与奇物 <em>◆</em> 07 / 00</div><h1>装备与奇物图鉴 · 把战利品带上桌</h1><blockquote><a href="#rules">规则书 v0.14</a>　·　<a href="#heritage">角色志</a>　·　<a href="character.html">建卡器</a></blockquote>
-<p>这本图鉴把原作名称与本团规则分开。下表中的名武、圣遗物、奇物、药剂和料理均取名自《原神》。原作线索是辨认物件的提示。<strong>面板倾向、次数、具体效果、所在委托和取得条件都是本团设计。</strong> 不把游戏限定物件说成随处可以买到的商品。原作中有明确主人、时限或特殊使用条件的物品，优先写成短期借用、守护人同行或一次委托中的授权。</p>
-<p><strong>按用途查找</strong>　整本共 140 项。在阅读版搜索编号或名称即可定位。第一次建卡只看两件套与普通小物，其他条目可等拿到奖励时再读。</p>
+<section id="relics"><div class="kicker">装备与奇物 <em>◆</em> 07 / 00</div><h1>装备与奇物图鉴 · 把战利品带上桌</h1><blockquote><a href="#rules">规则书 v0.15</a>　·　<a href="#heritage">角色志</a>　·　<a href="character.html">建卡器</a></blockquote>
+<p>这本图鉴把原作名称与本团规则分开。下表中的名武、圣遗物、奇物、药剂和料理均取名自《原神》。原作线索是辨认物件的提示。<strong>面板倾向、星级、价格、具体效果、所在委托和取得条件都是本团设计。</strong> 不把游戏限定物件说成随处可以买到的商品。原作中有明确主人、时限或特殊使用条件的物品，优先写成短期借用、守护人同行或一次委托中的授权。</p>
+<p><strong>按用途查找</strong>　整本共 140 项。在阅读版搜索编号或名称即可定位。第一次建卡领 1★ 武器、2★ 两件套、两件起始小物，另记 1000 摩拉。普通委托通常可领 2000 摩拉。</p>
+<p><strong>读价签。</strong> 1★ 普通、2★ 精良、3★ 卓越、4★ 名作、5★ 传世。数字用摩拉。现货当场买，订购等交货，估值只作比较，非卖不能交易。套装按“两件／四件”分列。第 9 节有稀有度、基础价目、升品和回售办法。</p>
 <div class="scroll"><table><thead>
 <tr><th>你想做什么</th><th>翻哪一节</th><th>条目</th></tr>
 </thead><tbody>
@@ -2267,12 +2294,13 @@ h1,h2{font-size:18pt;margin-bottom:9pt}h3{margin:13pt 0 4pt;font-size:12pt}h1,h2
 <tr><td>解谜、寻宝，给铁匠找线索</td><td>第 5 节 Q01～Q10</td><td>10 件</td></tr>
 <tr><td>配置元素精油或防护药剂</td><td>第 6 节 P01～P14</td><td>14 瓶</td></tr>
 <tr><td>备好救急、作战或旅行料理</td><td>第 7 节 F01～F20</td><td>20 种</td></tr>
+<tr><td>分配奖励与结账</td><td>第 8 节的六条奖励线，第 9 节的品质与摩拉</td><td>基础价目与收据</td></tr>
 </tbody></table></div></section>
 <section id="relics1"><div class="kicker">装备与奇物 <em>◆</em> 07 / 01</div><h2>1　出发前只整理四处</h2><div class="scroll"><table><thead>
 <tr><th>位置</th><th>带几件</th><th>建卡时</th><th>换装与恢复</th></tr>
 </thead><tbody>
-<tr><td>武器</td><td>1 把</td><td>自选普通武器和倾向</td><td>名武替换原武器，按表重抄面板。不能同时持有两把的特技</td></tr>
-<tr><td>圣遗物</td><td>1 套</td><td>总纲四套或本册任一两件套</td><td>四件能力用过就翻面，战后翻回</td></tr>
+<tr><td>武器</td><td>1 把</td><td>领 1★ 普通武器，自选倾向</td><td>名武替换原武器，按表重抄面板。不能同时持有两把的特技</td></tr>
+<tr><td>圣遗物</td><td>1 套</td><td>总纲四套或本册任一 2★ 两件套</td><td>四件能力用过就翻面，战后翻回</td></tr>
 <tr><td>奇物</td><td>1 件</td><td>通常留空。以探索为主的团可由全队先借一件</td><td>放在营地的物品不能临时取用。外借结束归还</td></tr>
 <tr><td>随身小物</td><td>2 格</td><td>普通绳钩、灯等，或 F01～F10 中的普通食物，每件一格</td><td>食物、药剂用后划去。背景工具、无战斗能力的信物、剧情钥匙另记</td></tr>
 </tbody></table></div>
@@ -2285,218 +2313,218 @@ h1,h2{font-size:18pt;margin-bottom:9pt}h3{margin:13pt 0 4pt;font-size:12pt}h1,h2
 <p><strong>场外物品</strong>在不受威胁的合适场景使用。每次使用只解决表中那一步，不能代替整次委托。没有使用限制的探索工具可以复用，反复搜索同一地点不会生成更多线索。共同营地可储存其他物品，出发时只能启用各自携带的装备。</p>
 <h3>GM 怎样发奖励</h3>
 <ul>
-<li><strong>日常补给</strong>　安全聚落出发，每人最多免费补一件普通小物或 F01～F10 的一份食物。空出的另一格可留给战利品。商店可以用两件普通补给换一份常见药剂。</li>
-<li><strong>普通委托</strong>　每人选择替换用的基础武器、另一张两件套或一份进阶料理。调查重的委托可改成全队借用一件指定奇物。</li>
+<li><strong>日常补给</strong>　建卡时填两格。之后每份新委托首次从安全聚落出发，每人最多免费补一件普通小物或 F01～F10 的一份食物。要有空格，不能套现。两件普通补给可换一份常见药剂，换来的也不回售。</li>
+<li><strong>普通委托</strong>　每人默认可领 2000 摩拉，或改领一把 2★ 武器、另一张两件套或一份约好的进阶料理，四选一。调查为主的团也可事先议定全队借用一件指定奇物作为报酬。</li>
 <li><strong>个人章节</strong>　完成表中线索对应的任务，交付一张四件套能力、一把名武或一次长期借用权。由当事玩家三选一。发名武时要告诉玩家新倾向，允许留下旧武器。</li>
 <li><strong>剧情遗物</strong>　GM 先摆出相关地形或待解问题，再给遗物。若需要归还，初次借用时就讲清时限。错过遗物仍能绕路、求助或付出代价推进剧情。</li>
-<li><strong>重复掉落</strong>　可转赠、换同档道具，或作为请求协助的信物。没有精炼、附魔槽或随机词条。</li>
+<li><strong>重复掉落</strong>　自有的重复奖励可在交付时改选同档奖励或转赠。授权、借用和任务物按原文，不能拿估值换钱。没有精炼、附魔槽或随机词条。</li>
 </ul></section>
 <section id="relics2"><div class="kicker">装备与奇物 <em>◆</em> 07 / 02</div><h2>2　名武 · 五类武器各七把</h2><p>物件名称和类别可查<a href="https://wiki.biligame.com/ys/武器图鉴">原神中文武器图鉴</a>。配装只抄“倾向”，名武特技由个人应变支付。武器说明中的“自身元素”只取角色神之眼的属性。没有冷却计时、生命百分比换算或叠层计数。</p>
 <h3>单手剑</h3>
-<div class="scroll"><table><thead>
-<tr><th>编号</th><th>名武</th><th>武器与倾向</th><th>原作线索</th><th>本团特技 · 消耗应变</th><th>获取委托</th></tr>
+<div class="scroll marketTable"><table><thead>
+<tr><th>编号</th><th>名武</th><th>品质与价格（摩拉）</th><th>武器与倾向</th><th>原作线索</th><th>本团特技 · 消耗应变</th><th>获取委托</th></tr>
 </thead><tbody>
-<tr><td>W01</td><td>西风剑</td><td>单手剑·精准</td><td>暴击后产能</td><td>普攻或战技暴击后，自己或同区一名队友获得 1 能量</td><td>归还遗失的巡逻名册</td></tr>
-<tr><td>W02</td><td>祭礼剑</td><td>单手剑·精准</td><td>战技再用</td><td>战技结算后将池中一枚骰改为自己的本色，留给同伴使用</td><td>守完一夜无人的旧祭场</td></tr>
-<tr><td>W03</td><td>风鹰剑</td><td>单手剑·猛攻</td><td>受击后恢复</td><td>即将受到敌人伤害时，减免 2 点，若攻击者在同区则使其退一区</td><td>查明城门失守时谁仍留岗</td></tr>
-<tr><td>W04</td><td>磐岩结绿</td><td>单手剑·精准</td><td>生命与攻击</td><td>自己满生命宣告普攻时，主目标伤害 +2</td><td>护送玉匠和未刻字的玉坯</td></tr>
-<tr><td>W05</td><td>雾切之回光</td><td>单手剑·猛攻</td><td>元素增伤</td><td>宣告爆发时，若主目标已带任意元素或复合状态，本次主目标伤害 +2</td><td>追回遗失在雷雨中的刀匣</td></tr>
-<tr><td>W06</td><td>水仙十字之剑</td><td>单手剑·精准</td><td>始基力</td><td>宣告攻击时令本剑对应芒或荒，命中同一机关时可关闭一种与之相反的预告功能，持续至轮末</td><td>协助修复一台双极机关</td></tr>
+<tr><td>W01</td><td>西风剑</td><td><a class="priceTag" data-star="4" href="#relics9" title="查看品质与交易规则">4★ 订购 8000</a></td><td>单手剑·精准</td><td>暴击后产能</td><td>普攻或战技暴击后，自己或同区一名队友获得 1 能量</td><td>归还遗失的巡逻名册</td></tr>
+<tr><td>W02</td><td>祭礼剑</td><td><a class="priceTag" data-star="4" href="#relics9" title="查看品质与交易规则">4★ 估值 8000</a></td><td>单手剑·精准</td><td>战技再用</td><td>战技结算后将池中一枚骰改为自己的本色，留给同伴使用</td><td>守完一夜无人的旧祭场</td></tr>
+<tr><td>W03</td><td>风鹰剑</td><td><a class="priceTag" data-star="5" href="#relics9" title="查看品质与交易规则">5★ 估值 16000</a></td><td>单手剑·猛攻</td><td>受击后恢复</td><td>即将受到敌人伤害时，减免 2 点，若攻击者在同区则使其退一区</td><td>查明城门失守时谁仍留岗</td></tr>
+<tr><td>W04</td><td>磐岩结绿</td><td><a class="priceTag" data-star="5" href="#relics9" title="查看品质与交易规则">5★ 估值 16000</a></td><td>单手剑·精准</td><td>生命与攻击</td><td>自己满生命宣告普攻时，主目标伤害 +2</td><td>护送玉匠和未刻字的玉坯</td></tr>
+<tr><td>W05</td><td>雾切之回光</td><td><a class="priceTag" data-star="5" href="#relics9" title="查看品质与交易规则">5★ 估值 16000</a></td><td>单手剑·猛攻</td><td>元素增伤</td><td>宣告爆发时，若主目标已带任意元素或复合状态，本次主目标伤害 +2</td><td>追回遗失在雷雨中的刀匣</td></tr>
+<tr><td>W06</td><td>水仙十字之剑</td><td><a class="priceTag" data-star="4" href="#relics9" title="查看品质与交易规则">4★ 估值 8000</a></td><td>单手剑·精准</td><td>始基力</td><td>宣告攻击时令本剑对应芒或荒，命中同一机关时可关闭一种与之相反的预告功能，持续至轮末</td><td>协助修复一台双极机关</td></tr>
 </tbody></table></div>
 <h3>双手剑</h3>
-<div class="scroll"><table><thead>
-<tr><th>编号</th><th>名武</th><th>武器与倾向</th><th>原作线索</th><th>本团特技 · 消耗应变</th><th>获取委托</th></tr>
+<div class="scroll marketTable"><table><thead>
+<tr><th>编号</th><th>名武</th><th>品质与价格（摩拉）</th><th>武器与倾向</th><th>原作线索</th><th>本团特技 · 消耗应变</th><th>获取委托</th></tr>
 </thead><tbody>
-<tr><td>W07</td><td>西风大剑</td><td>双手剑·精准</td><td>暴击后产能</td><td>普攻或战技暴击后，选同区一名队友获得 1 能量</td><td>护住正被野兽逼近的补给车</td></tr>
-<tr><td>W08</td><td>螭骨剑</td><td>双手剑·猛攻</td><td>谨慎避伤</td><td>宣告普攻时，若自己生命全满，主目标伤害 +2</td><td>找回海兽骨饰的来历</td></tr>
-<tr><td>W09</td><td>钟剑</td><td>双手剑·猛攻</td><td>受击护盾</td><td>敌人选你为攻击目标时，立即获得 2 盾，能抵本次伤害</td><td>修复一座荒废的报时塔</td></tr>
-<tr><td>W10</td><td>狼的末路</td><td>双手剑·猛攻</td><td>残血压制</td><td>宣告物理普攻时，若主目标只剩 5 生命或更少，本次伤害 +2</td><td>在旧猎场结束一桩长期冲突</td></tr>
-<tr><td>W11</td><td>松籁响起之时</td><td>双手剑·猛攻</td><td>物理与群体支援</td><td>普攻后，自己与同区另一位自愿的队友各可移动一区</td><td>带领雪地车队走出山口</td></tr>
-<tr><td>W12</td><td>赤角石溃杵</td><td>双手剑·猛攻</td><td>防御转进攻</td><td>宣告普攻时，可消耗自己现有的 1 点盾，使主目标伤害 +2</td><td>替一名落败者取回决斗信物</td></tr>
+<tr><td>W07</td><td>西风大剑</td><td><a class="priceTag" data-star="4" href="#relics9" title="查看品质与交易规则">4★ 订购 8000</a></td><td>双手剑·精准</td><td>暴击后产能</td><td>普攻或战技暴击后，选同区一名队友获得 1 能量</td><td>护住正被野兽逼近的补给车</td></tr>
+<tr><td>W08</td><td>螭骨剑</td><td><a class="priceTag" data-star="4" href="#relics9" title="查看品质与交易规则">4★ 估值 8000</a></td><td>双手剑·猛攻</td><td>谨慎避伤</td><td>宣告普攻时，若自己生命全满，主目标伤害 +2</td><td>找回海兽骨饰的来历</td></tr>
+<tr><td>W09</td><td>钟剑</td><td><a class="priceTag" data-star="4" href="#relics9" title="查看品质与交易规则">4★ 订购 8000</a></td><td>双手剑·猛攻</td><td>受击护盾</td><td>敌人选你为攻击目标时，立即获得 2 盾，能抵本次伤害</td><td>修复一座荒废的报时塔</td></tr>
+<tr><td>W10</td><td>狼的末路</td><td><a class="priceTag" data-star="5" href="#relics9" title="查看品质与交易规则">5★ 估值 16000</a></td><td>双手剑·猛攻</td><td>残血压制</td><td>宣告物理普攻时，若主目标只剩 5 生命或更少，本次伤害 +2</td><td>在旧猎场结束一桩长期冲突</td></tr>
+<tr><td>W11</td><td>松籁响起之时</td><td><a class="priceTag" data-star="5" href="#relics9" title="查看品质与交易规则">5★ 估值 16000</a></td><td>双手剑·猛攻</td><td>物理与群体支援</td><td>普攻后，自己与同区另一位自愿的队友各可移动一区</td><td>带领雪地车队走出山口</td></tr>
+<tr><td>W12</td><td>赤角石溃杵</td><td><a class="priceTag" data-star="5" href="#relics9" title="查看品质与交易规则">5★ 估值 16000</a></td><td>双手剑·猛攻</td><td>防御转进攻</td><td>宣告普攻时，可消耗自己现有的 1 点盾，使主目标伤害 +2</td><td>替一名落败者取回决斗信物</td></tr>
 </tbody></table></div>
 <h3>长柄武器</h3>
-<div class="scroll"><table><thead>
-<tr><th>编号</th><th>名武</th><th>武器与倾向</th><th>原作线索</th><th>本团特技 · 消耗应变</th><th>获取委托</th></tr>
+<div class="scroll marketTable"><table><thead>
+<tr><th>编号</th><th>名武</th><th>品质与价格（摩拉）</th><th>武器与倾向</th><th>原作线索</th><th>本团特技 · 消耗应变</th><th>获取委托</th></tr>
 </thead><tbody>
-<tr><td>W13</td><td>西风长枪</td><td>长柄·精准</td><td>暴击后产能</td><td>暴击后，给攻击目标所在区域内一名己方角色 1 能量</td><td>清查风道上的失踪巡哨</td></tr>
-<tr><td>W14</td><td>匣里灭辰</td><td>长柄·猛攻</td><td>对水火目标增伤</td><td>宣告攻击时，若目标带普通水或火附着，本次主目标伤害 +2</td><td>护送一件怕潮的古老匣子</td></tr>
-<tr><td>W15</td><td>「渔获」</td><td>长柄·精准</td><td>强化爆发</td><td>宣告爆发时，本次暴击门槛降低 2，仅此一次</td><td>完成夜钓与断网回收委托</td></tr>
-<tr><td>W16</td><td>决斗之枪</td><td>长柄·精准</td><td>敌人数量</td><td>宣告普攻时，若目标区只有一名敌人则伤害 +2，否则自身获 2 盾</td><td>在擂台上保护一位认输的对手</td></tr>
-<tr><td>W17</td><td>护摩之杖</td><td>长柄·猛攻</td><td>低生命强化</td><td>宣告攻击时，若自己剩余生命不超过 5，本次主目标伤害 +2</td><td>守护一支夜间送行的队伍</td></tr>
-<tr><td>W18</td><td>薙草之稻光</td><td>长柄·精准</td><td>爆发后充能</td><td>爆发结算后恢复自己的 1 点能量</td><td>平息旧军营中反复响起的警铃</td></tr>
+<tr><td>W13</td><td>西风长枪</td><td><a class="priceTag" data-star="4" href="#relics9" title="查看品质与交易规则">4★ 订购 8000</a></td><td>长柄·精准</td><td>暴击后产能</td><td>暴击后，给攻击目标所在区域内一名己方角色 1 能量</td><td>清查风道上的失踪巡哨</td></tr>
+<tr><td>W14</td><td>匣里灭辰</td><td><a class="priceTag" data-star="4" href="#relics9" title="查看品质与交易规则">4★ 订购 8000</a></td><td>长柄·猛攻</td><td>对水火目标增伤</td><td>宣告攻击时，若目标带普通水或火附着，本次主目标伤害 +2</td><td>护送一件怕潮的古老匣子</td></tr>
+<tr><td>W15</td><td>「渔获」</td><td><a class="priceTag" data-star="4" href="#relics9" title="查看品质与交易规则">4★ 估值 8000</a></td><td>长柄·精准</td><td>强化爆发</td><td>宣告爆发时，本次暴击门槛降低 2，仅此一次</td><td>完成夜钓与断网回收委托</td></tr>
+<tr><td>W16</td><td>决斗之枪</td><td><a class="priceTag" data-star="4" href="#relics9" title="查看品质与交易规则">4★ 估值 8000</a></td><td>长柄·精准</td><td>敌人数量</td><td>宣告普攻时，若目标区只有一名敌人则伤害 +2，否则自身获 2 盾</td><td>在擂台上保护一位认输的对手</td></tr>
+<tr><td>W17</td><td>护摩之杖</td><td><a class="priceTag" data-star="5" href="#relics9" title="查看品质与交易规则">5★ 估值 16000</a></td><td>长柄·猛攻</td><td>低生命强化</td><td>宣告攻击时，若自己剩余生命不超过 5，本次主目标伤害 +2</td><td>守护一支夜间送行的队伍</td></tr>
+<tr><td>W18</td><td>薙草之稻光</td><td><a class="priceTag" data-star="5" href="#relics9" title="查看品质与交易规则">5★ 估值 16000</a></td><td>长柄·精准</td><td>爆发后充能</td><td>爆发结算后恢复自己的 1 点能量</td><td>平息旧军营中反复响起的警铃</td></tr>
 </tbody></table></div>
 <h3>弓</h3>
-<div class="scroll"><table><thead>
-<tr><th>编号</th><th>名武</th><th>武器与倾向</th><th>原作线索</th><th>本团特技 · 消耗应变</th><th>获取委托</th></tr>
+<div class="scroll marketTable"><table><thead>
+<tr><th>编号</th><th>名武</th><th>品质与价格（摩拉）</th><th>武器与倾向</th><th>原作线索</th><th>本团特技 · 消耗应变</th><th>获取委托</th></tr>
 </thead><tbody>
-<tr><td>W19</td><td>西风猎弓</td><td>弓·精准</td><td>暴击后产能</td><td>暴击后，给视线内一名队友 1 能量</td><td>协助瞭望哨重建信号网</td></tr>
-<tr><td>W20</td><td>绝弦</td><td>弓·猛攻</td><td>强化战技和爆发</td><td>宣告战技或爆发时，若其在主目标身上触发了反应，则主目标伤害 +2。未触发仍花掉应变</td><td>找回一支巡演队遗落的谱架</td></tr>
-<tr><td>W21</td><td>弓藏</td><td>弓·猛攻</td><td>普攻强化</td><td>宣告普攻时，若本回合尚未移动，放弃本回合正常移动，主目标伤害 +2</td><td>赢下一场定点射艺比试</td></tr>
-<tr><td>W22</td><td>阿莫斯之弓</td><td>弓·猛攻</td><td>远射</td><td>宣告对距离两条连线的目标普攻时，伤害 +2</td><td>在断桥两岸建立引绳</td></tr>
-<tr><td>W23</td><td>天空之翼</td><td>弓·精准</td><td>额外物理波及</td><td>命中后，目标区另一名敌人受 2 点物理伤害，不另掷暴击</td><td>护送受伤的高空信使</td></tr>
-<tr><td>W24</td><td>终末嗟叹之诗</td><td>弓·精准</td><td>队伍支援</td><td>战技或爆发命中后，将一枚公共骰改为一位队友的本色</td><td>替失散的乐团传递最后一封信</td></tr>
+<tr><td>W19</td><td>西风猎弓</td><td><a class="priceTag" data-star="4" href="#relics9" title="查看品质与交易规则">4★ 订购 8000</a></td><td>弓·精准</td><td>暴击后产能</td><td>暴击后，给视线内一名队友 1 能量</td><td>协助瞭望哨重建信号网</td></tr>
+<tr><td>W20</td><td>绝弦</td><td><a class="priceTag" data-star="4" href="#relics9" title="查看品质与交易规则">4★ 估值 8000</a></td><td>弓·猛攻</td><td>强化战技和爆发</td><td>宣告战技或爆发时，若其在主目标身上触发了反应，则主目标伤害 +2。未触发仍花掉应变</td><td>找回一支巡演队遗落的谱架</td></tr>
+<tr><td>W21</td><td>弓藏</td><td><a class="priceTag" data-star="4" href="#relics9" title="查看品质与交易规则">4★ 订购 8000</a></td><td>弓·猛攻</td><td>普攻强化</td><td>宣告普攻时，若本回合尚未移动，放弃本回合正常移动，主目标伤害 +2</td><td>赢下一场定点射艺比试</td></tr>
+<tr><td>W22</td><td>阿莫斯之弓</td><td><a class="priceTag" data-star="5" href="#relics9" title="查看品质与交易规则">5★ 估值 16000</a></td><td>弓·猛攻</td><td>远射</td><td>宣告对距离两条连线的目标普攻时，伤害 +2</td><td>在断桥两岸建立引绳</td></tr>
+<tr><td>W23</td><td>天空之翼</td><td><a class="priceTag" data-star="5" href="#relics9" title="查看品质与交易规则">5★ 估值 16000</a></td><td>弓·精准</td><td>额外物理波及</td><td>命中后，目标区另一名敌人受 2 点物理伤害，不另掷暴击</td><td>护送受伤的高空信使</td></tr>
+<tr><td>W24</td><td>终末嗟叹之诗</td><td><a class="priceTag" data-star="5" href="#relics9" title="查看品质与交易规则">5★ 估值 16000</a></td><td>弓·精准</td><td>队伍支援</td><td>战技或爆发命中后，将一枚公共骰改为一位队友的本色</td><td>替失散的乐团传递最后一封信</td></tr>
 </tbody></table></div>
 <h3>法器</h3>
-<div class="scroll"><table><thead>
-<tr><th>编号</th><th>名武</th><th>武器与倾向</th><th>原作线索</th><th>本团特技 · 消耗应变</th><th>获取委托</th></tr>
+<div class="scroll marketTable"><table><thead>
+<tr><th>编号</th><th>名武</th><th>品质与价格（摩拉）</th><th>武器与倾向</th><th>原作线索</th><th>本团特技 · 消耗应变</th><th>获取委托</th></tr>
 </thead><tbody>
-<tr><td>W25</td><td>西风秘典</td><td>法器·精准</td><td>暴击后产能</td><td>暴击后，自己或相邻区域一名队友获得 1 能量</td><td>归还图书馆最后一本逾期书</td></tr>
-<tr><td>W26</td><td>祭礼残章</td><td>法器·精准</td><td>战技再用</td><td>战技结算后，重掷至多两枚尚未花掉的公共骰，须接受新结果</td><td>拼齐被分开保管的祭文</td></tr>
-<tr><td>W27</td><td>流浪乐章</td><td>法器·猛攻</td><td>变奏</td><td>宣告攻击时，选择主目标伤害 +1 或结算后给同区一位队友 2 盾</td><td>以三种不同身份走完同一条商路</td></tr>
-<tr><td>W28</td><td>试作金珀</td><td>法器·猛攻</td><td>爆发后治疗</td><td>爆发后自己和同区一名队友各恢复 1 生命，可扶起倒地者</td><td>向工匠交付失落的模具</td></tr>
-<tr><td>W29</td><td>尘世之锁</td><td>法器·猛攻</td><td>持盾作战</td><td>宣告战技时自己有盾，主目标伤害 +2</td><td>解开一座库房的多层石锁</td></tr>
-<tr><td>W30</td><td>不灭月华</td><td>法器·精准</td><td>治疗与普攻</td><td>普攻结算后，让同区一名队友恢复 2 生命，可扶起倒地者</td><td>带伤员安全穿过退潮后的礁滩</td></tr>
+<tr><td>W25</td><td>西风秘典</td><td><a class="priceTag" data-star="4" href="#relics9" title="查看品质与交易规则">4★ 订购 8000</a></td><td>法器·精准</td><td>暴击后产能</td><td>暴击后，自己或相邻区域一名队友获得 1 能量</td><td>归还图书馆最后一本逾期书</td></tr>
+<tr><td>W26</td><td>祭礼残章</td><td><a class="priceTag" data-star="4" href="#relics9" title="查看品质与交易规则">4★ 估值 8000</a></td><td>法器·精准</td><td>战技再用</td><td>战技结算后，重掷至多两枚尚未花掉的公共骰，须接受新结果</td><td>拼齐被分开保管的祭文</td></tr>
+<tr><td>W27</td><td>流浪乐章</td><td><a class="priceTag" data-star="4" href="#relics9" title="查看品质与交易规则">4★ 估值 8000</a></td><td>法器·猛攻</td><td>变奏</td><td>宣告攻击时，选择主目标伤害 +1 或结算后给同区一位队友 2 盾</td><td>以三种不同身份走完同一条商路</td></tr>
+<tr><td>W28</td><td>试作金珀</td><td><a class="priceTag" data-star="4" href="#relics9" title="查看品质与交易规则">4★ 订购 8000</a></td><td>法器·猛攻</td><td>爆发后治疗</td><td>爆发后自己和同区一名队友各恢复 1 生命，可扶起倒地者</td><td>向工匠交付失落的模具</td></tr>
+<tr><td>W29</td><td>尘世之锁</td><td><a class="priceTag" data-star="5" href="#relics9" title="查看品质与交易规则">5★ 估值 16000</a></td><td>法器·猛攻</td><td>持盾作战</td><td>宣告战技时自己有盾，主目标伤害 +2</td><td>解开一座库房的多层石锁</td></tr>
+<tr><td>W30</td><td>不灭月华</td><td><a class="priceTag" data-star="5" href="#relics9" title="查看品质与交易规则">5★ 估值 16000</a></td><td>法器·精准</td><td>治疗与普攻</td><td>普攻结算后，让同区一名队友恢复 2 生命，可扶起倒地者</td><td>带伤员安全穿过退潮后的礁滩</td></tr>
 </tbody></table></div>
 <p>「水仙十字之剑」仅在 GM 明确标出芒、荒机关的场景使用特技。<a href="https://wiki.biligame.com/ys/水仙十字之剑">原作武器</a>的能量机制在本团只用于这种谜题。没有合适的场景时，可在出发前要求换借一把同类普通武器。西风系列产能在动作原本的充能之后结算，不能超过上限。装备线路可以参考<a href="https://wiki.biligame.com/ys/西风剑">西风剑</a>、<a href="https://wiki.biligame.com/ys/祭礼剑">祭礼剑</a>、<a href="https://wiki.biligame.com/ys/「渔获」">「渔获」</a>与<a href="https://wiki.biligame.com/ys/护摩之杖">护摩之杖</a>的原作条目。</p>
 <h3>从遗物到成品 · 五把可委托锻造的武器</h3>
 <p>锻造适合想自己找材料、托人打武器的角色。为每把武器准备一张写有<strong>线索、难题、交付人</strong>的委托。玩家用剧情遗物或其他证据取得信任，解决一件关系到交付人的难事，就能按个人章节标准领成品。矿石和工钱由委托方承担，不另记矿石数量。线索可以共享，不凭一张图纸立即给全队发五把名武。</p>
-<div class="scroll"><table><thead>
-<tr><th>编号</th><th>名武</th><th>武器与倾向</th><th>原作线索</th><th>本团特技 · 消耗应变</th><th>获取委托</th></tr>
+<div class="scroll marketTable"><table><thead>
+<tr><th>编号</th><th>名武</th><th>品质与价格（摩拉）</th><th>武器与倾向</th><th>原作线索</th><th>本团特技 · 消耗应变</th><th>获取委托</th></tr>
 </thead><tbody>
-<tr><td>W31</td><td>天目影打刀</td><td>单手剑·精准</td><td>施放爆发后回能</td><td>爆发结算后，将池中一枚自己的本色骰换成任意一位队友的本色，自己恢复 1 能量。没有本色骰便不能发动</td><td>以 Q07 的拓片找回旧锻图，替刀匠向失散的学徒交还一封信</td></tr>
-<tr><td>W32</td><td>雪葬的星银</td><td>双手剑·猛攻</td><td>冰晶坠落</td><td>普攻宣告时，若目标带冰或冻结，本次主目标伤害 +2。原有碎冰照常结算</td><td>读过 Q01～Q03 匣藏的旧档后，找回最后一块碑文的拓本</td></tr>
-<tr><td>W33</td><td>龙脊长枪</td><td>长柄·猛攻</td><td>受冰影响时伤害提高</td><td>普攻宣告时，若目标带冰或冻结，指定其同区另一名敌人，命中后令后者受 2 点物理伤害。无第二人可选时改为主目标伤害 +1</td><td>收到 Q04 后去旧炉救出学徒，将锻材带回铁匠手中</td></tr>
-<tr><td>W34</td><td>破魔之弓</td><td>弓·精准</td><td>满能量强化普攻</td><td>自己有 2 能量时宣告普攻，主目标伤害 +2。能量仍保留</td><td>辨认海螺暗号，找到让弓匠全家平安撤离的渡船</td></tr>
-<tr><td>W35</td><td>忍冬之果</td><td>法器·猛攻</td><td>冰晶坠落</td><td>物理普攻命中后，主目标同区另一名敌人受 1 点物理伤害。若主目标带冰或冻结，改为 2 点</td><td>帮驻山的学者取回一册忍冬树生长记录，再护送刻图回营</td></tr>
+<tr><td>W31</td><td>天目影打刀</td><td><a class="priceTag" data-star="4" href="#relics9" title="查看品质与交易规则">4★ 估值 8000</a></td><td>单手剑·精准</td><td>施放爆发后回能</td><td>爆发结算后，将池中一枚自己的本色骰换成任意一位队友的本色，自己恢复 1 能量。没有本色骰便不能发动</td><td>以 Q07 的拓片找回旧锻图，替刀匠向失散的学徒交还一封信</td></tr>
+<tr><td>W32</td><td>雪葬的星银</td><td><a class="priceTag" data-star="4" href="#relics9" title="查看品质与交易规则">4★ 估值 8000</a></td><td>双手剑·猛攻</td><td>冰晶坠落</td><td>普攻宣告时，若目标带冰或冻结，本次主目标伤害 +2。原有碎冰照常结算</td><td>读过 Q01～Q03 匣藏的旧档后，找回最后一块碑文的拓本</td></tr>
+<tr><td>W33</td><td>龙脊长枪</td><td><a class="priceTag" data-star="4" href="#relics9" title="查看品质与交易规则">4★ 估值 8000</a></td><td>长柄·猛攻</td><td>受冰影响时伤害提高</td><td>普攻宣告时，若目标带冰或冻结，指定其同区另一名敌人，命中后令后者受 2 点物理伤害。无第二人可选时改为主目标伤害 +1</td><td>收到 Q04 后去旧炉救出学徒，将锻材带回铁匠手中</td></tr>
+<tr><td>W34</td><td>破魔之弓</td><td><a class="priceTag" data-star="4" href="#relics9" title="查看品质与交易规则">4★ 估值 8000</a></td><td>弓·精准</td><td>满能量强化普攻</td><td>自己有 2 能量时宣告普攻，主目标伤害 +2。能量仍保留</td><td>辨认海螺暗号，找到让弓匠全家平安撤离的渡船</td></tr>
+<tr><td>W35</td><td>忍冬之果</td><td><a class="priceTag" data-star="4" href="#relics9" title="查看品质与交易规则">4★ 估值 8000</a></td><td>法器·猛攻</td><td>冰晶坠落</td><td>物理普攻命中后，主目标同区另一名敌人受 1 点物理伤害。若主目标带冰或冻结，改为 2 点</td><td>帮驻山的学者取回一册忍冬树生长记录，再护送刻图回营</td></tr>
 </tbody></table></div>
 <p>原作可查<a href="https://wiki.biligame.com/ys/天目影打刀">天目影打刀</a>、<a href="https://wiki.biligame.com/ys/雪葬的星银">雪葬的星银</a>、<a href="https://wiki.biligame.com/ys/龙脊长枪">龙脊长枪</a>、<a href="https://wiki.biligame.com/ys/破魔之弓">破魔之弓</a>与<a href="https://wiki.biligame.com/ys/忍冬之果">忍冬之果</a>。雪葬的星银、龙脊长枪和忍冬之果统一以<strong>这次攻击前</strong>的冰或冻结判定。额外落冰造成物理伤害，不附冰、不碎冰、不再掷暴击。</p></section>
-<section id="relics3"><div class="kicker">装备与奇物 <em>◆</em> 07 / 03</div><h2>3　原作圣遗物 · 二十套</h2><p>可与总纲四套原创常用套装并列选择。两件套依然只给双暴或精通面板。四件套能力在个人任务后开启，每场一次，单独翻面，不花应变。原作的多件套效果、条件和部位见<a href="https://wiki.biligame.com/ys/圣遗物图鉴">圣遗物图鉴</a>。两件套的归类仅供桌面配装。</p>
+<section id="relics3"><div class="kicker">装备与奇物 <em>◆</em> 07 / 03</div><h2>3　原作圣遗物 · 二十套</h2><p>可与总纲四套原创常用套装并列选择。价签的左侧是两件整套购价，右侧是四件整套估值。两件套依然只给双暴或精通面板。四件套能力在个人任务后开启，每场一次，单独翻面，不花应变。原作的多件套效果、条件和部位见<a href="https://wiki.biligame.com/ys/圣遗物图鉴">圣遗物图鉴</a>。两件套的归类仅供桌面配装。</p>
 <h3>武技、元素与治疗</h3>
-<div class="scroll"><table><thead>
-<tr><th>编号</th><th>套装</th><th>两件</th><th>原作线索</th><th>四件套 · 每战一次</th><th>个人任务</th></tr>
+<div class="scroll marketTable"><table><thead>
+<tr><th>编号</th><th>套装</th><th>品质与价格（摩拉）</th><th>两件</th><th>原作线索</th><th>四件套 · 每战一次</th><th>个人任务</th></tr>
 </thead><tbody>
-<tr><td>A01</td><td>角斗士的终幕礼</td><td>双暴</td><td>近战普攻</td><td>单手剑、双手剑或长柄普攻宣告时，主目标伤害 +2</td><td>竞技场最后一场败局</td></tr>
-<tr><td>A02</td><td>流浪大地的乐团</td><td>精通</td><td>远程蓄力</td><td>弓或法器普攻宣告时，放弃尚未进行的移动，主目标伤害 +2</td><td>遗落在边境的乐谱架</td></tr>
-<tr><td>A03</td><td>昔日宗室之仪</td><td>双暴</td><td>爆发支援</td><td>放爆发后，选一名同区队友，给 2 盾并让其选择是否移动一区</td><td>宅邸的最后一场宴会</td></tr>
-<tr><td>A04</td><td>翠绿之影</td><td>精通</td><td>风与扩散</td><td>触发扩散时，传递可改选主目标相邻区的一名可见敌人，仍占追加机会</td><td>阻断谷口的毒雾</td></tr>
-<tr><td>A05</td><td>悠古的磐岩</td><td>精通</td><td>结晶</td><td>自己触发结晶后，可把盾交给相邻区队友，并令该盾额外 +1</td><td>废矿里的晶簇</td></tr>
-<tr><td>A06</td><td>冰风迷途的勇士</td><td>双暴</td><td>冰与暴击</td><td>宣告攻击时，若主目标带冰或冻结，本次暴击门槛降低 3</td><td>失踪登山队的路标</td></tr>
-<tr><td>A07</td><td>沉沦之心</td><td>双暴</td><td>战技与普攻</td><td>完成水战技后，可立刻移动一区并给自己 1 盾</td><td>沉船内的航海日记</td></tr>
-<tr><td>A08</td><td>如雷的盛怒</td><td>精通</td><td>雷反应</td><td>自己触发含雷反应后，把公共池中一枚骰改成雷。包括超绽放</td><td>被雷声盖住的呼救</td></tr>
-<tr><td>A09</td><td>炽烈的炎之魔女</td><td>精通</td><td>火反应</td><td>自己以火直接触发反应时，主目标伤害 +2</td><td>修复烧焦的委托书</td></tr>
-<tr><td>A10</td><td>被怜爱的少女</td><td>精通</td><td>治疗</td><td>自己施放治疗或急救时，指定一位受治疗者多恢复 2 生命</td><td>一袋迟到的药</td></tr>
+<tr><td>A01</td><td>角斗士的终幕礼</td><td><a class="priceTag" data-star="2" href="#relics9" title="查看品质与交易规则">2★ 现货 2000</a><a class="priceTag" data-star="5" href="#relics9" title="查看品质与交易规则">5★ 估值 16000</a></td><td>双暴</td><td>近战普攻</td><td>单手剑、双手剑或长柄普攻宣告时，主目标伤害 +2</td><td>竞技场最后一场败局</td></tr>
+<tr><td>A02</td><td>流浪大地的乐团</td><td><a class="priceTag" data-star="2" href="#relics9" title="查看品质与交易规则">2★ 现货 2000</a><a class="priceTag" data-star="5" href="#relics9" title="查看品质与交易规则">5★ 估值 16000</a></td><td>精通</td><td>远程蓄力</td><td>弓或法器普攻宣告时，放弃尚未进行的移动，主目标伤害 +2</td><td>遗落在边境的乐谱架</td></tr>
+<tr><td>A03</td><td>昔日宗室之仪</td><td><a class="priceTag" data-star="2" href="#relics9" title="查看品质与交易规则">2★ 现货 2000</a><a class="priceTag" data-star="5" href="#relics9" title="查看品质与交易规则">5★ 估值 16000</a></td><td>双暴</td><td>爆发支援</td><td>放爆发后，选一名同区队友，给 2 盾并让其选择是否移动一区</td><td>宅邸的最后一场宴会</td></tr>
+<tr><td>A04</td><td>翠绿之影</td><td><a class="priceTag" data-star="2" href="#relics9" title="查看品质与交易规则">2★ 现货 2000</a><a class="priceTag" data-star="5" href="#relics9" title="查看品质与交易规则">5★ 估值 16000</a></td><td>精通</td><td>风与扩散</td><td>触发扩散时，传递可改选主目标相邻区的一名可见敌人，仍占追加机会</td><td>阻断谷口的毒雾</td></tr>
+<tr><td>A05</td><td>悠古的磐岩</td><td><a class="priceTag" data-star="2" href="#relics9" title="查看品质与交易规则">2★ 现货 2000</a><a class="priceTag" data-star="5" href="#relics9" title="查看品质与交易规则">5★ 估值 16000</a></td><td>精通</td><td>结晶</td><td>自己触发结晶后，可把盾交给相邻区队友，并令该盾额外 +1</td><td>废矿里的晶簇</td></tr>
+<tr><td>A06</td><td>冰风迷途的勇士</td><td><a class="priceTag" data-star="2" href="#relics9" title="查看品质与交易规则">2★ 现货 2000</a><a class="priceTag" data-star="5" href="#relics9" title="查看品质与交易规则">5★ 估值 16000</a></td><td>双暴</td><td>冰与暴击</td><td>宣告攻击时，若主目标带冰或冻结，本次暴击门槛降低 3</td><td>失踪登山队的路标</td></tr>
+<tr><td>A07</td><td>沉沦之心</td><td><a class="priceTag" data-star="2" href="#relics9" title="查看品质与交易规则">2★ 现货 2000</a><a class="priceTag" data-star="5" href="#relics9" title="查看品质与交易规则">5★ 估值 16000</a></td><td>双暴</td><td>战技与普攻</td><td>完成水战技后，可立刻移动一区并给自己 1 盾</td><td>沉船内的航海日记</td></tr>
+<tr><td>A08</td><td>如雷的盛怒</td><td><a class="priceTag" data-star="2" href="#relics9" title="查看品质与交易规则">2★ 现货 2000</a><a class="priceTag" data-star="5" href="#relics9" title="查看品质与交易规则">5★ 估值 16000</a></td><td>精通</td><td>雷反应</td><td>自己触发含雷反应后，把公共池中一枚骰改成雷。包括超绽放</td><td>被雷声盖住的呼救</td></tr>
+<tr><td>A09</td><td>炽烈的炎之魔女</td><td><a class="priceTag" data-star="2" href="#relics9" title="查看品质与交易规则">2★ 现货 2000</a><a class="priceTag" data-star="5" href="#relics9" title="查看品质与交易规则">5★ 估值 16000</a></td><td>精通</td><td>火反应</td><td>自己以火直接触发反应时，主目标伤害 +2</td><td>修复烧焦的委托书</td></tr>
+<tr><td>A10</td><td>被怜爱的少女</td><td><a class="priceTag" data-star="2" href="#relics9" title="查看品质与交易规则">2★ 现货 2000</a><a class="priceTag" data-star="5" href="#relics9" title="查看品质与交易规则">5★ 估值 16000</a></td><td>精通</td><td>治疗</td><td>自己施放治疗或急救时，指定一位受治疗者多恢复 2 生命</td><td>一袋迟到的药</td></tr>
 </tbody></table></div>
 <h3>队伍、蓄力与防护</h3>
-<div class="scroll"><table><thead>
-<tr><th>编号</th><th>套装</th><th>两件</th><th>原作线索</th><th>四件套 · 每战一次</th><th>个人任务</th></tr>
+<div class="scroll marketTable"><table><thead>
+<tr><th>编号</th><th>套装</th><th>品质与价格（摩拉）</th><th>两件</th><th>原作线索</th><th>四件套 · 每战一次</th><th>个人任务</th></tr>
 </thead><tbody>
-<tr><td>A11</td><td>千岩牢固</td><td>双暴</td><td>战技护队</td><td>战技命中后，给同区至多两名同伴各 1 盾</td><td>断桥上的守夜名单</td></tr>
-<tr><td>A12</td><td>绝缘之旗印</td><td>双暴</td><td>能量与爆发</td><td>能量已满时宣告爆发，将费用中的任意骰减 1。能量仍扣 2</td><td>查清断线的旧烽火</td></tr>
-<tr><td>A13</td><td>海染砗磲</td><td>精通</td><td>治疗后伤害</td><td>自己使一名队友实际恢复生命后，对该队友同区一名敌人造成 2 点物理伤害，不触发碎冰</td><td>珊瑚床边的诊疗所</td></tr>
-<tr><td>A14</td><td>深林的记忆</td><td>精通</td><td>草反应</td><td>己方一枚草原核自然迸发或被己方催动时，选一名此次受伤敌人，额外受 1 点草伤</td><td>给失去名字的树挂牌</td></tr>
-<tr><td>A15</td><td>饰金之梦</td><td>精通</td><td>异色配队</td><td>自己触发反应后，将公共池一枚骰改为任一位不同元素队友的本色</td><td>沙海中的合伙契约</td></tr>
-<tr><td>A16</td><td>黄金剧团</td><td>双暴</td><td>战技增伤</td><td>宣告战技时，若本轮已延后过，主目标伤害 +2</td><td>无人剧场里的候场铃</td></tr>
-<tr><td>A17</td><td>逐影猎人</td><td>双暴</td><td>生命波动</td><td>宣告攻击时，若自己未满生命，本次暴击门槛降低 3</td><td>一场反向追踪</td></tr>
-<tr><td>A18</td><td>逆飞的流星</td><td>双暴</td><td>持盾普攻</td><td>带盾普攻后，给同区一名队友 2 盾</td><td>熄灯前的最后一张签</td></tr>
-<tr><td>A19</td><td>战狂</td><td>双暴</td><td>低生命暴击</td><td>宣告攻击时，若自己剩余生命不超过 5，本次暴击门槛降低 5</td><td>归还败者的徽章</td></tr>
-<tr><td>A20</td><td>教官</td><td>精通</td><td>团队反应</td><td>同区队友触发反应后，给该队友 2 盾。此能力由佩戴者翻卡</td><td>教会学徒不误伤同伴</td></tr>
+<tr><td>A11</td><td>千岩牢固</td><td><a class="priceTag" data-star="2" href="#relics9" title="查看品质与交易规则">2★ 现货 2000</a><a class="priceTag" data-star="5" href="#relics9" title="查看品质与交易规则">5★ 估值 16000</a></td><td>双暴</td><td>战技护队</td><td>战技命中后，给同区至多两名同伴各 1 盾</td><td>断桥上的守夜名单</td></tr>
+<tr><td>A12</td><td>绝缘之旗印</td><td><a class="priceTag" data-star="2" href="#relics9" title="查看品质与交易规则">2★ 现货 2000</a><a class="priceTag" data-star="5" href="#relics9" title="查看品质与交易规则">5★ 估值 16000</a></td><td>双暴</td><td>能量与爆发</td><td>能量已满时宣告爆发，将费用中的任意骰减 1。能量仍扣 2</td><td>查清断线的旧烽火</td></tr>
+<tr><td>A13</td><td>海染砗磲</td><td><a class="priceTag" data-star="2" href="#relics9" title="查看品质与交易规则">2★ 现货 2000</a><a class="priceTag" data-star="5" href="#relics9" title="查看品质与交易规则">5★ 估值 16000</a></td><td>精通</td><td>治疗后伤害</td><td>自己使一名队友实际恢复生命后，对该队友同区一名敌人造成 2 点物理伤害，不触发碎冰</td><td>珊瑚床边的诊疗所</td></tr>
+<tr><td>A14</td><td>深林的记忆</td><td><a class="priceTag" data-star="2" href="#relics9" title="查看品质与交易规则">2★ 现货 2000</a><a class="priceTag" data-star="5" href="#relics9" title="查看品质与交易规则">5★ 估值 16000</a></td><td>精通</td><td>草反应</td><td>己方一枚草原核自然迸发或被己方催动时，选一名此次受伤敌人，额外受 1 点草伤</td><td>给失去名字的树挂牌</td></tr>
+<tr><td>A15</td><td>饰金之梦</td><td><a class="priceTag" data-star="2" href="#relics9" title="查看品质与交易规则">2★ 现货 2000</a><a class="priceTag" data-star="5" href="#relics9" title="查看品质与交易规则">5★ 估值 16000</a></td><td>精通</td><td>异色配队</td><td>自己触发反应后，将公共池一枚骰改为任一位不同元素队友的本色</td><td>沙海中的合伙契约</td></tr>
+<tr><td>A16</td><td>黄金剧团</td><td><a class="priceTag" data-star="2" href="#relics9" title="查看品质与交易规则">2★ 现货 2000</a><a class="priceTag" data-star="5" href="#relics9" title="查看品质与交易规则">5★ 估值 16000</a></td><td>双暴</td><td>战技增伤</td><td>宣告战技时，若本轮已延后过，主目标伤害 +2</td><td>无人剧场里的候场铃</td></tr>
+<tr><td>A17</td><td>逐影猎人</td><td><a class="priceTag" data-star="2" href="#relics9" title="查看品质与交易规则">2★ 现货 2000</a><a class="priceTag" data-star="5" href="#relics9" title="查看品质与交易规则">5★ 估值 16000</a></td><td>双暴</td><td>生命波动</td><td>宣告攻击时，若自己未满生命，本次暴击门槛降低 3</td><td>一场反向追踪</td></tr>
+<tr><td>A18</td><td>逆飞的流星</td><td><a class="priceTag" data-star="2" href="#relics9" title="查看品质与交易规则">2★ 现货 2000</a><a class="priceTag" data-star="5" href="#relics9" title="查看品质与交易规则">5★ 估值 16000</a></td><td>双暴</td><td>持盾普攻</td><td>带盾普攻后，给同区一名队友 2 盾</td><td>熄灯前的最后一张签</td></tr>
+<tr><td>A19</td><td>战狂</td><td><a class="priceTag" data-star="2" href="#relics9" title="查看品质与交易规则">2★ 现货 2000</a><a class="priceTag" data-star="4" href="#relics9" title="查看品质与交易规则">4★ 估值 8000</a></td><td>双暴</td><td>低生命暴击</td><td>宣告攻击时，若自己剩余生命不超过 5，本次暴击门槛降低 5</td><td>归还败者的徽章</td></tr>
+<tr><td>A20</td><td>教官</td><td><a class="priceTag" data-star="2" href="#relics9" title="查看品质与交易规则">2★ 现货 2000</a><a class="priceTag" data-star="4" href="#relics9" title="查看品质与交易规则">4★ 估值 8000</a></td><td>精通</td><td>团队反应</td><td>同区队友触发反应后，给该队友 2 盾。此能力由佩戴者翻卡</td><td>教会学徒不误伤同伴</td></tr>
 </tbody></table></div>
 <p><strong>例</strong>　佩戴绝缘之旗印四件套的精准型长柄角色用「渔获」打爆发，有两种选择。翻套装卡，花本色 1、任意 1 和能量 2，正常按 15+ 暴击。或勾应变，按原价花三枚骰与能量 2，用「渔获」把这次门槛降到 13+。在付费前二选一，不会叠到同一次攻击上。</p></section>
 <section id="relics4"><div class="kicker">装备与奇物 <em>◆</em> 07 / 04</div><h2>4　奇物 · 能用来打架，也能把人带回家</h2><p>一人只带一件奇物。<strong>战</strong>在冲突中可使用，<strong>探</strong>在场外使用，<strong>两用</strong>各有一种用法。战时一律勾应变，不能借场外描述在战斗中免费起效。未写“消耗”的奇物可重复用于后续合适场景。对照<a href="https://wiki.biligame.com/ys/道具一览">道具一览</a>、<a href="https://wiki.biligame.com/ys/声望">声望奖励</a>和<a href="https://wiki.biligame.com/ys/锻造">锻造图纸</a>。本团不要求账号实际持有这些物品。</p>
 <h3>机动、治疗与战场支援</h3>
-<div class="scroll"><table><thead>
-<tr><th>编号</th><th>奇物</th><th>用途</th><th>原作线索</th><th>本团效果</th><th>取得或暂借</th></tr>
+<div class="scroll marketTable"><table><thead>
+<tr><th>编号</th><th>奇物</th><th>品质与价格（摩拉）</th><th>用途</th><th>原作线索</th><th>本团效果</th><th>取得或暂借</th></tr>
 </thead><tbody>
-<tr><td>G01</td><td>捕风瓶</td><td>战</td><td>收集风种创造风场</td><td>动作。自己与同区至多一名同伴乘风场直达相邻可见高台。无需攀爬、检定或体力</td><td>为蒙德巡路人补全风口地图</td></tr>
-<tr><td>G02</td><td>红羽团扇</td><td>战</td><td>加快滑翔</td><td>滑翔时付首段体力，顺风多滑一条可见且能通行的下行连线，第二段免体力。自己回合共两段</td><td>护送一名离岛信使</td></tr>
-<tr><td>G03</td><td>借动式鼓风装置</td><td>战</td><td>滑翔中上升</td><td>自己坠落或被推离高台时，在失足结算前落到相邻可见的安全区，不付自救费，不受本次坠落伤害</td><td>帮枫丹工坊回收试飞机</td></tr>
-<tr><td>G04</td><td>叁零式·便携营养袋</td><td>战</td><td>快速食用恢复料理</td><td>自己回合内无需动作，二选一。自己吃一份恢复料理，或喂同区倒地队友一份复苏料理。划去所用食物</td><td>为远征队送达急需的口粮</td></tr>
-<tr><td>G05</td><td>流明石触媒</td><td>两用</td><td>照明并净化淤泥</td><td>照出矿道里的暗记。战时用动作净化同区一处黑泥地形，解除它造成的持续阻碍</td><td>跟随勘探队清理地下矿道</td></tr>
-<tr><td>G06</td><td>睦疏之匣</td><td>两用</td><td>驱散黑雾侵蚀</td><td>辨认被侵蚀的机关。战时用动作消除同区一层侵蚀护层或黑雾，不直接伤敌</td><td>随守护者进入被侵蚀的遗址</td></tr>
-<tr><td>G07</td><td>风佑之羽球</td><td>战</td><td>命中机关靶</td><td>动作。击中同区或相邻区可见且能用投射物推动的开关，不造成攻击伤害</td><td>完成海岛靶场的挑战</td></tr>
-<tr><td>G08</td><td>「烟花筒」</td><td>两用</td><td>燃放烟花</td><td>约定一种可远望的求救信号。战时用动作照亮相邻一区至本场结束，令藏身者显形</td><td>帮烟花匠复原旧庆典</td></tr>
-<tr><td>G09</td><td>口袋锚点</td><td>探</td><td>临时传送点</td><td>出发前定一个亲自到过的安全营地。本次委托一次，脱离战斗后让全队返回。不能运送整车货物</td><td>替冒险家协会校验坐标</td></tr>
-<tr><td>G10</td><td>寻仙的美食家</td><td>探</td><td>野外烹饪</td><td>一次委托一次，在安全短休中用备好的食材做一份普通料理，立即吃或放进空补给格</td><td>护送一位坚持野炊的厨师</td></tr>
-<tr><td>G11</td><td>放热瓶</td><td>两用</td><td>驱寒</td><td>一瓶用后消耗。场外保全队通过一处寒冷障碍。战时可在同区寒害结算前使用，抵消该次地形寒害</td><td>雪山营地的补给委托</td></tr>
-<tr><td>G12</td><td>浪船修理工具箱</td><td>两用</td><td>修复浪船</td><td>使搁浅的小艇重新适航。战时用动作替身边的船修复 3 点耐久，若船没有生命值则堵住一处漏水。不能替代转闸</td><td>救回船坞机械师</td></tr>
+<tr><td>G01</td><td>捕风瓶</td><td><a class="priceTag" data-star="3" href="#relics9" title="查看品质与交易规则">3★ 订购 4000</a></td><td>战</td><td>收集风种创造风场</td><td>动作。自己与同区至多一名同伴乘风场直达相邻可见高台。无需攀爬、检定或体力</td><td>为蒙德巡路人补全风口地图</td></tr>
+<tr><td>G02</td><td>红羽团扇</td><td><a class="priceTag" data-star="3" href="#relics9" title="查看品质与交易规则">3★ 订购 3000</a></td><td>战</td><td>加快滑翔</td><td>滑翔时付首段体力，顺风多滑一条可见且能通行的下行连线，第二段免体力。自己回合共两段</td><td>护送一名离岛信使</td></tr>
+<tr><td>G03</td><td>借动式鼓风装置</td><td><a class="priceTag" data-star="3" href="#relics9" title="查看品质与交易规则">3★ 订购 4000</a></td><td>战</td><td>滑翔中上升</td><td>自己坠落或被推离高台时，在失足结算前落到相邻可见的安全区，不付自救费，不受本次坠落伤害</td><td>帮枫丹工坊回收试飞机</td></tr>
+<tr><td>G04</td><td>叁零式·便携营养袋</td><td><a class="priceTag" data-star="3" href="#relics9" title="查看品质与交易规则">3★ 订购 4000</a></td><td>战</td><td>快速食用恢复料理</td><td>自己回合内无需动作，二选一。自己吃一份恢复料理，或喂同区倒地队友一份复苏料理。划去所用食物</td><td>为远征队送达急需的口粮</td></tr>
+<tr><td>G05</td><td>流明石触媒</td><td><a class="priceTag" data-star="4" href="#relics9" title="查看品质与交易规则">4★ 非卖</a></td><td>两用</td><td>照明并净化淤泥</td><td>照出矿道里的暗记。战时用动作净化同区一处黑泥地形，解除它造成的持续阻碍</td><td>跟随勘探队清理地下矿道</td></tr>
+<tr><td>G06</td><td>睦疏之匣</td><td><a class="priceTag" data-star="5" href="#relics9" title="查看品质与交易规则">5★ 非卖</a></td><td>两用</td><td>驱散黑雾侵蚀</td><td>辨认被侵蚀的机关。战时用动作消除同区一层侵蚀护层或黑雾，不直接伤敌</td><td>随守护者进入被侵蚀的遗址</td></tr>
+<tr><td>G07</td><td>风佑之羽球</td><td><a class="priceTag" data-star="2" href="#relics9" title="查看品质与交易规则">2★ 现货 1600</a></td><td>战</td><td>命中机关靶</td><td>动作。击中同区或相邻区可见且能用投射物推动的开关，不造成攻击伤害</td><td>完成海岛靶场的挑战</td></tr>
+<tr><td>G08</td><td>「烟花筒」</td><td><a class="priceTag" data-star="2" href="#relics9" title="查看品质与交易规则">2★ 现货 1200</a></td><td>两用</td><td>燃放烟花</td><td>约定一种可远望的求救信号。战时用动作照亮相邻一区至本场结束，令藏身者显形</td><td>帮烟花匠复原旧庆典</td></tr>
+<tr><td>G09</td><td>口袋锚点</td><td><a class="priceTag" data-star="4" href="#relics9" title="查看品质与交易规则">4★ 订购 6000</a></td><td>探</td><td>临时传送点</td><td>出发前定一个亲自到过的安全营地。本次委托一次，脱离战斗后让全队返回。不能运送整车货物</td><td>替冒险家协会校验坐标</td></tr>
+<tr><td>G10</td><td>寻仙的美食家</td><td><a class="priceTag" data-star="3" href="#relics9" title="查看品质与交易规则">3★ 订购 3000</a></td><td>探</td><td>野外烹饪</td><td>一次委托一次，在安全短休中用备好的食材做一份普通料理，立即吃或放进空补给格</td><td>护送一位坚持野炊的厨师</td></tr>
+<tr><td>G11</td><td>放热瓶</td><td><a class="priceTag" data-star="2" href="#relics9" title="查看品质与交易规则">2★ 现货 400</a></td><td>两用</td><td>驱寒</td><td>一瓶用后消耗。场外保全队通过一处寒冷障碍。战时可在同区寒害结算前使用，抵消该次地形寒害</td><td>雪山营地的补给委托</td></tr>
+<tr><td>G12</td><td>浪船修理工具箱</td><td><a class="priceTag" data-star="2" href="#relics9" title="查看品质与交易规则">2★ 现货 1600</a></td><td>两用</td><td>修复浪船</td><td>使搁浅的小艇重新适航。战时用动作替身边的船修复 3 点耐久，若船没有生命值则堵住一处漏水。不能替代转闸</td><td>救回船坞机械师</td></tr>
 </tbody></table></div>
 <p><strong>战场例</strong>　持有<a href="https://wiki.biligame.com/ys/流明石触媒">流明石触媒</a>的照铃可以花动作清除黑泥并勾应变。她仍懂得修灯师的值守灯号，但本场不能再用圣职者的「守夜祝祷」。携带<a href="https://wiki.biligame.com/ys/叁零式·便携营养袋">叁零式·便携营养袋</a>也要真的带着一份合适的食物。普通营养袋本身不产食物。用于吹起、滑翔的物品如<a href="https://wiki.biligame.com/ys/捕风瓶">捕风瓶</a>，不能穿过密封顶板。</p>
 <h3>遗迹、记忆与线索</h3>
-<div class="scroll"><table><thead>
-<tr><th>编号</th><th>奇物</th><th>用途</th><th>原作线索</th><th>本团效果</th><th>取得或暂借</th></tr>
+<div class="scroll marketTable"><table><thead>
+<tr><th>编号</th><th>奇物</th><th>品质与价格（摩拉）</th><th>用途</th><th>原作线索</th><th>本团效果</th><th>取得或暂借</th></tr>
 </thead><tbody>
-<tr><td>G13</td><td>「留念镜」</td><td>探</td><td>观察特殊狐像</td><td>对合适的地狐像取景，请 GM 呈现一段此地旧事。只看过去，不能预知未来</td><td>神社临时授予调查权</td></tr>
-<tr><td>G14</td><td>奇特的羽毛</td><td>探</td><td>与雷鸟遗迹共鸣</td><td>在匹配的雕像旁找出一处隐藏机关或一道残留身影。不代替解决机关</td><td>鹤观雾中寻路，按剧情借用</td></tr>
-<tr><td>G15</td><td>赤沙石板</td><td>探</td><td>记录遗迹权能</td><td>辨认赤王遗迹的权限与下一个授权地点。仅能打开已经获得权限的门</td><td>和遗迹学者完成一次授权考察</td></tr>
-<tr><td>G16</td><td>魔瓶镇灵·利露帕尔</td><td>两用</td><td>辨读古文与镇风</td><td>获得镇灵同意后解释一条沙漠铭文。战时用动作平息同区普通旋风，不能驱散首领本体</td><td>由获准同行的持有人提供协助</td></tr>
-<tr><td>G17</td><td>「苦舍桓」</td><td>探</td><td>借助兰那罗的力量</td><td>在有相关伙伴协助的区域修复一处指定断碑。不能任意修复机关和装备</td><td>完成林中伙伴的请求，仅本次同行有效</td></tr>
-<tr><td>G18</td><td>芭努的智慧</td><td>探</td><td>追寻未来星</td><td>追踪事先校准的目标。进入搜索区时，GM 排除一条错误路径</td><td>带小委托人完成观星考察</td></tr>
-<tr><td>G19</td><td>阿叶夏混沌勘探器</td><td>探</td><td>勘探地下装置</td><td>花一次搜查时间，确定所在区是否埋有遗迹构件，并给出挖掘点</td><td>护送勘探员取回丢失的样本</td></tr>
-<tr><td>G20</td><td>老旧的诗琴</td><td>探</td><td>与林中机关互动</td><td>在已学会对应曲调的机关处打开一条隐藏通路。以口头宣告代替现场演奏</td><td>跟随森林向导完成教学</td></tr>
+<tr><td>G13</td><td>「留念镜」</td><td><a class="priceTag" data-star="4" href="#relics9" title="查看品质与交易规则">4★ 非卖</a></td><td>探</td><td>观察特殊狐像</td><td>对合适的地狐像取景，请 GM 呈现一段此地旧事。只看过去，不能预知未来</td><td>神社临时授予调查权</td></tr>
+<tr><td>G14</td><td>奇特的羽毛</td><td><a class="priceTag" data-star="4" href="#relics9" title="查看品质与交易规则">4★ 非卖</a></td><td>探</td><td>与雷鸟遗迹共鸣</td><td>在匹配的雕像旁找出一处隐藏机关或一道残留身影。不代替解决机关</td><td>鹤观雾中寻路，按剧情借用</td></tr>
+<tr><td>G15</td><td>赤沙石板</td><td><a class="priceTag" data-star="5" href="#relics9" title="查看品质与交易规则">5★ 非卖</a></td><td>探</td><td>记录遗迹权能</td><td>辨认赤王遗迹的权限与下一个授权地点。仅能打开已经获得权限的门</td><td>和遗迹学者完成一次授权考察</td></tr>
+<tr><td>G16</td><td>魔瓶镇灵·利露帕尔</td><td><a class="priceTag" data-star="5" href="#relics9" title="查看品质与交易规则">5★ 非卖</a></td><td>两用</td><td>辨读古文与镇风</td><td>获得镇灵同意后解释一条沙漠铭文。战时用动作平息同区普通旋风，不能驱散首领本体</td><td>由获准同行的持有人提供协助</td></tr>
+<tr><td>G17</td><td>「苦舍桓」</td><td><a class="priceTag" data-star="4" href="#relics9" title="查看品质与交易规则">4★ 非卖</a></td><td>探</td><td>借助兰那罗的力量</td><td>在有相关伙伴协助的区域修复一处指定断碑。不能任意修复机关和装备</td><td>完成林中伙伴的请求，仅本次同行有效</td></tr>
+<tr><td>G18</td><td>芭努的智慧</td><td><a class="priceTag" data-star="3" href="#relics9" title="查看品质与交易规则">3★ 非卖</a></td><td>探</td><td>追寻未来星</td><td>追踪事先校准的目标。进入搜索区时，GM 排除一条错误路径</td><td>带小委托人完成观星考察</td></tr>
+<tr><td>G19</td><td>阿叶夏混沌勘探器</td><td><a class="priceTag" data-star="3" href="#relics9" title="查看品质与交易规则">3★ 非卖</a></td><td>探</td><td>勘探地下装置</td><td>花一次搜查时间，确定所在区是否埋有遗迹构件，并给出挖掘点</td><td>护送勘探员取回丢失的样本</td></tr>
+<tr><td>G20</td><td>老旧的诗琴</td><td><a class="priceTag" data-star="4" href="#relics9" title="查看品质与交易规则">4★ 非卖</a></td><td>探</td><td>与林中机关互动</td><td>在已学会对应曲调的机关处打开一条隐藏通路。以口头宣告代替现场演奏</td><td>跟随森林向导完成教学</td></tr>
 </tbody></table></div>
 <p><strong>剧情物件的边界</strong>　<a href="https://wiki.biligame.com/ys/「留念镜」">「留念镜」</a>要对着相应对象，<a href="https://wiki.biligame.com/ys/赤沙石板">赤沙石板</a>有权限范围，<a href="https://wiki.biligame.com/ys/利露帕尔">魔瓶镇灵·利露帕尔</a>涉及一位有自己意愿的同行者。GM 可让角色短期受托保管，或让原持有者协助。物品卡只记录本次可用的授权。即使拒绝协助，也要留另一条路径。</p>
 <h3>旅行、记录与营地</h3>
-<div class="scroll"><table><thead>
-<tr><th>编号</th><th>奇物</th><th>用途</th><th>原作线索</th><th>本团效果</th><th>取得或暂借</th></tr>
+<div class="scroll marketTable"><table><thead>
+<tr><th>编号</th><th>奇物</th><th>品质与价格（摩拉）</th><th>用途</th><th>原作线索</th><th>本团效果</th><th>取得或暂借</th></tr>
 </thead><tbody>
-<tr><td>G21</td><td>风物之诗琴</td><td>探</td><td>演奏</td><td>有听众且愿意停步时，下一次以演出吸引注意的表演检定有优势</td><td>蒙德节庆的演出酬谢</td></tr>
-<tr><td>G22</td><td>镜花之琴</td><td>探</td><td>合奏</td><td>与同行者合演后，向在场听众询问一段与该曲相关的本地传闻</td><td>稻妻港口的旧乐会</td></tr>
-<tr><td>G23</td><td>留影机</td><td>探</td><td>记录影像</td><td>把眼前可见细节作为随身证据。事后可以重新查验，不能拍出画面外的信息</td><td>为商家拍摄一次交货过程</td></tr>
-<tr><td>G24</td><td>参量质变仪</td><td>探</td><td>转换材料</td><td>每次委托一次，将两份普通材料换成一份非任务常用材料。不能制造名武、药剂和钥匙</td><td>帮调查员校正样品清单</td></tr>
-<tr><td>G25</td><td>化种匣</td><td>探</td><td>收集种子</td><td>采到可种植的普通植物时保留种子。回到园圃完成一次培育后补一份同类材料</td><td>替园丁把一株植物带回故土</td></tr>
-<tr><td>G26</td><td>「王树瑞佑」</td><td>探</td><td>采集木材</td><td>附近有可用木料时，无需额外搜查就能取得足以做一根支架或木楔的材料</td><td>帮巡林员搭好防雨棚</td></tr>
-<tr><td>G27</td><td>晶蝶诱捕装置</td><td>探</td><td>采集晶核</td><td>在适宜地点架设并等待一段安全休整，取一份晶核材料。同一地点本次委托仅一次</td><td>协助野外研究站记录迁徙</td></tr>
-<tr><td>G28</td><td>尘歌壶</td><td>探</td><td>洞天居所</td><td>在安全地点进入营地，整理收藏并按正常时限休整。离开时回原处，不暂停追兵或倒计时</td><td>完成洞天主人的长期邀约</td></tr>
+<tr><td>G21</td><td>风物之诗琴</td><td><a class="priceTag" data-star="2" href="#relics9" title="查看品质与交易规则">2★ 现货 1200</a></td><td>探</td><td>演奏</td><td>有听众且愿意停步时，下一次以演出吸引注意的表演检定有优势</td><td>蒙德节庆的演出酬谢</td></tr>
+<tr><td>G22</td><td>镜花之琴</td><td><a class="priceTag" data-star="3" href="#relics9" title="查看品质与交易规则">3★ 订购 2400</a></td><td>探</td><td>合奏</td><td>与同行者合演后，向在场听众询问一段与该曲相关的本地传闻</td><td>稻妻港口的旧乐会</td></tr>
+<tr><td>G23</td><td>留影机</td><td><a class="priceTag" data-star="2" href="#relics9" title="查看品质与交易规则">2★ 现货 2000</a></td><td>探</td><td>记录影像</td><td>把眼前可见细节作为随身证据。事后可以重新查验，不能拍出画面外的信息</td><td>为商家拍摄一次交货过程</td></tr>
+<tr><td>G24</td><td>参量质变仪</td><td><a class="priceTag" data-star="4" href="#relics9" title="查看品质与交易规则">4★ 订购 6000</a></td><td>探</td><td>转换材料</td><td>每次委托一次，将两份普通材料换成一份非任务常用材料。不能制造名武、药剂和钥匙</td><td>帮调查员校正样品清单</td></tr>
+<tr><td>G25</td><td>化种匣</td><td><a class="priceTag" data-star="3" href="#relics9" title="查看品质与交易规则">3★ 订购 2600</a></td><td>探</td><td>收集种子</td><td>采到可种植的普通植物时保留种子。回到园圃完成一次培育后补一份同类材料</td><td>替园丁把一株植物带回故土</td></tr>
+<tr><td>G26</td><td>「王树瑞佑」</td><td><a class="priceTag" data-star="3" href="#relics9" title="查看品质与交易规则">3★ 订购 2400</a></td><td>探</td><td>采集木材</td><td>附近有可用木料时，无需额外搜查就能取得足以做一根支架或木楔的材料</td><td>帮巡林员搭好防雨棚</td></tr>
+<tr><td>G27</td><td>晶蝶诱捕装置</td><td><a class="priceTag" data-star="3" href="#relics9" title="查看品质与交易规则">3★ 订购 3000</a></td><td>探</td><td>采集晶核</td><td>在适宜地点架设并等待一段安全休整，取一份晶核材料。同一地点本次委托仅一次</td><td>协助野外研究站记录迁徙</td></tr>
+<tr><td>G28</td><td>尘歌壶</td><td><a class="priceTag" data-star="5" href="#relics9" title="查看品质与交易规则">5★ 非卖</a></td><td>探</td><td>洞天居所</td><td>在安全地点进入营地，整理收藏并按正常时限休整。离开时回原处，不暂停追兵或倒计时</td><td>完成洞天主人的长期邀约</td></tr>
 </tbody></table></div>
 <h3>区域寻宝罗盘</h3>
-<div class="scroll"><table><thead>
-<tr><th>编号</th><th>奇物</th><th>用途</th><th>原作线索</th><th>本团效果</th><th>取得或暂借</th></tr>
+<div class="scroll marketTable"><table><thead>
+<tr><th>编号</th><th>奇物</th><th>品质与价格（摩拉）</th><th>用途</th><th>原作线索</th><th>本团效果</th><th>取得或暂借</th></tr>
 </thead><tbody>
-<tr><td>G29</td><td>风之寻宝罗盘</td><td>探</td><td>蒙德寻宝</td><td>在蒙德调查区指出最近未发现的普通宝箱方向</td><td>替酒庄取回遗失货单</td></tr>
-<tr><td>G30</td><td>岩之寻宝罗盘</td><td>探</td><td>璃月寻宝</td><td>在璃月调查区指出最近未发现的普通宝箱方向</td><td>补绘矿路</td></tr>
-<tr><td>G31</td><td>雷之寻宝罗盘</td><td>探</td><td>稻妻寻宝</td><td>在稻妻调查区指出最近未发现的普通宝箱方向</td><td>核对海岸漂流箱</td></tr>
-<tr><td>G32</td><td>草之寻宝罗盘</td><td>探</td><td>须弥寻宝</td><td>在须弥调查区指出最近未发现的普通宝箱方向</td><td>找回被雨林覆盖的旧路牌</td></tr>
-<tr><td>G33</td><td>水之寻宝罗盘</td><td>探</td><td>枫丹寻宝</td><td>在枫丹调查区指出最近未发现的普通宝箱方向</td><td>参与一轮水下搜救</td></tr>
-<tr><td>G34</td><td>火之寻宝罗盘</td><td>探</td><td>纳塔寻宝</td><td>在纳塔调查区指出最近未发现的普通宝箱方向</td><td>为部族标出撤离路</td></tr>
+<tr><td>G29</td><td>风之寻宝罗盘</td><td><a class="priceTag" data-star="3" href="#relics9" title="查看品质与交易规则">3★ 订购 3000</a></td><td>探</td><td>蒙德寻宝</td><td>在蒙德调查区指出最近未发现的普通宝箱方向</td><td>替酒庄取回遗失货单</td></tr>
+<tr><td>G30</td><td>岩之寻宝罗盘</td><td><a class="priceTag" data-star="3" href="#relics9" title="查看品质与交易规则">3★ 订购 3000</a></td><td>探</td><td>璃月寻宝</td><td>在璃月调查区指出最近未发现的普通宝箱方向</td><td>补绘矿路</td></tr>
+<tr><td>G31</td><td>雷之寻宝罗盘</td><td><a class="priceTag" data-star="3" href="#relics9" title="查看品质与交易规则">3★ 订购 3000</a></td><td>探</td><td>稻妻寻宝</td><td>在稻妻调查区指出最近未发现的普通宝箱方向</td><td>核对海岸漂流箱</td></tr>
+<tr><td>G32</td><td>草之寻宝罗盘</td><td><a class="priceTag" data-star="3" href="#relics9" title="查看品质与交易规则">3★ 订购 3000</a></td><td>探</td><td>须弥寻宝</td><td>在须弥调查区指出最近未发现的普通宝箱方向</td><td>找回被雨林覆盖的旧路牌</td></tr>
+<tr><td>G33</td><td>水之寻宝罗盘</td><td><a class="priceTag" data-star="3" href="#relics9" title="查看品质与交易规则">3★ 订购 3000</a></td><td>探</td><td>枫丹寻宝</td><td>在枫丹调查区指出最近未发现的普通宝箱方向</td><td>参与一轮水下搜救</td></tr>
+<tr><td>G34</td><td>火之寻宝罗盘</td><td><a class="priceTag" data-star="3" href="#relics9" title="查看品质与交易规则">3★ 订购 3000</a></td><td>探</td><td>纳塔寻宝</td><td>在纳塔调查区指出最近未发现的普通宝箱方向</td><td>为部族标出撤离路</td></tr>
 </tbody></table></div>
 <p>罗盘只检测 GM 已经放进场景的普通宝箱。没有就明确告知无响应。它不能解锁宝箱、直接指出人物或绕过遗迹谜题。不同地区的罗盘不可通用。</p>
 <h3>随身机关与战场协作</h3>
 <p>这一组保留原物件的形态，把放气球、变焦或传递信号改写成战术。开局就告诉队友你准备怎么做。以下<strong>全部战时效果都是本团设计</strong>，包括玩具能够提供的减伤、改色和移动。</p>
-<div class="scroll"><table><thead>
-<tr><th>编号</th><th>奇物</th><th>用途</th><th>原作线索</th><th>本团效果</th><th>取得或暂借</th></tr>
+<div class="scroll marketTable"><table><thead>
+<tr><th>编号</th><th>奇物</th><th>品质与价格（摩拉）</th><th>用途</th><th>原作线索</th><th>本团效果</th><th>取得或暂借</th></tr>
 </thead><tbody>
-<tr><td>G35</td><td>缥锦机关·留云</td><td>两用</td><td>轻巧的纸鸟机关</td><td>在可视范围内传短笺。战时自己回合内无需动作，沿一条通路把一件随身小物送给相邻区有空格的队友。不能替人使用</td><td>归还失落的纸样后，由收藏人借出</td></tr>
-<tr><td>G36</td><td>「特殊分析变焦镜头」</td><td>两用</td><td>留影机的变焦组件</td><td>可辨认远处静物细节。自己或同区队友宣告对相隔两条连线的敌人用弓普攻时，本击暴击门槛降低 3，仍需视线</td><td>为研究员核对三张拍错目标的照片，连配套机身一起借用</td></tr>
-<tr><td>G37</td><td>荒泷·盛世豪鼓</td><td>战</td><td>演奏</td><td>公共骰重掷阶段结束时，可指定两位元素不同的队友，将池中一枚前者的本色骰改为后者的本色。两人须同意</td><td>让被潮水隔开的两支队伍听见同一段约定鼓点</td></tr>
-<tr><td>G38</td><td>风花节纪念气球</td><td>战</td><td>可打破的气球</td><td>自己或同区队友即将受到远程单体攻击伤害时，以气球引偏准头，伤害减 2。不能取消附着</td><td>帮节庆靶场找回遗失的礼品</td></tr>
-<tr><td>G39</td><td>便携式空气动力胶质泡生发器</td><td>两用</td><td>产生泡泡</td><td>以气泡观察风向与漏气处。战时同区一人开始跨越强风通路时，指引其通过，免该次风力检定和风致推移</td><td>协助发明家在风洞中找出漏口</td></tr>
-<tr><td>G40</td><td>蹦蹦庆典拉炮</td><td>战</td><td>喷出彩带与亮片</td><td>自己被同区普通敌人近战命中后，若仍清醒且能移动，结算完该击可立刻退往相邻区。不能躲掉已命中的攻击</td><td>替庆典筹备组取回受潮的包装箱</td></tr>
-<tr><td>G41</td><td>试验型超燃灯</td><td>两用</td><td>加速食材加工</td><td>休整时用碎矿作燃料，快速处理一批难加工的食材。战时用动作加热同区一处普通冻锁或冰封闸栓，让它立刻可以操作。不能解冻角色或攻击</td><td>在野外测试点完成一次供餐委托</td></tr>
+<tr><td>G35</td><td>缥锦机关·留云</td><td><a class="priceTag" data-star="4" href="#relics9" title="查看品质与交易规则">4★ 非卖</a></td><td>两用</td><td>轻巧的纸鸟机关</td><td>在可视范围内传短笺。战时自己回合内无需动作，沿一条通路把一件随身小物送给相邻区有空格的队友。不能替人使用</td><td>归还失落的纸样后，由收藏人借出</td></tr>
+<tr><td>G36</td><td>「特殊分析变焦镜头」</td><td><a class="priceTag" data-star="4" href="#relics9" title="查看品质与交易规则">4★ 非卖</a></td><td>两用</td><td>留影机的变焦组件</td><td>可辨认远处静物细节。自己或同区队友宣告对相隔两条连线的敌人用弓普攻时，本击暴击门槛降低 3，仍需视线</td><td>为研究员核对三张拍错目标的照片，连配套机身一起借用</td></tr>
+<tr><td>G37</td><td>荒泷·盛世豪鼓</td><td><a class="priceTag" data-star="3" href="#relics9" title="查看品质与交易规则">3★ 订购 3000</a></td><td>战</td><td>演奏</td><td>公共骰重掷阶段结束时，可指定两位元素不同的队友，将池中一枚前者的本色骰改为后者的本色。两人须同意</td><td>让被潮水隔开的两支队伍听见同一段约定鼓点</td></tr>
+<tr><td>G38</td><td>风花节纪念气球</td><td><a class="priceTag" data-star="2" href="#relics9" title="查看品质与交易规则">2★ 现货 1200</a></td><td>战</td><td>可打破的气球</td><td>自己或同区队友即将受到远程单体攻击伤害时，以气球引偏准头，伤害减 2。不能取消附着</td><td>帮节庆靶场找回遗失的礼品</td></tr>
+<tr><td>G39</td><td>便携式空气动力胶质泡生发器</td><td><a class="priceTag" data-star="2" href="#relics9" title="查看品质与交易规则">2★ 现货 1600</a></td><td>两用</td><td>产生泡泡</td><td>以气泡观察风向与漏气处。战时同区一人开始跨越强风通路时，指引其通过，免该次风力检定和风致推移</td><td>协助发明家在风洞中找出漏口</td></tr>
+<tr><td>G40</td><td>蹦蹦庆典拉炮</td><td><a class="priceTag" data-star="2" href="#relics9" title="查看品质与交易规则">2★ 现货 1200</a></td><td>战</td><td>喷出彩带与亮片</td><td>自己被同区普通敌人近战命中后，若仍清醒且能移动，结算完该击可立刻退往相邻区。不能躲掉已命中的攻击</td><td>替庆典筹备组取回受潮的包装箱</td></tr>
+<tr><td>G41</td><td>试验型超燃灯</td><td><a class="priceTag" data-star="3" href="#relics9" title="查看品质与交易规则">3★ 订购 2600</a></td><td>两用</td><td>加速食材加工</td><td>休整时用碎矿作燃料，快速处理一批难加工的食材。战时用动作加热同区一处普通冻锁或冰封闸栓，让它立刻可以操作。不能解冻角色或攻击</td><td>在野外测试点完成一次供餐委托</td></tr>
 </tbody></table></div>
 <p>资料可查<a href="https://wiki.biligame.com/ys/缥锦机关·留云">缥锦机关·留云</a>、<a href="https://wiki.biligame.com/ys/「特殊分析变焦镜头」">「特殊分析变焦镜头」</a>、<a href="https://wiki.biligame.com/ys/荒泷·盛世豪鼓">荒泷·盛世豪鼓</a>、<a href="https://wiki.biligame.com/ys/风花节纪念气球">风花节纪念气球</a>、<a href="https://wiki.biligame.com/ys/便携式空气动力胶质泡生发器">便携式空气动力胶质泡生发器</a>、<a href="https://wiki.biligame.com/ys/蹦蹦庆典拉炮">蹦蹦庆典拉炮</a>和<a href="https://wiki.biligame.com/ys/试验型超燃灯">试验型超燃灯</a>。镜头与配套机身共占一格奇物，只提供 G36 的能力。</p></section>
 <section id="relics5"><div class="kicker">装备与奇物 <em>◆</em> 07 / 05</div><h2>5　剧情遗物与寻宝线索</h2><p>以下十件物品属于任务栏，由队伍共同保管。不占奇物或小物格，不可交易复制。注明“归还”或“一次性”就照办。参考<a href="https://wiki.biligame.com/ys/任务道具一览">任务道具一览</a>、<a href="https://www.gamersky.com/handbook/202104/1380288.shtml">龙脊雪山密室</a>、<a href="https://wiki.biligame.com/ys/农民的宝藏">农民的宝藏</a>及<a href="https://wiki.biligame.com/ys/深邃之血">深邃之血</a>。</p>
-<div class="scroll"><table><thead>
-<tr><th>编号</th><th>遗物</th><th>情节归类</th><th>本团用途</th><th>线索</th></tr>
+<div class="scroll marketTable"><table><thead>
+<tr><th>编号</th><th>遗物</th><th>品质与价格（摩拉）</th><th>情节归类</th><th>本团用途</th><th>线索</th></tr>
 </thead><tbody>
-<tr><td>Q01</td><td>公主之匣</td><td>雪山密室</td><td>启用第一处锁孔。匣内的图样能辨认出墓碑上的家纹</td><td>湖中试炼</td></tr>
-<tr><td>Q02</td><td>祭司之匣</td><td>雪山密室</td><td>启用第二处锁孔。用匣底纹路核对祭场的朝向</td><td>废塔旧址</td></tr>
-<tr><td>Q03</td><td>记事者之匣</td><td>雪山密室</td><td>启用第三处锁孔。三匣齐全可开库，查阅旧档</td><td>向无名碑献花</td></tr>
-<tr><td>Q04</td><td>奇异的「牙齿」</td><td>锻造线索</td><td>让铁匠认出雪山特殊锻材。交给工坊后开启一项长柄武器委托</td><td>雪地勘查</td></tr>
-<tr><td>Q05</td><td>深邃之血</td><td>危物证据</td><td>交给能安全保管的研究者，交换一份风灾记录。不能饮用或当作伤害道具</td><td>归还受封存的旧物</td></tr>
-<tr><td>Q06</td><td>无名的宝藏</td><td>鉴定物</td><td>让古玩商比对纹路，发现三份委托其实来自同一个人</td><td>璃月遗址追查</td></tr>
-<tr><td>Q07</td><td>古老的石板</td><td>机关拼图</td><td>将刻纹拓下，合并四份拓片，得到地宫踏板的启用顺序</td><td>受托寻回失散的石板</td></tr>
-<tr><td>Q08</td><td>干枯的种子</td><td>旅途信物</td><td>由认识它的林中伙伴指出一条通往旧苗圃的支路</td><td>带一件地下矿区的旧物回到林中</td></tr>
-<tr><td>Q09</td><td>蒙德地灵龛之钥</td><td>一次性钥匙</td><td>开启一座匹配的蒙德地灵龛，使用后交还 GM</td><td>协助封存失控遗迹</td></tr>
-<tr><td>Q10</td><td>璃月地灵龛之钥</td><td>一次性钥匙</td><td>开启一座匹配的璃月地灵龛，使用后交还 GM</td><td>完成护送和古迹勘察</td></tr>
+<tr><td>Q01</td><td>公主之匣</td><td><a class="priceTag" data-star="4" href="#relics9" title="查看品质与交易规则">4★ 非卖</a></td><td>雪山密室</td><td>启用第一处锁孔。匣内的图样能辨认出墓碑上的家纹</td><td>湖中试炼</td></tr>
+<tr><td>Q02</td><td>祭司之匣</td><td><a class="priceTag" data-star="4" href="#relics9" title="查看品质与交易规则">4★ 非卖</a></td><td>雪山密室</td><td>启用第二处锁孔。用匣底纹路核对祭场的朝向</td><td>废塔旧址</td></tr>
+<tr><td>Q03</td><td>记事者之匣</td><td><a class="priceTag" data-star="4" href="#relics9" title="查看品质与交易规则">4★ 非卖</a></td><td>雪山密室</td><td>启用第三处锁孔。三匣齐全可开库，查阅旧档</td><td>向无名碑献花</td></tr>
+<tr><td>Q04</td><td>奇异的「牙齿」</td><td><a class="priceTag" data-star="4" href="#relics9" title="查看品质与交易规则">4★ 非卖</a></td><td>锻造线索</td><td>让铁匠认出雪山特殊锻材。交给工坊后开启一项长柄武器委托</td><td>雪地勘查</td></tr>
+<tr><td>Q05</td><td>深邃之血</td><td><a class="priceTag" data-star="5" href="#relics9" title="查看品质与交易规则">5★ 非卖</a></td><td>危物证据</td><td>交给能安全保管的研究者，交换一份风灾记录。不能饮用或当作伤害道具</td><td>归还受封存的旧物</td></tr>
+<tr><td>Q06</td><td>无名的宝藏</td><td><a class="priceTag" data-star="4" href="#relics9" title="查看品质与交易规则">4★ 非卖</a></td><td>鉴定物</td><td>让古玩商比对纹路，发现三份委托其实来自同一个人</td><td>璃月遗址追查</td></tr>
+<tr><td>Q07</td><td>古老的石板</td><td><a class="priceTag" data-star="5" href="#relics9" title="查看品质与交易规则">5★ 非卖</a></td><td>机关拼图</td><td>将刻纹拓下，合并四份拓片，得到地宫踏板的启用顺序</td><td>受托寻回失散的石板</td></tr>
+<tr><td>Q08</td><td>干枯的种子</td><td><a class="priceTag" data-star="4" href="#relics9" title="查看品质与交易规则">4★ 非卖</a></td><td>旅途信物</td><td>由认识它的林中伙伴指出一条通往旧苗圃的支路</td><td>带一件地下矿区的旧物回到林中</td></tr>
+<tr><td>Q09</td><td>蒙德地灵龛之钥</td><td><a class="priceTag" data-star="5" href="#relics9" title="查看品质与交易规则">5★ 非卖</a></td><td>一次性钥匙</td><td>开启一座匹配的蒙德地灵龛，使用后交还 GM</td><td>协助封存失控遗迹</td></tr>
+<tr><td>Q10</td><td>璃月地灵龛之钥</td><td><a class="priceTag" data-star="5" href="#relics9" title="查看品质与交易规则">5★ 非卖</a></td><td>一次性钥匙</td><td>开启一座匹配的璃月地灵龛，使用后交还 GM</td><td>完成护送和古迹勘察</td></tr>
 </tbody></table></div></section>
 <section id="relics6"><div class="kicker">装备与奇物 <em>◆</em> 07 / 06</div><h2>6　炼金补给 · 七种精油与七种防护药剂</h2><p>名称和对应元素参考<a href="https://wiki.biligame.com/ys/炼金">原作炼金目录</a>及<a href="https://wiki.biligame.com/ys/治草药剂">药剂条目</a>。在炼金台换取，或完成当地采集委托领取指定的一瓶。每瓶占一小物格，一人使用一次即划掉。<strong>一次只生效一个预备效果</strong>，与进攻、防护料理共用。战前准备免费，战中在自己回合用一整个物品动作。使用后只等本场第一次符合条件的事件，触发或战斗结束就消失。精油不作用于独立反应、核和持续伤害。防护药剂可以抵御这些来源的对应伤害，不清除附着。</p>
-<div class="scroll"><table><thead>
-<tr><th>编号</th><th>名称</th><th>种类</th><th>元素</th><th>本团效果</th></tr>
+<div class="scroll marketTable"><table><thead>
+<tr><th>编号</th><th>名称</th><th>品质与价格（摩拉）</th><th>种类</th><th>元素</th><th>本团效果</th></tr>
 </thead><tbody>
-<tr><td>P01</td><td>烈火精油</td><td>增幅</td><td>火</td><td>下次直接打出该元素伤害时，主目标伤害 +1</td></tr>
-<tr><td>P02</td><td>激流精油</td><td>增幅</td><td>水</td><td>下次直接打出该元素伤害时，主目标伤害 +1</td></tr>
-<tr><td>P03</td><td>霜劫精油</td><td>增幅</td><td>冰</td><td>下次直接打出该元素伤害时，主目标伤害 +1</td></tr>
-<tr><td>P04</td><td>惊雷精油</td><td>增幅</td><td>雷</td><td>下次直接打出该元素伤害时，主目标伤害 +1</td></tr>
-<tr><td>P05</td><td>狂风精油</td><td>增幅</td><td>风</td><td>下次直接打出该元素伤害时，主目标伤害 +1</td></tr>
-<tr><td>P06</td><td>磐石精油</td><td>增幅</td><td>岩</td><td>下次直接打出该元素伤害时，主目标伤害 +1</td></tr>
-<tr><td>P07</td><td>丛林精油</td><td>增幅</td><td>草</td><td>下次直接打出该元素伤害时，主目标伤害 +1</td></tr>
-<tr><td>P08</td><td>耐热药剂</td><td>防护</td><td>火</td><td>下次受到含该元素的伤害时，合计伤害减 2，最低 0</td></tr>
-<tr><td>P09</td><td>防潮药剂</td><td>防护</td><td>水</td><td>下次受到含该元素的伤害时，合计伤害减 2，最低 0</td></tr>
-<tr><td>P10</td><td>耐寒药剂</td><td>防护</td><td>冰</td><td>下次受到含该元素的伤害时，合计伤害减 2，最低 0</td></tr>
-<tr><td>P11</td><td>绝缘药剂</td><td>防护</td><td>雷</td><td>下次受到含该元素的伤害时，合计伤害减 2，最低 0</td></tr>
-<tr><td>P12</td><td>防风药剂</td><td>防护</td><td>风</td><td>下次受到含该元素的伤害时，合计伤害减 2，最低 0</td></tr>
-<tr><td>P13</td><td>防尘药剂</td><td>防护</td><td>岩</td><td>下次受到含该元素的伤害时，合计伤害减 2，最低 0</td></tr>
-<tr><td>P14</td><td>治草药剂</td><td>防护</td><td>草</td><td>下次受到含该元素的伤害时，合计伤害减 2，最低 0</td></tr>
+<tr><td>P01</td><td>烈火精油</td><td><a class="priceTag" data-star="2" href="#relics9" title="查看品质与交易规则">2★ 现货 400</a></td><td>增幅</td><td>火</td><td>下次直接打出该元素伤害时，主目标伤害 +1</td></tr>
+<tr><td>P02</td><td>激流精油</td><td><a class="priceTag" data-star="2" href="#relics9" title="查看品质与交易规则">2★ 现货 400</a></td><td>增幅</td><td>水</td><td>下次直接打出该元素伤害时，主目标伤害 +1</td></tr>
+<tr><td>P03</td><td>霜劫精油</td><td><a class="priceTag" data-star="2" href="#relics9" title="查看品质与交易规则">2★ 现货 400</a></td><td>增幅</td><td>冰</td><td>下次直接打出该元素伤害时，主目标伤害 +1</td></tr>
+<tr><td>P04</td><td>惊雷精油</td><td><a class="priceTag" data-star="2" href="#relics9" title="查看品质与交易规则">2★ 现货 400</a></td><td>增幅</td><td>雷</td><td>下次直接打出该元素伤害时，主目标伤害 +1</td></tr>
+<tr><td>P05</td><td>狂风精油</td><td><a class="priceTag" data-star="2" href="#relics9" title="查看品质与交易规则">2★ 现货 400</a></td><td>增幅</td><td>风</td><td>下次直接打出该元素伤害时，主目标伤害 +1</td></tr>
+<tr><td>P06</td><td>磐石精油</td><td><a class="priceTag" data-star="2" href="#relics9" title="查看品质与交易规则">2★ 现货 400</a></td><td>增幅</td><td>岩</td><td>下次直接打出该元素伤害时，主目标伤害 +1</td></tr>
+<tr><td>P07</td><td>丛林精油</td><td><a class="priceTag" data-star="2" href="#relics9" title="查看品质与交易规则">2★ 现货 400</a></td><td>增幅</td><td>草</td><td>下次直接打出该元素伤害时，主目标伤害 +1</td></tr>
+<tr><td>P08</td><td>耐热药剂</td><td><a class="priceTag" data-star="2" href="#relics9" title="查看品质与交易规则">2★ 现货 400</a></td><td>防护</td><td>火</td><td>下次受到含该元素的伤害时，合计伤害减 2，最低 0</td></tr>
+<tr><td>P09</td><td>防潮药剂</td><td><a class="priceTag" data-star="2" href="#relics9" title="查看品质与交易规则">2★ 现货 400</a></td><td>防护</td><td>水</td><td>下次受到含该元素的伤害时，合计伤害减 2，最低 0</td></tr>
+<tr><td>P10</td><td>耐寒药剂</td><td><a class="priceTag" data-star="2" href="#relics9" title="查看品质与交易规则">2★ 现货 400</a></td><td>防护</td><td>冰</td><td>下次受到含该元素的伤害时，合计伤害减 2，最低 0</td></tr>
+<tr><td>P11</td><td>绝缘药剂</td><td><a class="priceTag" data-star="2" href="#relics9" title="查看品质与交易规则">2★ 现货 400</a></td><td>防护</td><td>雷</td><td>下次受到含该元素的伤害时，合计伤害减 2，最低 0</td></tr>
+<tr><td>P12</td><td>防风药剂</td><td><a class="priceTag" data-star="2" href="#relics9" title="查看品质与交易规则">2★ 现货 400</a></td><td>防护</td><td>风</td><td>下次受到含该元素的伤害时，合计伤害减 2，最低 0</td></tr>
+<tr><td>P13</td><td>防尘药剂</td><td><a class="priceTag" data-star="2" href="#relics9" title="查看品质与交易规则">2★ 现货 400</a></td><td>防护</td><td>岩</td><td>下次受到含该元素的伤害时，合计伤害减 2，最低 0</td></tr>
+<tr><td>P14</td><td>治草药剂</td><td><a class="priceTag" data-star="2" href="#relics9" title="查看品质与交易规则">2★ 现货 400</a></td><td>防护</td><td>草</td><td>下次受到含该元素的伤害时，合计伤害减 2，最低 0</td></tr>
 </tbody></table></div></section>
 <section id="relics7"><div class="kicker">装备与奇物 <em>◆</em> 07 / 07</div><h2>7　战地料理与旅行干粮</h2><p>对照<a href="https://wiki.biligame.com/ys/食物一览">食物一览</a>和<a href="https://wiki.biligame.com/ys/烹饪">烹饪</a>。总纲的旅途小物仍可使用。表中每份占一格，食用后划掉。进攻或防护料理与药剂共用唯一预备效果，换吃另一份会覆盖旧效果，不返还。装备、料理与奇物在同一次攻击中临时降低暴击门槛时，只取最有利的一项，不相加。</p>
 <ul>
@@ -2505,34 +2533,34 @@ h1,h2{font-size:18pt;margin-bottom:9pt}h3{margin:13pt 0 4pt;font-size:12pt}h1,h2
 <li>任何人每场战斗至多吃一次复苏或恢复料理。预备餐不占这一次。场外吃饭不重置四件套、应变或能量。食物写“下次短休”时，在角色卡留一个记号，同类只取最高，过夜清掉。</li>
 </ul>
 <h3>复苏与恢复</h3>
-<div class="scroll"><table><thead>
-<tr><th>编号</th><th>名称</th><th>时机</th><th>本团效果</th><th>从哪里获得</th></tr>
+<div class="scroll marketTable"><table><thead>
+<tr><th>编号</th><th>名称</th><th>品质与价格（摩拉）</th><th>时机</th><th>本团效果</th><th>从哪里获得</th></tr>
 </thead><tbody>
-<tr><td>F01</td><td>提瓦特煎蛋</td><td>复苏</td><td>恢复 1 生命</td><td>清晨的路边摊</td></tr>
-<tr><td>F02</td><td>烤肉排</td><td>复苏</td><td>恢复 1 生命</td><td>猎人营地</td></tr>
-<tr><td>F03</td><td>摩拉肉</td><td>复苏</td><td>恢复 1 生命</td><td>璃月港小吃摊</td></tr>
-<tr><td>F04</td><td>金丝虾球</td><td>复苏</td><td>恢复 2 生命</td><td>替厨师处理一次宴席危机</td></tr>
-<tr><td>F05</td><td>甜甜花酿鸡</td><td>恢复</td><td>恢复 2 生命</td><td>城门外野餐</td></tr>
-<tr><td>F06</td><td>蒙德土豆饼</td><td>恢复</td><td>恢复 3 生命</td><td>猎人家的家常菜</td></tr>
-<tr><td>F07</td><td>松茸酿肉卷</td><td>恢复</td><td>恢复 2 生命</td><td>林间灶台</td></tr>
-<tr><td>F08</td><td>水晶虾</td><td>恢复</td><td>立即恢复 1 生命，下一次短休再多恢复 1</td><td>港口茶楼</td></tr>
-<tr><td>F09</td><td>烤蘑菇披萨</td><td>恢复</td><td>立即恢复 2 生命，下一次短休再多恢复 1</td><td>西风吹过的露台餐馆</td></tr>
-<tr><td>F10</td><td>四方和平</td><td>恢复</td><td>恢复 3 生命</td><td>年节的团圆饭</td></tr>
+<tr><td>F01</td><td>提瓦特煎蛋</td><td><a class="priceTag" data-star="1" href="#relics9" title="查看品质与交易规则">1★ 现货 100</a></td><td>复苏</td><td>恢复 1 生命</td><td>清晨的路边摊</td></tr>
+<tr><td>F02</td><td>烤肉排</td><td><a class="priceTag" data-star="1" href="#relics9" title="查看品质与交易规则">1★ 现货 100</a></td><td>复苏</td><td>恢复 1 生命</td><td>猎人营地</td></tr>
+<tr><td>F03</td><td>摩拉肉</td><td><a class="priceTag" data-star="1" href="#relics9" title="查看品质与交易规则">1★ 现货 100</a></td><td>复苏</td><td>恢复 1 生命</td><td>璃月港小吃摊</td></tr>
+<tr><td>F04</td><td>金丝虾球</td><td><a class="priceTag" data-star="2" href="#relics9" title="查看品质与交易规则">2★ 现货 400</a></td><td>复苏</td><td>恢复 2 生命</td><td>替厨师处理一次宴席危机</td></tr>
+<tr><td>F05</td><td>甜甜花酿鸡</td><td><a class="priceTag" data-star="1" href="#relics9" title="查看品质与交易规则">1★ 现货 200</a></td><td>恢复</td><td>恢复 2 生命</td><td>城门外野餐</td></tr>
+<tr><td>F06</td><td>蒙德土豆饼</td><td><a class="priceTag" data-star="2" href="#relics9" title="查看品质与交易规则">2★ 现货 300</a></td><td>恢复</td><td>恢复 3 生命</td><td>猎人家的家常菜</td></tr>
+<tr><td>F07</td><td>松茸酿肉卷</td><td><a class="priceTag" data-star="1" href="#relics9" title="查看品质与交易规则">1★ 现货 200</a></td><td>恢复</td><td>恢复 2 生命</td><td>林间灶台</td></tr>
+<tr><td>F08</td><td>水晶虾</td><td><a class="priceTag" data-star="1" href="#relics9" title="查看品质与交易规则">1★ 现货 200</a></td><td>恢复</td><td>立即恢复 1 生命，下一次短休再多恢复 1</td><td>港口茶楼</td></tr>
+<tr><td>F09</td><td>烤蘑菇披萨</td><td><a class="priceTag" data-star="2" href="#relics9" title="查看品质与交易规则">2★ 现货 300</a></td><td>恢复</td><td>立即恢复 2 生命，下一次短休再多恢复 1</td><td>西风吹过的露台餐馆</td></tr>
+<tr><td>F10</td><td>四方和平</td><td><a class="priceTag" data-star="2" href="#relics9" title="查看品质与交易规则">2★ 现货 300</a></td><td>恢复</td><td>恢复 3 生命</td><td>年节的团圆饭</td></tr>
 </tbody></table></div>
 <h3>进攻、防护与旅行</h3>
-<div class="scroll"><table><thead>
-<tr><th>编号</th><th>名称</th><th>时机</th><th>本团效果</th><th>从哪里获得</th></tr>
+<div class="scroll marketTable"><table><thead>
+<tr><th>编号</th><th>名称</th><th>品质与价格（摩拉）</th><th>时机</th><th>本团效果</th><th>从哪里获得</th></tr>
 </thead><tbody>
-<tr><td>F11</td><td>仙跳墙</td><td>进攻</td><td>下次攻击暴击门槛降低 2，主目标伤害 +1</td><td>登山收集食材后与名厨合制</td></tr>
-<tr><td>F12</td><td>翡玉什锦袋</td><td>进攻</td><td>下次攻击暴击门槛降低 2</td><td>帮助厨房备齐时蔬</td></tr>
-<tr><td>F13</td><td>杏仁豆腐</td><td>进攻</td><td>下次攻击主目标伤害 +1</td><td>客栈深夜的谢礼</td></tr>
-<tr><td>F14</td><td>渔人吐司</td><td>防护</td><td>下次受伤时伤害减少 1</td><td>帮忙修补渔网</td></tr>
-<tr><td>F15</td><td>莲花酥</td><td>防护</td><td>下次受伤时伤害减少 2</td><td>茶会点心</td></tr>
-<tr><td>F16</td><td>黄金蟹</td><td>防护</td><td>下次受伤时伤害减少 2，并在该次结算后若仍清醒恢复 1 生命</td><td>海边庆功席</td></tr>
-<tr><td>F17</td><td>风神杂烩菜</td><td>旅行</td><td>下次长距离赶路或滑翔检定有优势。若该段须花体力，抵达后恢复 1 体力</td><td>找回遗落在望风处的食谱</td></tr>
-<tr><td>F18</td><td>北地烟熏鸡</td><td>旅行</td><td>场外站稳时食用，立即恢复 2 体力，不推进时间。不能在失足结算中临时吃</td><td>为驿站送一批柴火</td></tr>
-<tr><td>F19</td><td>蜜酱胡萝卜煎肉</td><td>旅行</td><td>下次攀爬或长跑检定有优势。若该段须花体力，抵达后恢复 1 体力</td><td>为路过的商队搭灶</td></tr>
-<tr><td>F20</td><td>稠汁蔬菜炖肉</td><td>旅行</td><td>本次翻越风雪地形时，抵消自己首次寒冷环境伤害</td><td>雪山营地的热锅</td></tr>
+<tr><td>F11</td><td>仙跳墙</td><td><a class="priceTag" data-star="4" href="#relics9" title="查看品质与交易规则">4★ 订购 1200</a></td><td>进攻</td><td>下次攻击暴击门槛降低 2，主目标伤害 +1</td><td>登山收集食材后与名厨合制</td></tr>
+<tr><td>F12</td><td>翡玉什锦袋</td><td><a class="priceTag" data-star="3" href="#relics9" title="查看品质与交易规则">3★ 订购 600</a></td><td>进攻</td><td>下次攻击暴击门槛降低 2</td><td>帮助厨房备齐时蔬</td></tr>
+<tr><td>F13</td><td>杏仁豆腐</td><td><a class="priceTag" data-star="2" href="#relics9" title="查看品质与交易规则">2★ 现货 400</a></td><td>进攻</td><td>下次攻击主目标伤害 +1</td><td>客栈深夜的谢礼</td></tr>
+<tr><td>F14</td><td>渔人吐司</td><td><a class="priceTag" data-star="2" href="#relics9" title="查看品质与交易规则">2★ 现货 300</a></td><td>防护</td><td>下次受伤时伤害减少 1</td><td>帮忙修补渔网</td></tr>
+<tr><td>F15</td><td>莲花酥</td><td><a class="priceTag" data-star="2" href="#relics9" title="查看品质与交易规则">2★ 现货 500</a></td><td>防护</td><td>下次受伤时伤害减少 2</td><td>茶会点心</td></tr>
+<tr><td>F16</td><td>黄金蟹</td><td><a class="priceTag" data-star="3" href="#relics9" title="查看品质与交易规则">3★ 订购 800</a></td><td>防护</td><td>下次受伤时伤害减少 2，并在该次结算后若仍清醒恢复 1 生命</td><td>海边庆功席</td></tr>
+<tr><td>F17</td><td>风神杂烩菜</td><td><a class="priceTag" data-star="2" href="#relics9" title="查看品质与交易规则">2★ 现货 500</a></td><td>旅行</td><td>下次长距离赶路或滑翔检定有优势。若该段须花体力，抵达后恢复 1 体力</td><td>找回遗落在望风处的食谱</td></tr>
+<tr><td>F18</td><td>北地烟熏鸡</td><td><a class="priceTag" data-star="2" href="#relics9" title="查看品质与交易规则">2★ 现货 400</a></td><td>旅行</td><td>场外站稳时食用，立即恢复 2 体力，不推进时间。不能在失足结算中临时吃</td><td>为驿站送一批柴火</td></tr>
+<tr><td>F19</td><td>蜜酱胡萝卜煎肉</td><td><a class="priceTag" data-star="2" href="#relics9" title="查看品质与交易规则">2★ 现货 500</a></td><td>旅行</td><td>下次攀爬或长跑检定有优势。若该段须花体力，抵达后恢复 1 体力</td><td>为路过的商队搭灶</td></tr>
+<tr><td>F20</td><td>稠汁蔬菜炖肉</td><td><a class="priceTag" data-star="2" href="#relics9" title="查看品质与交易规则">2★ 现货 400</a></td><td>旅行</td><td>本次翻越风雪地形时，抵消自己首次寒冷环境伤害</td><td>雪山营地的热锅</td></tr>
 </tbody></table></div>
 <h3>讨伐后去哪里交材料</h3>
 <p><a href="#weekly">周本讨伐手册第 2 节</a>的专材可换现成补给，或在营地提前重选一项已学天赋。原胚开启 W31～W35 的锻造委托。A01、A02 作为险战队奖只给两件面板。表中后续委托指向的名武、四件能力与借用权照常占用个人篇奖励。没有新增佩戴槽或第五种暴击面板。</p></section>
@@ -2568,7 +2596,65 @@ h1,h2{font-size:18pt;margin-bottom:9pt}h3{margin:13pt 0 4pt;font-size:12pt}h1,h2
 <li>它会挤掉哪个位置或消耗哪次应变？把代价写在卡片正面。</li>
 <li>即使这件东西不在队伍手里，能否通过另一种代价继续？若不能，把它改成场景内必得的剧情物件。</li>
 </ol></section>
-<section id="cards"><div class="kicker">玩家速查 <em>◆</em> 08 / 00</div><h1>桌边速查与七名预设角色</h1><blockquote>玩家用页　｜　<a href="#rules">规则书 v0.14</a>　｜　第一次开团先选一位角色，记住自己能用的几行反应即可。</blockquote></section>
+<section id="relics9"><div class="kicker">装备与奇物 <em>◆</em> 07 / 09</div><h2>9　装备品质、稀有度与摩拉</h2><p>璃月港的铁匠有两把外形相同的长枪。一把刚出炉，枪头已配平，交 1000 摩拉就能带走。另一把能在营地自己换配重，师傅要 4000 摩拉，还得等他把零件磨好。墙上的「渔获」标了 8000。问起这把，师傅指了指码头，叫你去找那几个夜里补渔网的人。</p>
+<p><strong>看一颗星，读两件事。</strong> 品质说明物品能做到什么，稀有度说明去哪里找。二者共用一档，卡上只抄一次星级。下表的颜色可用于卡边，黑白打印看数字即可。所有星级、摩拉和货源按本团委托节奏设计。药剂、料理和奇物按各自用途定价，不能拿一盘菜的价格推算一把剑。</p>
+<div class="scroll"><table><thead>
+<tr><th>星级</th><th>品质</th><th>稀有度</th><th>卡边</th><th>通常在哪里找到</th></tr>
+</thead><tbody>
+<tr><td>1★</td><td>普通</td><td>常见</td><td>灰</td><td>村镇摊档、营地或普通铁匠</td></tr>
+<tr><td>2★</td><td>精良</td><td>少见</td><td>绿</td><td>城镇对应的铁铺、药房、旅店或行商</td></tr>
+<tr><td>3★</td><td>卓越</td><td>稀有</td><td>蓝</td><td>找专门工坊、名厨或地区行会订制</td></tr>
+<tr><td>4★</td><td>名作</td><td>珍稀</td><td>紫</td><td>有人引荐才接单，也有只能冒险取得的物品</td></tr>
+<tr><td>5★</td><td>传世</td><td>传说</td><td>金</td><td>个人篇、遗迹传承或持有人授权</td></tr>
+</tbody></table></div>
+<p><strong>再读价格旁的字。</strong> 全册以摩拉计，武器按一把、套装按整张卡、药剂按一瓶、料理按一份。数字是桌上定价，投骰、练级、换装都不会令它自动浮动。</p>
+<ul>
+<li><strong>现货</strong>　到合适的摊档或店铺按标价买，当场交付。来源栏仍可作为免付购价的冒险路线。</li>
+<li><strong>订购</strong>　找到对口的店家，约好交付地点，下次安全整备时付全款取货。4★ 还要一位相关的联系人引荐，可用现有的一次小请托，也可先帮店家办事。只要这家店已经认识你，复购不用再求引荐。没有交货不扣钱。</li>
+<li><strong>估值</strong>　给主持人比较剧情分量用。店家不卖、不收，不能兑成现金、补差买断或抵扣报酬。按原委托发放。四件套列的是整套估值，不能把两件价格再加一次。</li>
+<li><strong>非卖</strong>　权限、同行、借用品与任务物没有可交易价格。它们不值“零摩拉”，也不能拿来抵押。以原主的意愿、使用范围和归还条件为准。</li>
+</ul>
+<h3>普通武器也能跟你一起成长</h3>
+<p>五种武器一律同价。拿到时选精准或猛攻，两种倾向只用一种。选好后按<a href="#rules">总纲第 02 章</a>查面板。星级不加攻击、双暴、精通、充能、动作、格子或应变次数。</p>
+<div class="scroll marketTable"><table><thead>
+<tr><th>价目代号</th><th>货品</th><th>品质与价格（摩拉）</th><th>实际用法</th></tr>
+</thead><tbody>
+<tr><td>基础一</td><td>普通武器</td><td><a class="priceTag" data-star="1" href="#relics9" title="查看品质与交易规则">1★ 现货 1000</a></td><td>固定一种倾向。起始武器就是这一档</td></tr>
+<tr><td>基础二</td><td>精良武器</td><td><a class="priceTag" data-star="2" href="#relics9" title="查看品质与交易规则">2★ 现货 2000</a></td><td>在有铁匠的安全聚落，可免费重调倾向</td></tr>
+<tr><td>基础三</td><td>卓越武器</td><td><a class="priceTag" data-star="3" href="#relics9" title="查看品质与交易规则">3★ 订购 4000</a></td><td>可在安全营地自行重调倾向，无须铁匠</td></tr>
+<tr><td>入门套装</td><td>总纲四套任选</td><td><a class="priceTag" data-star="2" href="#relics9" title="查看品质与交易规则">2★ 现货 2000</a><a class="priceTag" data-star="4" href="#relics9" title="查看品质与交易规则">4★ 估值 8000</a></td><td>前值为两件，后值为完成个人任务的四件</td></tr>
+<tr><td>M0</td><td>包扎布</td><td><a class="priceTag" data-star="1" href="#relics9" title="查看品质与交易规则">1★ 现货 200</a></td><td>一份，消耗</td></tr>
+<tr><td>M1</td><td>绳钩</td><td><a class="priceTag" data-star="1" href="#relics9" title="查看品质与交易规则">1★ 现货 200</a></td><td>占一格，可回收使用</td></tr>
+<tr><td>M2</td><td>灯油</td><td><a class="priceTag" data-star="1" href="#relics9" title="查看品质与交易规则">1★ 现货 100</a></td><td>一份，消耗</td></tr>
+<tr><td>M3</td><td>维修楔</td><td><a class="priceTag" data-star="1" href="#relics9" title="查看品质与交易规则">1★ 现货 200</a></td><td>一枚，消耗</td></tr>
+<tr><td>M4</td><td>便当</td><td><a class="priceTag" data-star="1" href="#relics9" title="查看品质与交易规则">1★ 现货 100</a></td><td>一份，消耗</td></tr>
+</tbody></table></div>
+<p><strong>升品。</strong> 在能交付目标档的铁匠处交回同一把普通武器，付两档标价的差额。1★ 到 2★ 付 1000，2★ 到 3★ 付 2000，1★ 直升 3★ 付 3000。按目标档决定交期。交付前仍用旧卡，交付时只换档，不多得一把。不能换武器种类。3★ 到顶，不能用差额造出一把名武。所有调校都在战斗外完成，改好重抄面板。</p>
+<p><strong>4★、5★ 名武。</strong> 按编号固定倾向，自带图鉴里的一项应变选项。用过其他应变仍能正常攻击。5★ 有可追溯的传承。持有者在相关组织出示实物及来历证明，可以直接确认一条与该物件有关的公开史实，例如旧主效力的队伍。私密情报、通行与援军仍需另谈。未获许可的借用者不能借此冒充原主。</p>
+<p><strong>圣遗物只记一个价。</strong> 总纲四套和 A01～A20 的起始两件都是 2★。完成对应个人任务后，整张卡换成表中右侧的 4★ 或 5★，只开启原有四件能力。把旧价划去，仍一套一格。持有 5★ 套装也能查一条相关公开史实。奇物、料理与药剂照表使用，不升品。稀有度不改变原有适用条件。</p>
+<h3>钱从哪里来</h3>
+<div class="scroll"><table><thead>
+<tr><th>情况</th><th>每人如何记账</th></tr>
+</thead><tbody>
+<tr><td>新建角色</td><td>领 1★ 武器、任意 2★ 两件套和两件起始小物，另有 1000 摩拉。领装不扣钱</td></tr>
+<tr><td>旧角色或中途加入</td><td>保留所有物品，普通武器默认为 1★。已有钱袋沿用余额，无旧账才给 1000，不追补过去的委托</td></tr>
+<tr><td>完成普通有偿委托</td><td>默认每人 2000 摩拉，或换成一份约好的实物报酬。现金和实物选一，报酬按人结算</td></tr>
+<tr><td>危险委托</td><td>事先写明额外目标，如把整批货安全运回。全数完成可把这份现金提高到 3000，不能再领 2000</td></tr>
+<tr><td>个人篇、首领、周本</td><td>照原文交付线索、材料、授权或装备。仅有明订的有偿合同才结算一次钱袋。个人篇装备免费领取，不再付估值或订价</td></tr>
+<tr><td>失败、重试与交接</td><td>看事前约定的交付条件。失败仍可能结章，结章不自动发钱。同一交付、同一波援军或首领换幕都不能重复提款</td></tr>
+</tbody></table></div>
+<p><strong>把钱留给取舍。</strong> 住店、普通餐食、磨刀等日常开销包含在路费中，不另扣。队友可以自愿凑单，同一笔钱只由实际出资者扣一次。练习战、收集来的普通材料、生活工具和剧情线索没有自动收购价。想卖货时可以安排一份送货委托。短团也可只发实物，沿用同一套品质和取得条件。</p>
+<p><strong>回售。</strong> 仅限自己实付买断、完好且能交易的 1～3★ 武器、两件套与耐用奇物，原价一半，交出原卡。G11 放热瓶属于消耗品。小物、食物、药剂、4～5★、估值、非卖、任务物、赠品和借用物不收。起始武器可以补差升品，但仍记作配发，不回售。买断的普通武器升品后按新标价的一半回售。转手、交换、归还、免费补给都不改变原先的回售资格。主持人确认归属，交易后再整理行囊。</p>
+<h3>三张收据</h3>
+<div class="scroll"><table><thead>
+<tr><th>经手人</th><th>账目</th><th>结余与结果</th></tr>
+</thead><tbody>
+<tr><td>曲舟</td><td>起始 1000，救船选现金 2000，旧弓升 2★ 付 1000，添一瓶防护药剂 400</td><td>余 1600。弓仍是配发，能到铁匠铺免费改倾向，药剂占一格</td></tr>
+<tr><td>梁砚</td><td>已攒 5000，订捕风瓶 4000，另买绳钩 200。回营取货后才结清订款</td><td>余 800。若以后回售捕风瓶，收回 2000，归还借来的同款则不收钱</td></tr>
+<tr><td>迟霜</td><td>钱袋有 8000。西风长枪可以凭引荐订购，「渔获」只能估值</td><td>选择夜钓委托拿「渔获」，交付后钱袋仍是 8000，不能再领同一份现金</td></tr>
+</tbody></table></div>
+<p><strong>开工坊。</strong> <a href="character.html">角色工坊</a>第 04 栏按当前装备列价。预览和换装不会扣款。收货时只选本次要买、升品或回售的行，核对后记账。账本不替你判断产权、保管背包或推进剧情，卖掉的物品要从装备栏换下。导出前确认余额，刷新页面会清空输入。</p></section>
+<section id="cards"><div class="kicker">玩家速查 <em>◆</em> 08 / 00</div><h1>桌边速查与七名预设角色</h1><blockquote>玩家用页　｜　<a href="#rules">规则书 v0.15</a>　｜　第一次开团先选一位角色，记住自己能用的几行反应即可。</blockquote></section>
 <section id="cards1"><div class="kicker">玩家速查 <em>◆</em> 08 / 01</div><h2>速查一　轮到我了</h2><p><strong>叙事检定</strong>　1d20 + 一项属性 + 适用熟练 2 ≥ 难度即成功。简单 10、一般 15、困难 20。有优势掷两枚取高，劣势取低，相互抵消。没风险直接做。说清目标和办法再掷。</p>
 <p><strong>战斗准备</strong>　体力按入场时余量，开局通常 3 点，4～7 级上限 4，8 级起上限 5。每轮先清空“花过体力、闪避过”的勾。每位清醒玩家掷 2d8，交到公共池，全队只重掷一次选中的骰。先留需要的颜色。每位尚未行动的清醒队友留一枚，除非本人放弃。</p>
 <div class="scroll"><table><thead>
@@ -2629,7 +2715,10 @@ h1,h2{font-size:18pt;margin-bottom:9pt}h3{margin:13pt 0 4pt;font-size:12pt}h1,h2
 <tr><td>猛攻＋双暴</td><td>17+</td><td>+3</td><td>0</td></tr>
 <tr><td>精准＋精通</td><td>17+</td><td>+1</td><td>1</td></tr>
 <tr><td>猛攻＋精通</td><td>19+</td><td>+2</td><td>1</td></tr>
-</tbody></table></div></section>
+</tbody></table></div>
+<h3>整备时查价</h3>
+<p><strong>开局</strong>　1★ 武器、任一 2★ 两件套和两件起始小物都免费，另有 1000 摩拉。普通任务成功，每人通常领 2000 或一份约好的实物。物品按<a href="#relics">图鉴第 9 节</a>查价。现货直接买，订购下次整备付钱取货，4★ 先要引荐。估值和非卖都不能买卖。</p>
+<p><strong>普通武器</strong>　1★ 固定倾向，2★ 可找铁匠调整，3★ 可在营地自己调。同一把按 1000、2000、4000 补差升品。4★ 和 5★ 名武按卡取得，星级不给面板额外加值。买断的完好 1～3★ 武器、两件套和耐用奇物半价回售。初始、奖励、借用和消耗品不回售。</p></section>
 <section id="cards3"><div class="kicker">玩家速查 <em>◆</em> 08 / 03</div><h2>速查三　委托结章后</h2><p>每次完整结章全队共记 1 个里程碑，回安全处看这一行。最后两列是累计上限，生命还要加体质。单次委托不重复记。进阶天赋逐条见<a href="#rules">总纲第 08 章</a>。</p>
 <div class="scroll"><table><thead>
 <tr><th>里程碑</th><th>等级</th><th>这次学到什么</th><th>生命基数</th><th>体力</th></tr>
@@ -2649,7 +2738,7 @@ h1,h2{font-size:18pt;margin-bottom:9pt}h3{margin:13pt 0 4pt;font-size:12pt}h1,h2
 <section id="cards4"><div class="kicker">玩家速查 <em>◆</em> 08 / 04</div><h2>七名可直接上场的冒险者</h2><p><strong>选一个来历。</strong> 见<a href="#lineages">种族与特殊血统</a>。普通人类每接一份新委托可在简报后改选 R01～04 一整行。混合传承固定取第一行日常和第二行战时，合计两项。天赋不改变熟练和面板。七人可依次试用曲舟 R02、梁砚 R03、朱弦 R01、照铃 R04、迟霜 R45、青禾 R08、溯风 R22。也可全队扮演普通人。</p>
 <p><strong>选一个主职业。</strong> 1 级被动一直有效。1、3、6、10 级更新职业应变，2、5、7 级更新专长，4、8 级扩展请托，9 级留下传承。各栏只抄最高档，见<a href="#classes">主职业与成长</a>。神之眼和技能另选。下列标题是背景，可自由更换主职业。</p>
 <p><strong>3 级再选子职。</strong> <a href="#subclasses">七国子职</a>每个主职有七个选项。被动常驻，6 级多一项战外手艺，9 级用进阶应变替换子职入门招。主职业的应变一直保留，二者与来历、名武、奇物共用一个勾。下列师承只供升级时参考。</p>
-<p>七人的出身、背景、主职业和目标物见<a href="#heritage">角色志第 7 节</a>。第一场可以暂缓使用应变。全部使用通用战技和通用爆发，1 级、起始两件套、满生命、3/3 体力、0 能量。表内属性顺序为<strong>力量、敏捷、体质、智力、感知、魅力</strong>。面板依次为<strong>暴击门槛、暴伤、精通</strong>。熟练均为 +2。第 07 章的个性招式只在出发前换入。</p>
+<p>七人的出身、背景、主职业和目标物见<a href="#heritage">角色志第 7 节</a>。第一场可以暂缓使用应变。全部使用通用战技和通用爆发，1 级、1★ 武器、2★ 两件套、1000 摩拉、满生命、3/3 体力、0 能量。表内属性顺序为<strong>力量、敏捷、体质、智力、感知、魅力</strong>。面板依次为<strong>暴击门槛、暴伤、精通</strong>。熟练均为 +2。第 07 章的个性招式只在出发前换入。</p>
 <div class="scroll"><table><thead>
 <tr><th>人物</th><th>六项属性</th><th>生命</th><th>速度</th><th>武器与套装</th><th>面板</th></tr>
 </thead><tbody>
@@ -2749,7 +2838,9 @@ h1,h2{font-size:18pt;margin-bottom:9pt}h3{margin:13pt 0 4pt;font-size:12pt}h1,h2
 <tr><td>3 级战技天赋</td><td>______　□ 6 级免 1 体力　□ 9 级任选一项</td></tr>
 <tr><td>5 级爆发天赋</td><td>______　□ 10 级任选一项</td></tr>
 <tr><td>背景工具与任务物</td><td>______________________________</td></tr>
-<tr><td>奇物、归还条件</td><td>______________________________</td></tr>
+<tr><td>钱袋 · 摩拉余额</td><td>起始 1000　现余 ____________</td></tr>
+<tr><td>收支、委托或商家</td><td>______________________________</td></tr>
+<tr><td>奇物、星级与价格或借期</td><td>______________________________</td></tr>
 <tr><td>小物两格</td><td>① __________　② __________</td></tr>
 <tr><td>消耗记录</td><td>预备 ______　□ 已应变　□ 已吃恢复或复苏料理</td></tr>
 <tr><td>名武特技或奇物用途</td><td>______________________________</td></tr>
@@ -2757,6 +2848,8 @@ h1,h2{font-size:18pt;margin-bottom:9pt}h3{margin:13pt 0 4pt;font-size:12pt}h1,h2
 <tr><td>体力当前／上限</td><td>______ ／ ______　□ 本轮花过　□ 本轮闪避过</td></tr>
 <tr><td>个人能量、护盾</td><td>□ □　盾 ______　下个实际回合开始时移除</td></tr>
 <tr><td>武器、倾向、射程</td><td>______________________________</td></tr>
+<tr><td>武器品质、价格、来源</td><td>____ 星　______　□ 配发　□ 自购　□ 奖励或借用</td></tr>
+<tr><td>套装星级、价格、来源</td><td>____ 星　______　□ 配发　□ 自购　□ 奖励或借用</td></tr>
 <tr><td>圣遗物</td><td>______　□ 两件　□ 四件　□ 本场已用</td></tr>
 <tr><td>暴击门槛／暴伤／精通</td><td>______+ ／ +______ ／ ______</td></tr>
 <tr><td>普攻特性</td><td>______________________________</td></tr>
@@ -2788,7 +2881,7 @@ h1,h2{font-size:18pt;margin-bottom:9pt}h3{margin:13pt 0 4pt;font-size:12pt}h1,h2
 <p><strong>轮末</strong>　□ 轮末技能　□ 感电与燃烧　□ 到期草原核　□ 花匠保留　□ 收①翻②　□ 未耗体者回 1　□ 清池　□ 检查目标　□ 恢复顺序</p>
 <p><strong>结章</strong>　累计里程碑 ____　全队等级 ____　奖励或代价 ____________________</p>
 <p><strong>场后</strong>　________________________________　<strong>最慢的一次裁定</strong>　________________________________</p></section>
-<section id="gm"><div class="kicker">主持人手册 <em>◆</em> 09 / 00</div><h1>主持人手册 · 从一张地图到一段旅程</h1><blockquote><a href="#rules">规则书 v0.14</a>　·　<a href="#start">入门委托</a>　·　<a href="#cards">桌边速查</a></blockquote>
+<section id="gm"><div class="kicker">主持人手册 <em>◆</em> 09 / 00</div><h1>主持人手册 · 从一张地图到一段旅程</h1><blockquote><a href="#rules">规则书 v0.15</a>　·　<a href="#start">入门委托</a>　·　<a href="#cards">桌边速查</a></blockquote>
 <blockquote>本册的预算是备团起点。最后一节的扩展模块逐项启用，入门委托不需要它们。</blockquote></section>
 <section id="gm1"><div class="kicker">主持人手册 <em>◆</em> 09 / 01</div><h2>1　用六个问题准备一场委托</h2><div class="scroll"><table><thead>
 <tr><th>写下什么</th><th>盐仓回声示例</th></tr>
@@ -2931,15 +3024,26 @@ h1,h2{font-size:18pt;margin-bottom:9pt}h3{margin:13pt 0 4pt;font-size:12pt}h1,h2
 <tr><th>进展</th><th>每人可以得到什么</th><th>对桌上决策的影响</th></tr>
 </thead><tbody>
 <tr><td>第一次共同克服困难</td><td>一个联系人，写清他愿帮什么、希望换回什么</td><td>获得可靠情报或一次具体协助</td></tr>
-<tr><td>解决普通委托</td><td>一把不同武器或另一张两件套</td><td>在出发前更换战术</td></tr>
+<tr><td>解决普通委托</td><td>2000 摩拉或一份实物，如 2★ 武器或两件套</td><td>在出发前更换战术</td></tr>
 <tr><td>实现人物的小愿望</td><td>一项额外的不同熟练或同元素的备选战技</td><td>扩充选择，熟练仍只加一次</td></tr>
 <tr><td>完成与套装有关的个人任务</td><td>当前一套的四件能力</td><td>每场一次可翻卡的决定</td></tr>
 <tr><td>阶段性结局</td><td>新爆发、一个家园设施或一段重要关系</td><td>允许重新选择出发招式、开放目的地和盟友</td></tr>
 </tbody></table></div>
 <p>按故事推进选择一项合适奖励，这些故事奖励没有强制等级顺序，不能抵扣上面的升级收益。同行者可以同时完成不同的个人任务。若只有一位角色获得四件能力，尽快把下一个故事的主导权交给其他人。重复装备可以交换，不能叠数字。</p>
 <p><strong>四条个人任务线</strong>　巡卫要找出闸门故障并修复。行者要把断桥两端的药箱都送达。花匠要把盐碱地的根系救活。乐师要从两座失联灯塔收集同一首工作号子的两段口述。让对应角色决定求助对象和需要付出的代价。</p>
-<h3>不记零钱的补给法</h3>
-<p>出发前让每位玩家说清随身工具与两件小物。常见物品能在合适地点得到，稀有材料要求一段委托、消息或交换。一次性物品使用后划去。未描述携带的特殊解法先说明来源。战斗中使用物品一般花一个动作，不产能。</p>
+<h3>备团时把报酬说清楚</h3>
+<p><strong>出发前。</strong> 按<a href="#relics">装备与奇物图鉴第 9 节</a>宣布谁付钱、交付什么、失败会保留什么。新角色有 1000 摩拉和起始装备。普通合同默认每人 2000 或一份实物。若约定“连被困的驮兽一起带回来”，完成这项危险目标后可改领 3000。四个人都领钱时普通合同共付 8000，有人改领实物就少付这一人的 2000。个人任务的指定奖励直接交付。</p>
+<p><strong>备一间店。</strong> 小聚落备 1★ 现货，城里按行业准备 2★。提前说好商家能接哪些订单、下次在哪见。3★ 需要对应的师傅，4★ 还需介绍人。5★ 不上货架。若想临时决定陌生商队最好的门路，掷一次 1d20，1～10 只有 1★ 现货，11～16 加 2★，17～19 还有一项 3★ 订购，20 则能介绍一位 4★ 供货人。只在图鉴允许的范围挑，掷骰不免单，不改变估值与非卖限制。已安排的委托线索不靠随机结果决定。</p>
+<div class="scroll"><table><thead>
+<tr><th>场所</th><th>可以当场补货</th><th>可谈的下一步</th></tr>
+</thead><tbody>
+<tr><td>蒙德城门外的行商</td><td>绳钩 200，便当 100</td><td>介绍能订 G01 捕风瓶的工坊，4000</td></tr>
+<tr><td>璃月港铁铺</td><td>五类普通武器 1000，精良武器 2000</td><td>接 3★ 武器订单，4000。在旧弓上改装只补差</td></tr>
+<tr><td>稻妻港口的钓客</td><td>F01 提瓦特煎蛋 100，灯油 100</td><td>W15「渔获」估值 8000，问夜钓与断网回收委托</td></tr>
+</tbody></table></div>
+<p><strong>避免重复发钱。</strong> 先确认合同，再核对每人选的现金或实物。委托曾在途中预付时，从尾款里扣掉。清理敌营、换幕、捡回自己的武器都没有额外固定收入。配发、借物与奖励不能套现，升品后照旧。转让已买断物品时注明来源，别让两个人同时卖出一张卡。</p>
+<h3>整理补给与普通小物</h3>
+<p>出发前让每位玩家说清随身工具与两件小物。每份新委托首次从安全聚落出发可免费补一件普通小物或 F01～F10 的食物，其他按标价购买。稀有材料要求一段委托、消息或交换。一次性物品使用后划去。未描述携带的特殊解法先说明来源。战斗中使用物品一般花一个动作，不产能。</p>
 <div class="scroll"><table><thead>
 <tr><th>物品</th><th>效果</th></tr>
 </thead><tbody>
@@ -2959,7 +3063,7 @@ h1,h2{font-size:18pt;margin-bottom:9pt}h3{margin:13pt 0 4pt;font-size:12pt}h1,h2
 <p>让玩家把通用战技替换为“留印”。照常付费、充能，打 1 点自身元素伤害并在目标旁放一枚自己的印。<strong>下一位队友</strong>直接攻击该目标并结算完毕后，若目标仍在场，移除印并补 1 点同元素伤害，允许一次附着和一次主反应。没有暴击、精通、充能或追加机会。施印者下个实际回合开始或倒地时移除未用印。全队最多一枚，新印要经旧印持有人同意才覆盖。这个教学招等同于 C01 加 X21，不额外多给一枚印。用它演示后台接力，先别再加独立召唤物回合。</p>
 <h3>D. 长线旅行</h3>
 <p>一段危险旅途只问三个问题。向导选路，后勤解决水与食物，守夜人应对夜间意外。每项交给不同玩家。合理资源能直接解决，仍有风险时才做 DC 10 或 15 检定。每次失败选一项事先公开的代价，例如消耗一次性物品、晚到一步、暴露踪迹。旅途事件给下一场的地图或谈判增加一个具体条件。若旅途本身没有决定要做，直接抵达。</p></section>
-<section id="monsters"><div class="kicker">魔物志 <em>◆</em> 10 / 00</div><h1>提瓦特魔物志 · 主持人用书</h1><blockquote><a href="#rules">规则总纲 v0.14</a>　·　<a href="encounter.html">打开遭遇工坊</a>　·　<a href="#gm">主持人手册</a>　·　<a href="#cards">桌边速查</a></blockquote>
+<section id="monsters"><div class="kicker">魔物志 <em>◆</em> 10 / 00</div><h1>提瓦特魔物志 · 主持人用书</h1><blockquote><a href="#rules">规则总纲 v0.15</a>　·　<a href="encounter.html">打开遭遇工坊</a>　·　<a href="#gm">主持人手册</a>　·　<a href="#cards">桌边速查</a></blockquote>
 <p><strong>单独开周本</strong>　多阶段挑战另见<a href="#weekly">周本讨伐手册</a>和<a href="weekly.html">周本场记</a>。本册 40 组世界首领单独计数，周本不用本册的生命缩放与增援预算。</p>
 <p>守在井边的岩盾丘丘暴徒不肯追人。两名射手一左一右，却连一箭都不往水桶上放。等冒险者看清盾后藏着的小脚印，这一仗就有了别的打法。</p>
 <p>这里有 <strong>96 种普通敌人、80 种精英、40 组世界首领</strong>。编号可以直接在规则书或遭遇工坊中搜索。同一类的不同元素与武装各占一行，多体首领作为一场遭遇。只带要用的几行上桌即可。</p></section>
@@ -3455,7 +3559,7 @@ h1,h2{font-size:18pt;margin-bottom:9pt}h3{margin:13pt 0 4pt;font-size:12pt}h1,h2
 <tr><td>雪山急冻树</td><td>树根旁的金属管还连着炉房</td><td>引热融冰，带回被封的图纸</td><td>W32 雪葬的星银的锻造线索</td></tr>
 <tr><td>蕴光月幻蝶</td><td>茧丝中还有脉搏</td><td>解除茧丝，护送所有伤员过桥</td><td>A10 被怜爱的少女的四件套任务</td></tr>
 </tbody></table></div>
-<p>普通战斗通常只发线索或补给。精英可给一次借用权，首领适合完成个人章节，但名武和四件套仍按<a href="#relics">装备与奇物图鉴</a>的取得条件交付。<strong>打多少只都不单算经验</strong>。同一委托结章全队共记一个里程碑。</p>
+<p>普通战斗通常只发线索或补给。魔物没有固定摩拉掉落。事先签下有偿委托才在交付时按约领钱或实物，不能按击倒数量、增援波次或首领部件重复计价。精英可给一次借用权，首领适合完成个人章节，但名武和四件套仍按<a href="#relics">装备与奇物图鉴</a>的取得条件交付。<strong>打多少只都不单算经验</strong>。同一委托结章全队共记一个里程碑。</p>
 <p><strong>自写新怪。</strong> 从相同体型和职责的一行抄基础数值，只换一个规律。要有一种玩家看得见的预告、一个不靠特定角色的处理办法。先算基础峰，再把两招与玩家可能留下的附着连起来试一次。若需要同时记录五六个独立状态，把其中两个改成场上的实物或一次性开关。</p></section>
 <section id="monsters8"><div class="kicker">魔物志 <em>◆</em> 10 / 08</div><h2>8　原作依据与改编边界</h2><p>名称、元素与战斗主题查自<a href="https://wiki.biligame.com/ys/怪物">原神中文怪物图鉴</a>和<a href="https://wiki.biligame.com/ys/怪物筛选">怪物筛选</a>。本书按桌上使用方式分档，个别单位的档位会与游戏分类不同。纯水精灵按族类写，冰风组曲的两种演出合用一张卡，深海龙蜥之群也只出一个顺序位。本册选的是野外普通、精英与世界首领，不含周本、剧情角色或地方传奇的独立数值。</p>
 <ul>
@@ -3464,7 +3568,7 @@ h1,h2{font-size:18pt;margin-bottom:9pt}h3{margin:13pt 0 4pt;font-size:12pt}h1,h2
 <li><strong>特殊机制</strong>对照<a href="https://wiki.biligame.com/ys/蕴光月幻蝶">蕴光月幻蝶</a>、<a href="https://wiki.biligame.com/ys/霜夜巡天灵主">霜夜巡天灵主</a>和<a href="https://wiki.biligame.com/ys/深黯魇语之主">深黯魇语之主</a>。本团不额外要求月兆、夜魂等角色系统，用现有七元素、体力、治疗和场景动作替代。</li>
 <li><strong>全部数值、技能简称、攻击顺序、机关与奖励情节</strong>均为本团设计。预算有规则和算例校验，尚未进行整团真人平衡测试。</li>
 </ul></section>
-<section id="weekly"><div class="kicker">周本讨伐 <em>◆</em> 11 / 00</div><h1>周本讨伐手册 · 十五场长战</h1><blockquote><a href="#rules">规则总纲 v0.14</a>　·　<a href="weekly.html">周本场记</a>　·　<a href="#monsters">魔物志</a>　·　<a href="#relics">装备与奇物</a></blockquote>
+<section id="weekly"><div class="kicker">周本讨伐 <em>◆</em> 11 / 00</div><h1>周本讨伐手册 · 十五场长战</h1><blockquote><a href="#rules">规则总纲 v0.15</a>　·　<a href="weekly.html">周本场记</a>　·　<a href="#monsters">魔物志</a>　·　<a href="#relics">装备与奇物</a></blockquote>
 <p><strong>第一场推荐周01。</strong> 画三座平台，拿两枚硬币压住龙爪。告诉玩家哪座平台将裂开，再让他们商量谁来松爪，谁把爆发留到下一幕。只用纸笔时，撕下所选的一页，放在本册第 1 节旁边即可。</p>
 <p>以下包含原作后期讨伐机制与名称。每场保留一个值得玩家一起破解的难题。原作单人挑战也可整队参加。卡面另起桌面场名，地形、动作、分幕、伤害和战利品用途都是本团设计。按<a href="https://genshinimpact.th.gl/guides/all-weekly-and-world-bosses">征讨与狼领挑战清单</a>和<a href="https://gamewith.jp/genshin/article/show/421523">分地区周本目录</a>核对至永恒超验统辖矩阵。两场博士相关挑战各有入口和材料。北风的王狼用野外试炼开场。</p>
 <div class="scroll"><table><thead>
@@ -3562,7 +3666,7 @@ h1,h2{font-size:18pt;margin-bottom:9pt}h3{margin:13pt 0 4pt;font-size:12pt}h1,h2
 <tr><td>一枚武器原胚</td><td>对应武器类的 W31～W35 锻造委托线索和工料</td><td>选单手剑、双手剑、长柄、弓、法器之一。仍要解决个人篇的难题</td></tr>
 </tbody></table></div>
 <p><strong>专材还有一条本场独有的去路。</strong> 在安全聚落交出“奇物短借”指定的那一份，可向委托方借走对应奇物，至下一份委托结束归还。消耗型用过即交清。依旧只带一件奇物，战时用途照常勾应变，不增加任何使用次数。先查图鉴再决定是否值得借，场景不合适就把材料留下。短借与长期取得是两笔独立的选择。</p>
-<p>每场“后续委托”的编号是一个主题相合的候选终点。若已持有、角色不合适或更想解锁别的装备，按个人篇正常改选。需要明确物质报酬的单次团，可把一份专材当场换成表中的补给留给返程。摩拉、宝石与普通圣遗物随委托叙述，不再记一套副词条。</p>
+<p>每场“后续委托”的编号是一个主题相合的候选终点。若已持有、角色不合适或更想解锁别的装备，按个人篇正常改选。需要明确物质报酬的单次团，可把一份专材当场换成表中的补给留给返程。周本本身不按幕发摩拉。另签的有偿合同按约交付一次。专材、溶媒、原胚、队奖和短借都不能回售。A01、A02 队奖只给 2★ 两件卡，四件套估值不发现金。</p>
 <p><strong>场记怎么用</strong>　选定人数、等级和档位，自动档按 1～2、3～4、5～10 级依次选择见习、标准、险战。点“应用并开场”。先按卡面手动开考验，再记录轮次。过关或超时点“解除考验”。打空、冻结或失衡也用“下一招”推进。换幕前先结清伤害。场记自动处理恶缘和敌意的余命、吞入及出腹、双棋分命和复起，触发时机由主持人判断。标记、附着、复苏与禁令由人填写，切换幕名可预览后续规则。撤销只退战斗数字与进度，不改手写笔记和领奖勾选。关页前导出文本，刷新后不保留。</p>
 <p><strong>抄到战役日志</strong>　期次 ____　周本编号 ____　档位 ____　首胜委托 □　队奖 □　领过的玩家 ____　材料名称与去向 ____　结章条件是否达成 ____。</p></section>
 <section id="weekly3"><div class="kicker">周本讨伐 <em>◆</em> 11 / 03</div><h2>周01　风魔龙·特瓦林 · 断台上的风种</h2><blockquote>蒙德　·　速度 3　·　桌上记 爪锁、裂台、风种</blockquote>
@@ -3916,15 +4020,27 @@ h1,h2{font-size:18pt;margin-bottom:9pt}h3{margin:13pt 0 4pt;font-size:12pt}h1,h2
 <p>跳进河里救人每游一段付 1 体力，先标出船边绳梯和岸边落点，付不起可留在岸上。拉缆、指挥或观察回流可以在岸上完成。做最多三次不同方法的救援尝试，达到两次成功就稳住船。力量（运动）DC 15 扣紧拖缆，感知（求生）DC 15 找回流，魅力（表演或说服）DC 10 指挥乘客。玩家可以替换办法，务必让不同人领头。若救生索已系好，第一次有优势。失败仍能在下游找回乘客，但有人负伤，下一次委托改为连夜运药。若有完备的救援方案可直接成功。</p>
 <h3>结算与下一幕</h3>
 <p><strong>先记成长。</strong> 救船、毁机后承担赔偿，或船只受损后转入连夜运药，均可使渡口篇结章。只记 1 个里程碑。若是第一份委托，抵达安全处后全队升 2 级，生命上限和当前生命各加 1，每人补一项不同的熟练。只是在同一时刻倒带重试不计。</p>
-<p><strong>再分报酬。</strong> 成功救船者每人可选一把同价不同倾向的武器或一张新两件套。捐出报酬的角色改得修闸匠的人情，可在下次修理时获得帮助。救援未完成则保留线索，完成后续运药再发放奖励。不要在第一场强制玩家使用四件套。</p>
+<p><strong>再分报酬。</strong> 成功救船者每人选一份，2000 摩拉、一把 2★ 精良武器或一张新的 2★ 两件套。若曲舟保留开局的 1000 并领现金，钱袋共 3000，拿 1000 给旧弓升品后剩 2000。捐出报酬的角色改得修闸匠的人情，可在下次修理时获得帮助。救援未完成则保留线索，完成后续运药再发放同一份奖励。不要在第一场强制玩家使用四件套。</p>
 <ul>
 <li><strong>想追查原委</strong>　封签号也出现在一艘停航多年的货船上。可接主持人手册里的“盐仓回声”。</li>
 <li><strong>想经营人情</strong>　小骆愿做向导，但他希望冒险者陪他一起去认错。</li>
 <li><strong>想扩展装备</strong>　持有渡口巡卫两件套的人可接下“重新校准制动线”个人任务。验收完毕再解锁四件套。</li>
 </ul></section>
-<section id="audit"><div class="kicker">设计复核 <em>◆</em> 13 / 00</div><h1>设计复核 · v0.14 的选择与试跑依据</h1><blockquote><a href="#rules">回到规则书</a>　｜　这是给组团者和规则作者的附录。首次游玩可以跳过。</blockquote>
+<section id="audit"><div class="kicker">设计复核 <em>◆</em> 13 / 00</div><h1>设计复核 · v0.15 的选择与试跑依据</h1><blockquote><a href="#rules">回到规则书</a>　｜　这是给组团者和规则作者的附录。首次游玩可以跳过。</blockquote>
 <blockquote>本次执行的是条文审读、案例推演、装备期望计算和固定策略模拟。没有组织真人试玩，也没有测量真实查表时间。以下概率不能直接视作胜率。</blockquote></section>
-<section id="audit1"><div class="kicker">设计复核 <em>◆</em> 13 / 01</div><h2>新版　职业被动与十级成长</h2><h3>每场用过应变，还能做什么</h3>
+<section id="audit1"><div class="kicker">设计复核 <em>◆</em> 13 / 01</div><h2>新版　装备、摩拉与职业成长</h2><h3>五档品质买到了什么</h3>
+<p>价签是本团的经济规则。玩家只要抄星级、购价或取得条件，钱袋用一个整数。升品改善调整配装的便利性，名武提供原有的特技，传世物件可以追查来历。物品的故事价值和战斗面板分开。保留四种暴击与精通组合，技能点、敌人生命、伤害和每战次数都不随星级提高。</p>
+<div class="scroll"><table><thead>
+<tr><th>假设</th><th>账面结果</th><th>回看设计</th></tr>
+</thead><tbody>
+<tr><td>新建角色不花钱</td><td>1000 加一套起始物资</td><td>能完整开战。配发物不接受回售</td></tr>
+<tr><td>选现金完成两份普通委托</td><td>1000 加 4000，买 3★ 武器后余 1000</td><td>直接给旧武器升品只需 3000，余 2000，仍保留配发属性</td></tr>
+<tr><td>只存钱，想订购 W13 西风长枪</td><td>三份普通委托后 7000，四份后 9000</td><td>引荐与交期仍要满足，也能提前靠个人任务取得</td></tr>
+<tr><td>四人凑钱</td><td>可提早买下一件订货</td><td>一张卡只有一人携带，不能把故事估值换成下一笔钱</td></tr>
+<tr><td>试图用重复周本刷钱</td><td>合同只结一次，奖励不能回售</td><td>材料、原胚和队奖保留原用途。稀有线索不会变成无限收购单</td></tr>
+</tbody></table></div>
+<p><strong>核对办法。</strong> 原作条目 140 个。20 套圣遗物各多一个四件价签，另有三档普通武器、两档总纲套装和五件普通小物，共 170 个价签。每次生成时比对图鉴、配装与角色卡数据，检查双价顺序、非卖品空价和两张收据。下列既有战斗模拟没有测量购物偏好。真人试团时记录第一件自购装备、首次升品和第一次无钱补给发生在哪一章。</p>
+<h3>每场用过应变，还能做什么</h3>
 <p>用过来历、名武或奇物后，原先就没机会再用职业应变。现在每人卡上多一到两句常驻规则。主职从 1 级跟到 10 级，子职从选定起跟到更换为止。没有重置步骤。职业被动只在自己的实际回合处理，这样没人需要盯着所有敌人的出手找触发点。原作的固有天赋启发了这次改动，七国师承和以下数值是桌面版自己的设计。</p>
 <p>拿同一个三轮场面做上限推演，假定应变在此前已经用掉，队友清醒，配合自愿。只数被动带来的差额，不能把下表当作固定收益。</p>
 <div class="scroll"><table><thead>
