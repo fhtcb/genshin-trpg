@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="zh-CN"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>原神桌上剧团 · 跑团规则书 v0.17</title>
+<title>原神桌上剧团 · 跑团规则书 v0.18</title>
 <style>
 :root{--ink:#203537;--teal:#146254;--sep:#d8d8ca;--gold:#965d24;--bg:#fbfaf5;--pane:#153c39;--line:#ebede4;--hint:#586b60;color-scheme:light}
 *{box-sizing:border-box}html{scroll-padding-top:78px}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.88 "Microsoft YaHei UI","Noto Sans SC",sans-serif}a{color:var(--teal);text-decoration:underline;text-underline-offset:.22em;text-decoration-thickness:1px}a:hover{color:var(--gold)}
@@ -131,9 +131,23 @@ section{padding-top:20px}
 #cards1 .scroll table:not(:has(th:nth-child(5))) :is(td,th){padding-inline:5px}
 }
 @media print{.routes,.quicklinks,#finder{display:none!important}mark.current{background:transparent;color:inherit;outline:none}}
-</style></head>
+.snow-link{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;padding:12px 16px;margin:0 0 20px;border-left:4px solid #507a85;background:#e7eff0}
+.snow-link a{text-decoration:none;color:#214f5b}.snow-link span{display:inline-block;font-size:13px;margin-left:16px}
+.snow-link a:hover,.player-link:hover{text-decoration:underline}
+.player-link,.quicklinks span,.quicklinks b{font-size:13px}.quicklinks b,.quicklinks span{align-self:center;padding:3px 6px}.quicklinks span{color:#76532b}
+:is(#snow,#snow1,#snow2) .quicklinks a.player-link{background:#215b62;color:white}
+section[id^=snow] blockquote:empty{display:none}
+section[id^=snow] blockquote{margin-block:0;padding-block:5px;border-color:#507a85;background:#edf3f5;border-radius:0}
+section[id^=snow] blockquote+p{margin-top:16px}
+#snow10 h3{border-top:1px dashed #8a9e9d;padding-top:12px}
+@media(max-width:680px){.snow-link span{display:block;margin:2px 0 0}.snow-link{padding:10px 12px}}
+@media screen{.snow-only .shell{margin:0}.snow-only header{justify-content:space-between}.snow-only header strong{font-size:clamp(14px,4vw,18px)}}
+.snow-only aside,.snow-only section:not(#snow1),.snow-only .quicklinks,.snow-only header>:not(#one,strong){display:none!important}
+@media print{.snow-link{display:none}#snow1{break-before:page}#snow10 blockquote{padding:3pt 7pt}#snow10 h3{margin-top:8pt;padding-top:6pt}}
+</style>
+<script>if(new URLSearchParams(location.search).get("play")==="snow")document.documentElement.classList.add("snow-only")</script></head>
 <body>
-<aside id="drawer"><div class="logo"><span>✧</span> 原神桌上剧团</div><div class="small">跑团规则书　/　v0.17</div><a class="atelier" href="character.html">打开角色工坊 ↗</a><a class="atelier" href="encounter.html">打开遭遇工坊 ↗</a><a class="atelier" href="weekly.html">打开周本场记 ↗</a><nav><div class="navgroup"><p>规则正文</p>
+<aside id="drawer"><div class="logo"><span>✧</span> 原神桌上剧团</div><div class="small">跑团规则书　/　v0.18</div><a class="atelier" href="character.html">打开角色工坊 ↗</a><a class="atelier" href="encounter.html">打开遭遇工坊 ↗</a><a class="atelier" href="weekly.html">打开周本场记 ↗</a><nav><div class="navgroup"><p>规则正文</p>
 <a href="#rules">从这里开始</a>
 <a href="#rules1">00　第一次开团</a>
 <a href="#rules2">01　从愿望开始建卡</a>
@@ -274,6 +288,19 @@ section{padding-top:20px}
 <a href="#start3">第二幕　三轮开闸</a>
 <a href="#start4">第三幕　余波</a>
 </div>
+<div class="navgroup"><p>雪山长篇</p>
+<a href="#snow">第七碗汤</a>
+<a href="#snow1">玩家页　上山前的委托</a>
+<a href="#snow2">主持人页　风雪背后的真相</a>
+<a href="#snow3">第一幕　钟响了几声</a>
+<a href="#snow4">第二幕　两条路都有人走过</a>
+<a href="#snow5">第三幕　星荧洞窟的两片天空</a>
+<a href="#snow6">第四幕　雪葬之都的旧账</a>
+<a href="#snow7">第五幕　最后一班外岗</a>
+<a href="#snow8">下山　谁来喝第七碗</a>
+<a href="#snow9">场记　遭遇与续团速查</a>
+<a href="#snow10">桌边纸条　逐张交给玩家</a>
+</div>
 <div class="navgroup"><p>设计复核</p>
 <a href="#audit">复核说明</a>
 <a href="#audit1">装备星级、摩拉与职业成长</a>
@@ -292,12 +319,13 @@ section{padding-top:20px}
 </div></nav></aside>
 <div class="shell">
 <header><button id="menu" aria-expanded="false" aria-controls="drawer">目录</button><input id="search" type="search" autocomplete="off" aria-label="搜索整本规则书" placeholder="搜索名称、编号或规则"><div id="finder" hidden><span id="position" aria-live="polite"></span><button id="prevHit" title="上一处（Shift + Enter）" aria-label="上一处匹配">↑</button><button id="nextHit" title="下一处（Enter）" aria-label="下一处匹配">↓</button></div><span id="stat" aria-live="polite"></span><button id="one">打印本节</button><button id="whole">打印全书</button></header>
-<main><p id="empty" hidden>没有找到相关条目。可以改搜简短名称或编号，例如“闪避”“精28”“W15”。清空搜索框可恢复全书。</p><section id="rules"><div class="kicker">规则正文</div><h1>原神桌上剧团 · 跑团规则书</h1><div class="routes"><a href="#rules1"><b>第一次开团</b><span>用一分钟了解流程</span></a><a href="#cards4"><b>直接选角色</b><span>七张预设卡任选一张</span></a><a href="#cards1"><b>轮到我了</b><span>查动作、费用和闪避</span></a><a href="#cards2"><b>查元素反应</b><span>查伤害和剩余附着</span></a><a href="#equipment"><b>换装查数值</b><span>按星级查伤害和暴击</span></a><a href="#gm"><b>主持人备团</b><span>选剧本、敌人和奖励</span></a></div><blockquote><strong>v0.17</strong>　｜　1 名主持人，3～5 名玩家　｜　两枚八面骰和一枚二十面骰即可轮流使用</blockquote>
+<main><p id="empty" hidden>没有找到相关条目。可以改搜简短名称或编号，例如“闪避”“精28”“W15”。清空搜索框可恢复全书。</p><section id="rules"><div class="kicker">规则正文</div><h1>原神桌上剧团 · 跑团规则书</h1><div class="routes"><a href="#rules1"><b>第一次开团</b><span>用一分钟了解流程</span></a><a href="#cards4"><b>直接选角色</b><span>七张预设卡任选一张</span></a><a href="#cards1"><b>轮到我了</b><span>查动作、费用和闪避</span></a><a href="#cards2"><b>查元素反应</b><span>查伤害和剩余附着</span></a><a href="#equipment"><b>换装查数值</b><span>按星级查伤害和暴击</span></a><a href="#gm"><b>主持人备团</b><span>选剧本、敌人和奖励</span></a></div><div class="snow-link"><a href="#snow"><b>龙脊雪山 · 第七碗汤</b><span>五幕长篇　3 级起 · 4～6 次</span></a><a class="player-link" href="?v=0.18&amp;play=snow#snow1" target="_blank" rel="noopener">单独打开玩家页 ↗</a></div><blockquote><strong>v0.18</strong>　｜　1 名主持人，3～5 名玩家　｜　两枚八面骰和一枚二十面骰即可轮流使用</blockquote>
 <p>「水还挂在守闸机上。你先出手，还是等我点火？」</p>
 <p><strong>这是一本非官方的《原神》桌面角色扮演规则书。</strong> 1 名主持人（GM）负责描述场景、扮演其他人物并说明风险。3～5 名玩家各扮演一位持有神之眼的冒险者。下文以四人小队为例。</p>
 <p><strong>探险时</strong>，先说想做什么、用什么办法。只有结果不确定、失败有代价时才掷二十面骰（d20）。说服守卫、假扮信使、从腰间取下钥匙，都可以有不同的解法。</p>
 <p><strong>开战后</strong>，每轮由清醒的玩家各掷两枚八面骰（d8），结果放进全队共用的元素骰池。按速度轮流行动。先手用水挂上标记，后手用火触发蒸发。同一对元素，改变出手顺序就能改变伤害和剩余标记。</p>
 <p><strong>第一次上桌</strong>，玩家可以直接挑一张<a href="#cards4">预设角色卡</a>。主持人先读<a href="#start">入门委托《涨潮前开闸》</a>，其中包含谜底。想从头设计人物，按<a href="#rules2">第 01 章</a>建卡。</p>
+<p><strong>想跑长篇</strong>，从<a href="#snow">龙脊雪山《第七碗汤》</a>上山。五幕约 4～6 次，建议 3 级起跑。主持人可直接看<a href="#snow2">雪山备团页</a>。</p>
 <p>本书借用原作的角色设定、物品名称和元素互动。骰子、数值、职业能力、价格与委托情节均为本团设计。</p></section>
 <section id="rules1"><div class="kicker">规则正文</div><h2>00　第一次开团</h2><div class="quicklinks"><a href="#terms">常用词</a><a href="#teach">一分钟教学</a><a href="#start">入门委托</a><a href="#rules10">完整战例</a></div><div class="scroll"><table><thead>
 <tr><th>想做什么</th><th>先看哪里</th></tr>
@@ -886,7 +914,7 @@ section{padding-top:20px}
 <p><strong>桌上复盘</strong>　请每个人指出自己最想保留的那一枚骰。再问一次“如果这次没有暴击，我们还会按原顺序出手吗？”记录查表最多、争论最久的一步，供下次只改一个变量。</p>
 <hr>
 <p>规则组织参考 D&amp;D 五版的《玩家手册 2024》的检定与行动、《城主指南 2024》的交涉、探索、战斗和创建冒险。元素机制参照资料与桌面改写见<a href="#audit">复核附录</a>。人物与委托、敌人及招式示例为本团原创。图鉴中原作名称和用途的出处随各节列出。</p></section>
-<section id="heritage"><div class="kicker">角色志</div><h1>角色志 · 在提瓦特长大的人</h1><div class="quicklinks"><a href="#heritage2">成长地</a><a href="#heritage4">背景表</a><a href="#heritage8">七个开场</a><a href="#classes">主职业</a></div><blockquote><a href="#rules">规则书 v0.17</a>　·　<a href="#cards4">角色卡与预设</a>　·　<a href="#relics">装备与奇物</a>　·　<a href="character.html">打开建卡器</a></blockquote>
+<section id="heritage"><div class="kicker">角色志</div><h1>角色志 · 在提瓦特长大的人</h1><div class="quicklinks"><a href="#heritage2">成长地</a><a href="#heritage4">背景表</a><a href="#heritage8">七个开场</a><a href="#classes">主职业</a></div><blockquote><a href="#rules">规则书 v0.18</a>　·　<a href="#cards4">角色卡与预设</a>　·　<a href="#relics">装备与奇物</a>　·　<a href="character.html">打开建卡器</a></blockquote>
 <p>霄灯放完了，曲舟还在璃月港等船。他看了眼缆绳，伸手拦住要上船的千岩军。绳结是从岸上解的。有人放走了一艘空船，又在岸边演了一场失踪。</p>
 <p>“这个结我见过。那年海灯节，是我教他打的。”</p>
 <p>曲舟什么时候学会了这个绳结？可能是小时候，也可能是上个月才第一次当班。<strong>你只需决定他现在会做什么。</strong> 若还有一位他舍不得放下的人，这趟航行已经有了开头。</p>
@@ -1170,7 +1198,7 @@ section{padding-top:20px}
 <h3>把一个愿望变成招式的样子</h3>
 <p>需要把愿望写成不同的实际能力，翻<a href="#arts">战技与爆发工坊</a>。例如从灯塔发信号的人可以选「渡灯引」，给队友留下一次协同追击。水手也能把 C21 和 X08 写成「救生绳」，花战技费用沿通路拉回同伴，再给同区一人 1 盾。冒险家抛索则用应变，费用和会发生的事分别按各自的卡结算。</p>
 <p>同样使用通用水战技，夜泊水手让一道水线缠上缆桩，采珠医师把海雾凝成一颗珍珠，记者让水痕显出一行旧字。三人若都选攻击，仍是本色 1 加任意 1，近处单体 3 水，充能 1。若只带通用水战技，1 级冒险家可以用动作和应变抛索。若想救治，选治疗技能或圣职者本领。战斗中不能靠描述给同一次攻击再加治疗、位移或一次机关操作。</p></section>
-<section id="classes"><div class="kicker">主职业与成长</div><h1>主职业与成长 · 同一门本事，七种活法</h1><div class="quicklinks"><a href="#classes1">升级表</a><a href="#classes2">冒险家</a><a href="#classes3">军人</a><a href="#classes4">艺人</a><a href="#classes5">匠人</a><a href="#classes6">圣职者</a></div><blockquote><a href="#rules">规则书 v0.17</a>　·　<a href="#heritage">出身与背景</a>　·　<a href="#lineages">来历与血统</a>　·　<a href="character.html">填写角色卡</a></blockquote>
+<section id="classes"><div class="kicker">主职业与成长</div><h1>主职业与成长 · 同一门本事，七种活法</h1><div class="quicklinks"><a href="#classes1">升级表</a><a href="#classes2">冒险家</a><a href="#classes3">军人</a><a href="#classes4">艺人</a><a href="#classes5">匠人</a><a href="#classes6">圣职者</a></div><blockquote><a href="#rules">规则书 v0.18</a>　·　<a href="#heritage">出身与背景</a>　·　<a href="#lineages">来历与血统</a>　·　<a href="character.html">填写角色卡</a></blockquote>
 <p>船沉了。你会先把绳子抛给落水者，守住被人群挤歪的跳板，喊起让所有人一齐用力的号子，还是扑向卡死的绞盘？有人已经在岸边等着，把一块干净的布铺到受伤的人身下。</p>
 <p><strong>你想经常为队友做什么？</strong> 所有角色都能尝试救人、修东西或安慰他人。主职业决定你能反复使用的被动、每场可选的应变，以及升级后学到的本领。先找最想做的事，再读这一职业的成长表。</p>
 <div class="scroll"><table><thead>
@@ -1402,7 +1430,7 @@ section{padding-top:20px}
 <li><strong>换子职。</strong> 3 级起，结章后在安全处可以重新拜师，原来的师承故事照旧，规则换成新子职的被动和当前等级的有效行。更换主职业后原子职失效，再从新主职业下选一条。换国、换背景或改称呼不必重选。</li>
 </ol>
 <p><a href="#heritage">回到角色志</a>　·　<a href="#cards4">七张预设与空白卡</a>　·　<a href="#arts">设计元素技能</a></p></section>
-<section id="subclasses"><div class="kicker">七国子职</div><h1>七国子职 · 跟谁学的，遇事怎么做</h1><blockquote><a href="#rules">规则书 v0.17</a>　·　<a href="#classes">主职业与成长</a>　·　<a href="#heritage">出身与背景</a>　·　<a href="character.html">打开角色工坊</a></blockquote>
+<section id="subclasses"><div class="kicker">七国子职</div><h1>七国子职 · 跟谁学的，遇事怎么做</h1><blockquote><a href="#rules">规则书 v0.18</a>　·　<a href="#classes">主职业与成长</a>　·　<a href="#heritage">出身与背景</a>　·　<a href="character.html">打开角色工坊</a></blockquote>
 <p>潮水涨过膝盖。曲舟往回望，一名伤员在栈桥那头，两个孩子抓着他的大衣。他会把伤员拉过来，还是带孩子一起渡过急流？<strong>冒险家教会他赶去接应，南十字船队教会他靠舷时给人掩护。</strong> 这两手可以反复用。要抛索拉回伤员，还是带孩子一起渡过急流，才需要选一次应变。</p>
 <p><strong>先找主职业，再看常驻被动。</strong> 每个主职业有七种师承，分别取材于七国。回想上一场战斗，哪条被动会改变你的选择？再读那条师承的应变和场外手艺。</p>
 <p><strong>师承可以只是一位前辈。</strong> 书中的地区、组织、习俗与场所来自原作。师门分工、职称、考题和本领由本团创作。选中师承不会自动获得行会资格、官职、宗教身份、血统或古名。</p>
@@ -1892,7 +1920,7 @@ section{padding-top:20px}
 <li><strong>双相调校师。</strong> 可在明确使用普通能量块的机械装置前替代一枚普通供能。周本里的专属能量、护罩、考验和场景指定钥匙仍按原卡处理。遇到专属考验先说清有没有普通操作检定。没有检定就不能凭优势通过。</li>
 </ul>
 <p><a href="#classes">主职业与成长</a>　·　<a href="#heritage">角色志</a>　·　<a href="#rules">回到总纲</a></p></section>
-<section id="lineages"><div class="kicker">种族与血统</div><h1>种族与特殊血统 · 谁在提瓦特同行</h1><div class="quicklinks"><a href="#lineages1">选法与混合传承</a><a href="#lineages2">普通人</a><a href="#lineages11">人物范例</a></div><blockquote><a href="#rules">规则总纲 v0.17</a>　·　<a href="#heritage">角色志</a>　·　<a href="character.html">角色工坊</a>　·　<a href="#gm">主持人手册</a></blockquote>
+<section id="lineages"><div class="kicker">种族与血统</div><h1>种族与特殊血统 · 谁在提瓦特同行</h1><div class="quicklinks"><a href="#lineages1">选法与混合传承</a><a href="#lineages2">普通人</a><a href="#lineages11">人物范例</a></div><blockquote><a href="#rules">规则总纲 v0.18</a>　·　<a href="#heritage">角色志</a>　·　<a href="character.html">角色工坊</a>　·　<a href="#gm">主持人手册</a></blockquote>
 <p>退潮了，渡口只剩一盏倒扣的铜灯。美露莘说灯罩有两层光，里面那一层正轻轻颤动。同行的人类拿出补锅的小锤，敲开卷边。一张被潮气泡软的求救纸条落在他们之间。</p>
 <p>“你早就看见它了？”</p>
 <p>“没有。我以为灯在哭。”</p>
@@ -2112,7 +2140,7 @@ section{padding-top:20px}
 <li><strong>等级照旧。</strong> 1～10 级按总纲增加生命、体力、熟练和技能天赋。日常本领在高等级可以带角色认识更复杂的遗迹与更远的地方，边界仍是一个可核对的事实。高阶周本的特殊考验与破甲条件按各自手册执行。</li>
 </ul>
 <p><a href="#rules">回到规则总纲</a>　·　<a href="#heritage">选择出身与背景</a>　·　<a href="character.html">填写角色卡</a></p></section>
-<section id="arts"><div class="kicker">战技与爆发</div><h1>战技与爆发工坊 · 把愿望写成招式</h1><div class="quicklinks"><a href="#arts1">设计点</a><a href="#arts2">主式</a><a href="#arts3">即时技法</a><a href="#arts4">持续技法</a><a href="#arts5">结算</a><a href="#arts7">示范卡</a></div><blockquote><a href="#rules">规则总纲 v0.17</a>　·　<a href="character.html">打开角色工坊</a>　·　<a href="#heritage">角色志</a>　·　<a href="#gm">主持人手册</a></blockquote>
+<section id="arts"><div class="kicker">战技与爆发</div><h1>战技与爆发工坊 · 把愿望写成招式</h1><div class="quicklinks"><a href="#arts1">设计点</a><a href="#arts2">主式</a><a href="#arts3">即时技法</a><a href="#arts4">持续技法</a><a href="#arts5">结算</a><a href="#arts7">示范卡</a></div><blockquote><a href="#rules">规则总纲 v0.18</a>　·　<a href="character.html">打开角色工坊</a>　·　<a href="#heritage">角色志</a>　·　<a href="#gm">主持人手册</a></blockquote>
 <p>“等潮水退了，我想让每个落水的人都看得见岸。”</p>
 <p>同样许下这个愿望，船医把灯挂在伤员头顶，水手把灯系在绳索上，灯塔守望员却把灯射到敌人的背后，给弓手指路。先想角色最想守住什么，再选一两条规则，让伙伴能看出差别。</p>
 <p><strong>直接选招。</strong> 想马上出发，可以使用总纲的通用战技和爆发，也可以从<a href="#arts7">示范招式</a>选同元素的一对技能。</p>
@@ -2391,7 +2419,7 @@ section{padding-top:20px}
 <li><a href="https://wiki.biligame.com/ys/班尼特">鼓舞领域</a>、<a href="https://wiki.biligame.com/ys/芙宁娜">生命变化与气氛值</a>、<a href="https://wiki.biligame.com/ys/阿蕾奇诺">生命之契</a>、<a href="https://wiki.biligame.com/ys/优菈">积蓄后引爆</a>、<a href="https://wiki.biligame.com/ys/玛拉妮">夜魂加持</a>取各自的一次关键选择。X39 是自愿的简化契印，不能抵消、兼作或替换魔物与周本的同名机制。</li>
 </ul>
 <p><a href="#rules">回到规则总纲</a>　·　<a href="#audit2">查技能复核</a>　·　<a href="character.html">写进角色卡</a></p></section>
-<section id="relics"><div class="kicker">装备与奇物</div><h1>装备与奇物图鉴 · 把战利品带上桌</h1><div class="quicklinks"><a href="#relics2">名武</a><a href="#relics3">圣遗物</a><a href="#relics4">奇物</a><a href="#relics6">药剂</a><a href="#relics7">料理</a><a href="#relics9">价签与买卖</a></div><blockquote><a href="#rules">规则书 v0.17</a>　·　<a href="#heritage">角色志</a>　·　<a href="character.html">建卡器</a></blockquote>
+<section id="relics"><div class="kicker">装备与奇物</div><h1>装备与奇物图鉴 · 把战利品带上桌</h1><div class="quicklinks"><a href="#relics2">名武</a><a href="#relics3">圣遗物</a><a href="#relics4">奇物</a><a href="#relics6">药剂</a><a href="#relics7">料理</a><a href="#relics9">价签与买卖</a></div><blockquote><a href="#rules">规则书 v0.18</a>　·　<a href="#heritage">角色志</a>　·　<a href="character.html">建卡器</a></blockquote>
 <p>图鉴收录 140 项取自《原神》的名武、圣遗物、奇物、剧情遗物、药剂和料理。“原作线索”帮你认出物件。<strong>星级、价格、面板、效果、委托和取得条件均为本团设计。</strong></p>
 <p><strong>第一次配装</strong>　免费领一把 1★ 武器、一套 2★ 两件套和两件起始小物，另记 1000 摩拉。普通委托成功后，每人通常可选 2000 摩拉或一份实物。查效果时可直接搜索名称或编号，如 W15。</p>
 <p><strong>怎样读价签</strong>　星数是品质，金额单位为摩拉。现货当场买，订购到交货时才付款。估值只供比较，非卖品没有售价。圣遗物左侧是两件套购价，右侧是完成任务后的四件套估值。详见<a href="#relics9">图鉴第 9 节</a>。</p>
@@ -2688,7 +2716,8 @@ section{padding-top:20px}
 </tbody></table></div>
 <h3>一次完整分配</h3>
 <p>第一场结束，队伍拿到营养袋的委托。第二场，万民堂外派厨师用圣职者的「守夜祝祷」救起同伴。完成委托后，他把营养袋交给弓手，让弓手再带一份煎蛋、一份恢复料理。<strong>同一个人携带营养袋和职业应变，每战只能选一项。</strong> 厨师背景让他懂得辨认食材和做饭。战斗中喂食仍需按物品规则花动作或使用营养袋。</p>
-<h3>短委托 · 风雪中的第三封回信</h3>
+<p>想用一段长篇串起三匣、雪葬的星银和忍冬之果，可以从<a href="#snow">龙脊雪山《第七碗汤》</a>开始。下方的龙脊长枪委托可单独游玩。</p>
+<h3 id="snow-sequel">短委托 · 风雪中的第三封回信</h3>
 <p><strong>适合</strong>　想拿龙脊长枪的角色，尤其适合挪德卡莱执灯人修灯师 J10、天目流刀匠 J09 或悬木人悬崖向导 J04。开团前先问委托锻造的玩家，为什么这件武器值得跑一趟雪山。</p>
 <p><strong>时钟。</strong> 画三格，初始空白。调查失手、绕行、处理遇险或撬门时依下文填格，同一事件不重复填。填满时风雪封桥。</p>
 <ol>
@@ -2765,7 +2794,7 @@ section{padding-top:20px}
 <tr><td>迟霜</td><td>钱袋有 8000。西风长枪可以凭引荐订购，「渔获」只能估值</td><td>选择夜钓委托拿「渔获」，交付后钱袋仍是 8000，不能再领同一份现金</td></tr>
 </tbody></table></div>
 <p><strong>开工坊。</strong> <a href="character.html">角色工坊</a>第 04 栏按当前装备列价。预览和换装不会扣款。收货时只选本次要买、升品或回售的行，核对后记账。账本不替你判断产权、保管背包或推进剧情，卖掉的物品要从装备栏换下。导出前确认余额，刷新页面会清空输入。</p></section>
-<section id="cards"><div class="kicker">玩家速查</div><h1>桌边速查与七名预设角色</h1><div class="quicklinks"><a href="#cards1">回合</a><a href="#cards2">反应</a><a href="#equipment">换装</a><a href="#cards3">升级</a><a href="#cards4">预设</a><a href="#cards5">空白卡</a><a href="#cards6">场记</a></div><blockquote>玩家用页　｜　<a href="#rules">规则书 v0.17</a>　｜　第一次开团先选一位角色，记住自己能用的几行反应即可。</blockquote></section>
+<section id="cards"><div class="kicker">玩家速查</div><h1>桌边速查与七名预设角色</h1><div class="quicklinks"><a href="#cards1">回合</a><a href="#cards2">反应</a><a href="#equipment">换装</a><a href="#cards3">升级</a><a href="#cards4">预设</a><a href="#cards5">空白卡</a><a href="#cards6">场记</a></div><blockquote>玩家用页　｜　<a href="#rules">规则书 v0.18</a>　｜　第一次开团先选一位角色，记住自己能用的几行反应即可。</blockquote></section>
 <section id="cards1"><div class="kicker">玩家速查</div><h2>速查一　轮到我了</h2><div class="quicklinks"><a href="#turn">动作费用</a><a href="#dodge">闪避</a><a href="#attack">伤害结算</a><a href="#cards2">元素反应</a></div><p><strong>场外检定</strong>　掷 1d20，加一项属性加值。若有适用的熟练，再加 2。结果达到难度就成功（简单 10、一般 15、困难 20）。有优势掷两枚取高，有劣势取低，两者相抵。没风险直接做。</p>
 <h3>轮初 · 掷骰和排顺序</h3>
 <p>体力从上一场的余量开始，上限为 3（4 级起 4，8 级起 5）。新一轮清除“花过体力、闪避过、延后过”的记录。每位清醒角色掷 2d8，分别读出两个元素，放进公共池。全队可选任意枚一起重掷一次。</p>
@@ -3035,8 +3064,8 @@ section{padding-top:20px}
 <p><strong>轮末</strong>　□ 轮末技能　□ 感电与燃烧　□ 到期草原核　□ 花匠保留　□ 收①翻②　□ 未耗体者回 1　□ 清池　□ 检查目标　□ 恢复顺序</p>
 <p><strong>结章</strong>　累计里程碑 ____　全队等级 ____　奖励或代价 ____________________</p>
 <p><strong>场后</strong>　________________________________　<strong>最慢的一次裁定</strong>　________________________________</p></section>
-<section id="gm"><div class="kicker">主持人手册</div><h1>主持人手册 · 从一张地图到一段旅程</h1><div class="quicklinks"><a href="#start">入门委托</a><a href="#gm3">遭遇预算</a><a href="#solo-hp">高星队伍</a><a href="#gm6">成长与物品</a><a href="#weekly">分幕周本</a></div><blockquote><a href="#rules">规则书 v0.17</a>　·　<a href="#start">入门委托</a>　·　<a href="#cards">桌边速查</a></blockquote>
-<blockquote>第一次主持可直接使用<a href="#start">入门委托</a>。准备自编故事时，先定目标与后果，再定地图和敌人。最后一节是可选规则。</blockquote>
+<section id="gm"><div class="kicker">主持人手册</div><h1>主持人手册 · 从一张地图到一段旅程</h1><div class="quicklinks"><a href="#start">入门委托</a><a href="#snow">雪山长篇</a><a href="#gm3">遭遇预算</a><a href="#solo-hp">高星队伍</a><a href="#gm6">成长与物品</a><a href="#weekly">分幕周本</a></div><blockquote><a href="#rules">规则书 v0.18</a>　·　<a href="#start">入门委托</a>　·　<a href="#cards">桌边速查</a></blockquote>
+<blockquote>第一次主持可直接使用<a href="#start">入门委托</a>。准备连续跑几次，可选<a href="#snow">雪山长篇《第七碗汤》</a>，打印<a href="#snow9">雪山场记</a>和<a href="#snow10">六张线索纸条</a>。准备自编故事时，先定目标与后果，再定地图和敌人。最后一节是可选规则。</blockquote>
 <div class="scroll"><table><thead>
 <tr><th>今天准备哪一种战斗</th><th>怎么定难度</th></tr>
 </thead><tbody>
@@ -3242,7 +3271,7 @@ section{padding-top:20px}
 <p>让玩家把通用战技替换为“留印”。照常付费、充能，打 1 点自身元素伤害并在目标旁放一枚自己的印。<strong>下一位队友</strong>直接攻击该目标并结算完毕后，若目标仍在场，移除印并补 1 点同元素伤害，允许一次附着和一次主反应。没有暴击、精通、充能或追加机会。施印者下个实际回合开始或倒地时移除未用印。全队最多一枚，新印要经旧印持有人同意才覆盖。这个教学招等同于 C01 加 X21，不额外多给一枚印。用它演示后台接力，先别再加独立召唤物回合。</p>
 <h3>D. 长线旅行</h3>
 <p>一段危险旅途只问三个问题。向导选路，后勤解决水与食物，守夜人应对夜间意外。每项交给不同玩家。合理资源能直接解决，仍有风险时才做 DC 10 或 15 检定。每次失败选一项事先公开的代价，例如消耗一次性物品、晚到一步、暴露踪迹。旅途事件给下一场的地图或谈判增加一个具体条件。若旅途本身没有决定要做，直接抵达。</p></section>
-<section id="monsters"><div class="kicker">魔物志</div><h1>提瓦特魔物志 · 主持人用书</h1><div class="quicklinks"><a href="#monsters1">看懂卡面</a><a href="#monsters2">普通</a><a href="#monsters3">精英</a><a href="#monsters4">世界首领</a><a href="#monsters5">难度</a><a href="#monsters6">预设</a></div><blockquote><a href="#rules">规则总纲 v0.17</a>　·　<a href="encounter.html">打开遭遇工坊</a>　·　<a href="#gm">主持人手册</a>　·　<a href="#cards">桌边速查</a></blockquote>
+<section id="monsters"><div class="kicker">魔物志</div><h1>提瓦特魔物志 · 主持人用书</h1><div class="quicklinks"><a href="#monsters1">看懂卡面</a><a href="#monsters2">普通</a><a href="#monsters3">精英</a><a href="#monsters4">世界首领</a><a href="#monsters5">难度</a><a href="#monsters6">预设</a></div><blockquote><a href="#rules">规则总纲 v0.18</a>　·　<a href="encounter.html">打开遭遇工坊</a>　·　<a href="#gm">主持人手册</a>　·　<a href="#cards">桌边速查</a></blockquote>
 <p><strong>单独开周本</strong>　多阶段挑战另见<a href="#weekly">周本讨伐手册</a>和<a href="weekly.html">周本场记</a>。本册 40 组世界首领单独计数，周本不用本册的生命缩放与增援预算。</p>
 <p>守在井边的岩盾丘丘暴徒不肯追人。两名射手一左一右，却连一箭都不往水桶上放。等冒险者看清盾后藏着的小脚印，这一仗就有了别的打法。</p>
 <p>这里有 <strong>96 种普通敌人、80 种精英、40 组世界首领</strong>。编号可以直接在规则书或遭遇工坊中搜索。同一类的不同元素与武装各占一行，多体首领作为一场遭遇。只带要用的几行上桌即可。</p></section>
@@ -3749,7 +3778,7 @@ section{padding-top:20px}
 <li><strong>特殊机制</strong>对照<a href="https://wiki.biligame.com/ys/蕴光月幻蝶">蕴光月幻蝶</a>、<a href="https://wiki.biligame.com/ys/霜夜巡天灵主">霜夜巡天灵主</a>和<a href="https://wiki.biligame.com/ys/深黯魇语之主">深黯魇语之主</a>。本团不额外要求月兆、夜魂等角色系统，用现有七元素、体力、治疗和场景动作替代。</li>
 <li><strong>全部数值、技能简称、攻击顺序、机关与奖励情节</strong>均为本团设计。预算有规则和算例校验，尚未进行整团真人平衡测试。</li>
 </ul></section>
-<section id="weekly"><div class="kicker">周本讨伐</div><h1>周本讨伐手册 · 十五场长战</h1><div class="quicklinks"><a href="#weekly1">分幕与难度</a><a href="#weekly2">领奖</a><a href="#weekly3">第一场讨伐</a><a href="#weekly18">算例</a></div><blockquote><a href="#rules">规则总纲 v0.17</a>　·　<a href="weekly.html">周本场记</a>　·　<a href="#monsters">魔物志</a>　·　<a href="#relics">装备与奇物</a></blockquote>
+<section id="weekly"><div class="kicker">周本讨伐</div><h1>周本讨伐手册 · 十五场长战</h1><div class="quicklinks"><a href="#weekly1">分幕与难度</a><a href="#weekly2">领奖</a><a href="#weekly3">第一场讨伐</a><a href="#weekly18">算例</a></div><blockquote><a href="#rules">规则总纲 v0.18</a>　·　<a href="weekly.html">周本场记</a>　·　<a href="#monsters">魔物志</a>　·　<a href="#relics">装备与奇物</a></blockquote>
 <p><strong>第一次带周本，推荐周01。</strong> 画三座平台，拿两枚硬币压住龙爪。告诉玩家哪座平台将裂开，再让他们商量谁去松爪、谁把爆发留到下一幕。准备时只需打开<a href="#weekly1">周本难度表</a>和所选的首领卡。</p>
 <p>以下包含原作后期讨伐机制与名称。每场保留一个值得玩家一起破解的难题。原作单人挑战也可整队参加。卡面另起桌面场名，地形、动作、分幕、伤害和战利品用途都是本团设计。按<a href="https://genshinimpact.th.gl/guides/all-weekly-and-world-bosses">征讨与狼领挑战清单</a>和<a href="https://gamewith.jp/genshin/article/show/421523">分地区周本目录</a>核对至永恒超验统辖矩阵。两场博士相关挑战各有入口和材料。北风的王狼用野外试炼开场。</p>
 <div class="scroll"><table><thead>
@@ -4220,7 +4249,419 @@ section{padding-top:20px}
 <li><strong>想经营人情</strong>　小骆愿做向导，但他希望冒险者陪他一起去认错。</li>
 <li><strong>想扩展装备</strong>　持有渡口巡卫两件套的人可接下“重新校准制动线”个人任务。验收完毕再解锁四件套。</li>
 </ul></section>
-<section id="audit"><div class="kicker">设计复核</div><h1>设计复核 · v0.17 的选择与试跑依据</h1><div class="quicklinks"><a href="#audit1">装备试算</a><a href="#audit2">技能定价</a><a href="#audit5">周本</a><a href="#audit6">遭遇</a><a href="#audit12">静止靶</a></div><blockquote><a href="#rules">回到规则书</a>　｜　这是给组团者和规则作者的附录。首次游玩可以跳过。</blockquote>
+<section id="snow"><div class="kicker">雪山长篇</div><h1>龙脊雪山 · 第七碗汤</h1><div class="quicklinks"><a class="player-link" href="?v=0.18&amp;play=snow#snow1" target="_blank" rel="noopener">单独打开玩家页 ↗</a><a href="#snow2">备团与真相</a><a href="#snow3">第一幕</a><a href="#snow4">第二幕</a><a href="#snow5">第三幕</a><a href="#snow6">第四幕</a><a href="#snow7">第五幕</a><a href="#snow8">结局</a><a href="#snow9">场记</a><a href="#snow10">纸条</a></div><blockquote>五幕长篇委托　｜　3～5 名玩家与 1 名主持人　｜　建议 3 级起跑　｜　约 12～16 小时，可分 4～6 次</blockquote>
+<blockquote><a href="#rules">规则总纲 v0.18</a>　·　<a href="#gm">主持人手册</a>　·　<a href="#monsters">提瓦特魔物志</a></blockquote>
+<blockquote>米菈有个规矩。上山几个人，就在灶头挂几把勺子。天黑以前，勺子得全数收回来。</blockquote>
+<blockquote></blockquote>
+<blockquote>今天灶头挂着六把勺子。山上还了七只碗。</blockquote>
+<p>第一次开长团可以从这里开始。只把下一节「上山前的委托」交给玩家。主持人先读「风雪背后的真相」，把六张人名纸条和一只空碗放在桌上。每次中途收团时，请一位玩家往碗里放一件今天想带下山的东西，一句话也行。最后一幕会用到它们。</p></section>
+<section id="snow1"><div class="kicker">雪山长篇</div><h2>玩家页 · 上山前的委托</h2><div class="quicklinks"><a class="player-link" href="?v=0.18&amp;play=snow#snow1" target="_blank" rel="noopener">单独打开玩家页 ↗</a><span>向下翻过本节会看到谜底</span></div><p><strong>冒险家协会，雪山脚下的营地。</strong> 招募一支能在雪地里找人、会照料伤员、愿意把来龙去脉查清的队伍。带上能用的灯和一双干袜子。报酬按人结算。</p>
+<h3>从索道上送来的东西</h3>
+<blockquote>吊篮从白雾里钻出来，撞在木桩上。六只搪瓷碗叠在一起，冻成了一个歪歪扭扭的塔。</blockquote>
+<blockquote></blockquote>
+<blockquote>篮底还有一只铜碗，扣着盖。米菈伸手一碰，烫得缩了回去。热汤里漂着一小截胡萝卜，切成了船的形状。</blockquote>
+<blockquote></blockquote>
+<blockquote>盖子里夹着张油纸。字迹歪斜，最后一笔划破了纸。</blockquote>
+<blockquote></blockquote>
+<blockquote><strong>「山脚有几个人？连睡着的都算。别敲第三声。」</strong></blockquote>
+<blockquote></blockquote>
+<blockquote>这时，报平安的钟响了第一声。</blockquote>
+<p>昨天，六人检修队沿覆雪之路上山，预定今早回信。山脚给下索站送去了六份热汤，回来的是这只吊篮。午前还有一次送货的机会。山脚看得见索站的红屋顶，再往上全是雪。</p>
+<div class="scroll"><table><thead>
+<tr><th>昨日登记</th><th>要去做的事</th><th>认人的办法</th></tr>
+</thead><tbody>
+<tr><td>露卡，修械师</td><td>修复下索站的卷扬机</td><td>左袖别着一排黄铜扣</td></tr>
+<tr><td>阿团，炊事学徒</td><td>给沿途两处工棚补给</td><td>把菜切成各种形状</td></tr>
+<tr><td>贝诺，巡路员</td><td>在眠龙谷换路旗</td><td>用两短一长的口哨招呼人</td></tr>
+<tr><td>澄枝，测绘员</td><td>复测谷里的旧路</td><td>图筒上缠着蓝布</td></tr>
+<tr><td>奥岑，领队</td><td>查星荧洞窟里的风管</td><td>不离手的红漆扳手</td></tr>
+<tr><td>素禾，植物学者</td><td>取回树木越冬的观测记录</td><td>背着一只柳条药箱</td></tr>
+</tbody></table></div>
+<p><strong>委托书。</strong> 将六人的去向和安危逐一报回协会，查明索站异状并解除山脚的危险，每人 2,000 摩拉。若六人都平安归队，还能让营地下一班补给照常发出，改为每人 3,000 摩拉。协会接受先行撤离，也接受活人带回的坏消息。</p>
+<h3>给你的角色留一个位置</h3>
+<p>从下面挑一个问题作答，或自己写一个。可以和别人的答案有关。主持人会把这件事带上山。</p>
+<ul>
+<li>六人中谁欠你一顿饭？你们上回为什么没吃成？</li>
+<li>你曾在雪山过了一夜。当时是谁把最后一点灯油分给了你？</li>
+<li>米菈想请你带一样不起眼的小东西给山上的人。你答应带什么？</li>
+<li>你答应谁一定会回来？对方在什么情况下会来找你？</li>
+</ul>
+<p><strong>备好角色。</strong> 新建角色从 3 级、累计 3 个里程碑开始，选好主职业与子职。队伍不要求指定元素。已有角色沿用自己的履历。雪山上会有失温、受困、旧日遇难者的故事和牵涉谎言的选择。开团前可以约定哪些画面略过，也可以随时暂停。</p>
+<p><strong>你先做什么？</strong> 钟绳在小伙计手上，米菈正要把汤倒进另一个碗里。吊篮还挂在离地半臂高的地方。</p></section>
+<section id="snow2"><div class="kicker">雪山长篇</div><h2>主持人页 · 风雪背后的真相</h2><div class="quicklinks"><a class="player-link" href="?v=0.18&amp;play=snow#snow1" target="_blank" rel="noopener">单独打开玩家页 ↗</a><b aria-current="location">备团与真相</b><a href="#snow3">第一幕</a><a href="#snow4">第二幕</a><a href="#snow5">第三幕</a><a href="#snow6">第四幕</a><a href="#snow7">第五幕</a><a href="#snow8">结局</a><a href="#snow9">场记</a><a href="#snow10">纸条</a></div><p><strong>从这里开始含谜底。</strong> 这是一场救援。玩家能在第一分钟救下山脚的人，也可以到最后才明白求救信是寄给谁的。把已得到的答案说清楚，让他们操心接下来肯为谁冒险。</p>
+<h3>开团前三分钟</h3>
+<p>画一条上山线。营地 → 覆雪之路下索站 → 东湖和眠龙谷（先后任选）→ 星荧洞窟 → 雪葬之都·旧宫 → 近郊风井。再画两条下山线。谷口有回程雪橇道，洞窟有直达营地的传声管。地名沿用雪山，连线表示本团的行程，实际地形和路程已压缩。旧宫密室可跳过。</p>
+<div class="scroll"><table><thead>
+<tr><th>分场</th><th>需要准备</th><th>适合停在哪一句</th></tr>
+</thead><tbody>
+<tr><td>第一次，第一幕约 2 小时</td><td>一只碗、六张姓名条、纸条甲</td><td>「那根绳子通的地方，就在你们睡过的床底下。」</td></tr>
+<tr><td>第二次，第二幕约 3 小时</td><td>两张路牌、两只匣的标记、纸条乙</td><td>「数到十二，管子里又有人敲了六下。」</td></tr>
+<tr><td>第三次，第三幕约 3 小时</td><td>三盏可移动的灯、纸条丙和丁</td><td>「有人在十一年前，替我们做过这个决定。」</td></tr>
+<tr><td>第四次，第四幕约 2～3 小时</td><td>三匣、一个信封、纸条戊</td><td>「你们可以听最后一次试风了。」</td></tr>
+<tr><td>第五次，第五幕与尾声约 2～3 小时</td><td>三张区域纸、两枚冰钉、纸条己、开场的碗</td><td>请每人说出碗里最后留下什么</td></tr>
+</tbody></table></div>
+<p>四次团把后两幕合跑，提前发纸条戊，省去旧宫守卫战。六次团从第二幕两条路之间拆开。时长均为备团估算。每场先让玩家讲出上次带下山的一件东西，再问现在还有谁在等消息。</p>
+<h3>七只碗，两个冬天</h3>
+<p><strong>十一年前。</strong> 旧矿队私带六名临工进山，安置在山脚炭棚。暴雪中，风井要把积压的冰尘排向炭棚。守井人莉瑟赶往露天的西轮，独力把风改排进旧宫，保住了棚里的人。她没能下山。时任记账员老昆怕私雇案曝光，把六人从账上刮掉，也把离开值房的莉瑟记成了擅离职守。当班同伴在记录背面写了莉瑟的名字，原件后来封在了山里。那次只排了一小股风，石柜还在，西管却从此冻死。这次积压足以冲垮整条西廊。莉瑟的女儿米菈至今领不到那块刻名的值勤牌。</p>
+<p><strong>昨天。</strong> 奥岑修通了带动风管的旧传动轴，想赶在雪季前恢复索道。没人告诉他，旧宫的泄压口十一年来一直冻着。近郊的无相之冰又堵了回风口。冰尘蓄满时会沿阻力最小的北管冲下山，吹过炭棚、货桥和营地。山上的雪往上飘，是风井正在吸气。</p>
+<p><strong>今早。</strong> 下索站的露卡发现钟绳也能牵动北闸。她在给吊篮换配重时伤了手，口授警告，阿团写下纸条。他把六份汤倒进保温桶，留下五份等失联的四人和露卡来吃，把自己那份重新烧开，装进墙龛里那只带盖的旧铜碗。铜碗盖能护住纸条，滚烫的碗也能叫人立刻开盖。六只登记碗必须退回去，山脚才会把下一篮药送上来。阿团知道守夜人的老习惯，每次轮值都要给最后回来的那个人留一碗。</p>
+<p><strong>第七只碗属于谁？</strong> 碗底刻着「外岗」，谁在风里守到最后，谁就用它。莉瑟生前用过它。昨天登记上山的确实只有六人。最后一次端碗的人留给玩家决定。</p>
+<h3>山脚和山上分别有谁</h3>
+<div class="scroll"><table><thead>
+<tr><th>人物与位置</th><th>想要什么，怕什么</th><th>玩家不来时会怎么做</th></tr>
+</thead><tbody>
+<tr><td>米菈，山脚灶房</td><td>怕女儿的身份让证词显得偏私。先问人有没有吃饭</td><td>收到警告会带人上石台，留炭笔记号。有人陪她才愿读判词</td></tr>
+<tr><td>老昆，钟架</td><td>想保住协会的养老差事，认得莉瑟的碗</td><td>听到「连睡着的都算」会偷偷往炭棚送靴子。若受指控先逃到棚里</td></tr>
+<tr><td>露卡和阿团，下索站</td><td>她不敢松开绞盘，他怕热汤害人误会</td><td>顶住绞盘等救援。可自行用吊篮送信</td></tr>
+<tr><td>贝诺和澄枝，眠龙谷</td><td>他压在雪橇下，她不肯丢下测绘图</td><td>迟到会失去雪橇，二人移到背风的龙骨下</td></tr>
+<tr><td>奥岑和素禾，星荧洞窟</td><td>他想把过失藏起来，她要先送伤员再送记录</td><td>一人撑住检修门，一人用传声管敲钟求援。迟到会烧掉部分记录取暖</td></tr>
+</tbody></table></div>
+<p><strong>这回的十八个人。</strong> 营地有登记在册的十二人，含米菈、老昆、伙计、两名雪橇手和七名后勤。昨夜另有六名送炭人进了炭棚避风。他们和当年的六名临工是两拨人。山脚起初共十八人，另加仍在当地的玩家和后来下山的人。索站及其上方六人另记。问人数时接受按地点报数，也接受「都撤上石台，逐屋清点」。用姓名条从「山上」移到「同行」或「已交给接应者」，不要凭记忆改人数。</p>
+<h3>一条时间线，一只风雪计</h3>
+<p>桌上写 <strong>第一天早晨 → 第一夜 → 第二夜 → 第三天正午</strong>。第一夜预定在索站，第二夜在洞窟。两次扎营都安全，按长休结算。按五幕走完全部地点也来得及。第三天正午风井会自行排气。钟响三声会提早排出一股冷风，真正的积压还在井里。提前掐断钟绳能阻止第一次喷发。若提前修好风井，直接兑现结果。</p>
+<p><strong>风雪计从 0 开始，最多 3。</strong> 只在文中写「风雪 +1」的地方记，整队一起记，整趟不清零。紧迫场面选择停下来喘息回满体力或短休也加 1，同一次耽误只记一次。公开下一个后果，让玩家先决定是否绕路。数值每到一格只执行一次。</p>
+<div class="scroll"><table><thead>
+<tr><th>风雪</th><th>立即发生</th><th>还可以怎样补救</th></tr>
+</thead><tbody>
+<tr><td>1</td><td>吊篮冻住，不能再运人或货，已到站的东西有效</td><td>在任一端用灯油或能持续供热的能力解冻，或改走雪橇道</td></tr>
+<tr><td>2</td><td>洞内还没获救的人烧掉观测记录的封皮和半页图例</td><td>护送前在旧宫比对壁画，重补图例。若已救出，素禾会把损坏挡在外箱上</td></tr>
+<tr><td>3</td><td>北管先漏一股冰尘。处理一次「山脚受风」，此后只能走步道</td><td>正午前仍可关井。雪橇手愿带人徒步撤到石台</td></tr>
+</tbody></table></div>
+<p>已到 3 后，凡再要加格，改为<strong>领路者受 1 点环境伤害</strong>，可以先换人。若主动多过一夜或明知到点仍远离风井，按第五幕「无人掌闸」结算。刨根问底、桌上讨论、正常战斗、读信、走已清理的路都不计时。分队时只推一条时间线，同一场风雪取两边较重的代价。遭遇人数按在场角色核算，两人以下先让他们侦察、接线或撤回，等会合后才用战斗表。</p>
+<p><strong>赶在灾祸前下山。</strong> 若全队折返，沿已走过的路能回营。已经取得风井位置和图纸，可以交给协会，让接替队按玩家指定的单向出口排风。要交代清楚如何避开冰钉和如何照顾出口的人员。有疑问时，让玩家临时扮演接替队跑第五幕。不要把已有的救援成果收回。</p>
+<p><strong>山脚受风。</strong> 首次发生时，未搬走的桥头药箱被埋。若已通知并清空营地和炭棚，没人受伤。若只撤了名册上的人，六名送炭人困在棚顶。若全未撤，米菈带十二人上石台，送炭人仍受困。在场的人放下梯子就能救，远处可传令接应者去救，均不检定。等到下山才救，送炭人需整夜照料，下一班补给延误。重复受风只描写雪更深。有人手且货桥未断，可在落闸前指派两名接应者挖回药箱。</p>
+<h3>只在有代价时掷骰</h3>
+<ul>
+<li><strong>线索必给。</strong> 做出能看见、听见或摸到线索的行动就给。掷 1d20 加对应属性，相关熟练再加 2，一次只加一份。达到难度即成功。未写代价的谈话和观察不用掷骰。背景 H22 可找营地旧识，仍遵守人情次数。</li>
+<li><strong>险段才收体力。</strong> 每段普通攀爬、游泳或滑翔先付 1 体力，负重或逆风的艰难段先付 2，付不起可选平路。稳固梯道免付。离开险处可按规则喘息。两场战斗之间至多一次短休，回 3 生命并回满体力。3 级体力上限 3，4 级上限 4。遭遇前把每人的剩余体力读一遍。</li>
+<li><strong>「受寒」的意思。</strong> 文中明确点名的人各受 2 点寒冷环境伤害，可用护盾抵挡，不能闪避，不附冰、不触发反应。一次险段最多结算一次。没有逐轮严寒条。G11 放热瓶能让全队免去一处场外寒冷障碍，F20 稠汁蔬菜炖肉只替食用者免去旅途第一次寒害。把已耗掉的道具划掉。</li>
+<li><strong>深赤之石。</strong> 本团将附近红矿的热量简化成一次携带。取矿处有足够碎片，一人一次带一份，限当前场景。触碰奇异的冰再敲击即可消耗一份破冰，普通火焰只能化普通冰。每处都有绕路。这里的红矿不提供攻击加值，也带不出山。</li>
+<li><strong>同行者。</strong> 六人不投元素骰，不占玩家行动位，默认留在场边安全处。给他们明确任务就会去做。需要同一人同时看两处机关时，请玩家选择去处。</li>
+</ul></section>
+<section id="snow3"><div class="kicker">雪山长篇</div><h2>第一幕 · 钟响了几声</h2><div class="quicklinks"><a href="#snow2">备团与真相</a><b aria-current="location">第一幕</b><a href="#snow4">第二幕</a><a href="#snow5">第三幕</a><a href="#snow6">第四幕</a><a href="#snow7">第五幕</a><a href="#snow8">结局</a><a href="#snow9">场记</a><a href="#snow10">纸条</a></div><p><strong>今天要决定的是让谁先下山。</strong> 读玩家页到第一声钟响，发纸条甲。每人有机会说第一反应。有人喊停、拉绳、按住钟舌甚至只是说「等等」，伙计都会停。全队明确让他继续，他才敲够三声。</p>
+<h3>一　山脚的清点</h3>
+<blockquote>第二声落下，灶膛里的火突然矮了一截。松木桌有道很深的刀痕，刀痕里的面粉正朝同一个方向滚。</blockquote>
+<p>若钟只响一声，略去「第二声落下」，把火苗和面粉的一幕放在有人检查灶膛时。顺着粉末找到地板下的铁栅。接近第三声时，把「再响一次，这块铁板可能弹起来」直接说出来。敲完三声就按「山脚受风」处理，钟绳随之断裂。想用第三声试验的人可以先疏散、盖板、搬药箱。堵一块铁栅只会让下一块冒霜。</p>
+<p><strong>把三块地方摆给玩家，任选顺序。</strong> 别把所有话交给米菈讲。</p>
+<div class="scroll"><table><thead>
+<tr><th>地方</th><th>看一眼就给</th><th>再做一件事就给</th></tr>
+</thead><tbody>
+<tr><td>灶间</td><td>第七只碗底是「外岗」。米菈说阿团会切胡萝卜船</td><td>用热水洗掉碗边油污，露出一道补缝和小小的「莉」。米菈将母亲的旧围裙摊开，围裙上也用同样的针脚绣了字</td></tr>
+<tr><td>钟架</td><td>营地名册有十二个签字。钟架下有两根绳，一根连着钟舌，一根通地下</td><td>拉紧通地下那根但不敲钟，炭棚门口的积雪会跳。绕到背面能看见三齿棘轮，脱开卡榫就能让钟只报时</td></tr>
+<tr><td>炭棚</td><td>门栓挂在外头，窗缝结了六片吐息留下的白霜</td><td>开门就听见「我们只借宿到天亮」。送炭人担心雇主扣工钱。承诺只报总数，或直接带他们去石台，他们便帮忙搬药箱</td></tr>
+</tbody></table></div>
+<p><strong>老昆的谎话。</strong> 他坚持「点名册上一个不少」。问到脚印，他说是自己搬煤。跟着他，会看见他把六双靴子一双双推到门里。愿意听他说完，便得知当年也有六人没入册。他还没准备说是谁刮了名字。想让他当众签字，用魅力（说服）DC 15，拿出碗和旧围裙可给优势。失败他只肯私下画出北管的走向。此后找到新的物证可以请他重新选择，不重掷。</p>
+<p><strong>交出指挥权。</strong> 问「石台上现在有谁，桥头还有什么？」给出明确指令就能让米菈搬人、让伙计搬药。全员撤到石台并安排一人统计后来者，记 <strong>清点完成</strong>。送炭人愿在终幕代管一根牵索。若玩家已上山，仍能用吊篮、雪橇手或传声管把这个决定送回去。</p>
+<p><strong>最后一篮。</strong> 索站要药，米菈也想把一封从未寄出的信塞给看到「莉」字的人。两样不冲突。发药，露卡今晚就能握扳手。没发，带上去或到了现场给她包扎也行。信写的是「我已经能一手端两只了」。念给老昆听，他会把自己的养老凭条留在米菈桌上作抵押。</p>
+<h3>二　覆雪之路上倒着落的雪</h3>
+<blockquote>树梢落下的雪，在脚踝高的地方停了一停，沿着坡道往山上飘。前面有人把一只盾倒过来，像锅盖一样压在火盆上。</blockquote>
+<p><strong>这里开始紧迫，直到索站两人脱险。</strong> 木道能走，拦路的是几只想把火带回窝棚的丘丘人。别急着掷元素骰。先让玩家看见一只小个子在用掌心替同伴挡风。把火种分进另一个罐子、把燃着的木柴引去背风窝，或展示绕行的意思并退开，都能通过。带走唯一的火盆或发起攻击，开场记中的「索站」战。可以中途停战。</p>
+<p><strong>第三种走法。</strong> 绕到断崖下，派一位先导攀 1 到木台放梯。若有人用绳从下方稳住梯脚，直接成功。独攀要敏捷（特技）DC 10，失败落在预告的软雪台，受寒一次，仍能够到梯扣。其他人走固定梯。没有人愿爬可沿溪床绕到站后，风雪 +1。</p>
+<h3>三　绞盘和油锅</h3>
+<p>索站有前门、屋顶检修孔和下方的配重井。露卡正拿肩抵着绞盘，阿团举着锅，滚汤一勺勺淋向一块蓝冰。冰纹丝不动。绞盘每倒转一圈，就把井底的钟索扯紧一点。</p>
+<ol>
+<li><strong>稳住轮子。</strong> 一个人替班，另一个把横木穿进辐条，免掷。独自操作可用敏捷（修理工具）DC 10，失败横木折断，风雪 +1，轮子终于卡死。若已在山脚摘掉钟索，可放心让它转到底。</li>
+<li><strong>解开配重。</strong> 井壁上有红色矿脉，阿团的铁勺沾着一点红屑，勺尖刚才碰过的蓝冰有个小坑。取深赤之石敲开奇异的冰，可保全吊篮。也可从屋顶拆下配重，让索道停运。拆下的绳子可留作终幕的长索。</li>
+<li><strong>听完口供。</strong> 露卡会说「我拉了两下试绳，隔着铜管，听见下面有人问是谁敲床板」。阿团一眼认出纸条和那碗汤，解释六碗的去处。他怕大家还在搜第七个人，小声问「我是不是该把自己那只碗扣下？」让玩家回答。</li>
+</ol>
+<p><strong>若玩家决定切断整个动力轴。</strong> 露卡指给他们看断开的齿轮。风井已蓄了压，索道这头只管何时提前打开北闸。允许他们拆掉传动和钟索，保留手摇吊篮。若有办法把积压直接引到无人处，先问出口在哪，沿第二幕去查实那条路。</p>
+<h3>第一夜　下一张路牌</h3>
+<p>火光里，请每人从阿团新煮的锅里舀一勺，问谁想把自己的那份留在灶台上。若药没到，露卡请一位玩家替她包扎。二人可留下看守索站，或托雪橇手接去石台。让玩家第一次移动姓名条。</p>
+<p>把纸条乙放在桌上。东湖冰面明早会裂，眠龙谷也有雪橇即将滑落。告诉他们下一幕先到和后到的代价。<strong>结章一</strong>，处理完索站危机并选定下一条路，全队累计 3 → 4 个里程碑，仍为 3 级。安全过夜。</p></section>
+<section id="snow4"><div class="kicker">雪山长篇</div><h2>第二幕 · 两条路都有人走过</h2><div class="quicklinks"><a href="#snow2">备团与真相</a><a href="#snow3">第一幕</a><b aria-current="location">第二幕</b><a href="#snow5">第三幕</a><a href="#snow6">第四幕</a><a href="#snow7">第五幕</a><a href="#snow8">结局</a><a href="#snow9">场记</a><a href="#snow10">纸条</a></div><p><strong>第二天清晨。</strong> 两处靠旧巡道连通，走完一处可去另一处，再去洞窟。每处都可以单独放弃。先告诉玩家，谷里有人，湖上有路和一份能证实自己走对路的旧图。</p>
+<div class="scroll"><table><thead>
+<tr><th>先往哪里</th><th>立刻保住什么</th><th>另一边晚到的变化</th></tr>
+</thead><tbody>
+<tr><td>眠龙谷</td><td>救下贝诺、澄枝并保住雪橇，可运送重物</td><td>湖冰碎裂，要修浮桥、渡水或绕远</td></tr>
+<tr><td>东湖</td><td>顺利过冰，带走完好的旧引索并看清水下管线</td><td>谷里的雪橇坠落，两人滑到龙骨下。救援者要攀下去或绕路</td></tr>
+<tr><td>同时派先导</td><td>两边各有人做实事，可以两边都保住</td><td>避开正面交战。说清谁独行、怎样传信。未获照看的队伍不能隔山提供协助</td></tr>
+</tbody></table></div>
+<h3>一　眠龙谷的哨子</h3>
+<blockquote>一声短哨。又一声。第三声响了足有六息，最后却变成木头开裂的声音。</blockquote>
+<blockquote></blockquote>
+<blockquote>蓝布挂在高处。布的另一端，一只手还在按着摊开的地图。那人看见你们，先把手指从图上挪开，露出一行字。</blockquote>
+<blockquote></blockquote>
+<blockquote>「别站在我的影子上。」</blockquote>
+<p><strong>先画出来。</strong> 上方是旗桩，中间是横卡的雪橇，下方是巨大的肋骨。斜照的阳光把澄枝的影子投在一整片薄雪檐上。撒一把雪或用杆子探路就能看出雪檐悬空。踩上去会坠到肋骨台，按失足规则花 1 体力抓住旗桩，否则在下台受 2 点环境伤害。失足者直接到了可以从下面抬车的位置。</p>
+<p><strong>早到。</strong> 提醒他们贝诺的脚压在车下。先把车尾固定在旗桩，再从侧面抬车，直接救出两人和雪橇。只有一位先导也能指挥澄枝打结。若先抬车，澄枝割绳救人，车子掉下去。硬接落车用力量（运动）DC 15，失败只失去雪橇。记录 <strong>有车</strong> 或 <strong>无车</strong>。</p>
+<p><strong>晚到。</strong> 车已摔碎，贝诺还在吹哨。任选一人沿背风面攀 1 下到肋骨台，架起澄枝的软梯，再把人带上来。也可走侧面石阶，风雪 +1。说明怎么给贝诺固定靴子，他就能拄杖走。想让他当日自己赶路，可用感知（医药）DC 10，失败得派人陪同。缺人时请雪橇手接应，风雪 +1，或让全队一起护送到下一个避风点。</p>
+<p><strong>屏风后的人。</strong> 两名拾荒者正拿旧布把路旗卷起来当披风。领头的阿璧拿着半截生锈的铁牌，说她父亲当年在山脚讨过一碗汤。她想把废铜拿回去换炭。帮她把旧布缝成披风、答应把名字写回旧账，或拿她想要的废车件交换，她就领路上废塔。若要抓人，她把牌丢向雪槽，拔腿就跑。捡牌与追人择一，分头可两全。追过斜坡用敏捷（特技）DC 10，失败她从侧门跑掉，留下通往废塔的脚印。没有必打的战斗。</p>
+<p><strong>半块工牌。</strong> 正面「炭棚 · 临工六」，背面六道短刻，最小的一道刻歪了。阿璧能讲出当年救命的人把自己那碗汤分进六只空杯的事。她只认得那人左手戴着满是补丁的绿手套。米菈的围裙兜里有一模一样的右手套。答应了记名，结尾请真的问她父亲叫什么。他叫塔洛。</p>
+<h3>二　废塔的旗影</h3>
+<p>塔里有一座转得动的祭台，三道缺口分别朝湖、营地、山顶。塔墙刻着「风从峰来，祭者背风，眼望归人」。让玩家说站在哪、把脸朝哪。澄枝的图标出山顶正对营地，湖在侧面。<strong>背对山顶，面向营地</strong>就能抽开暗格，取得 <strong>Q02 祭司之匣</strong>。匣底的纹路恰能与祭场朝向吻合，能拿来校准旧宫的风向图。</p>
+<p>若开错，风把积雪吹出一道朝营地的白线。再试直接打开。玩家不喜欢猜谜，顺着塔下磨痕转过去也行。把路旗插在正确的缺口，回程时无车也能请接应者徒步带伤员下山，不再加格。</p>
+<p><strong>把澄枝的地图摊在桌上。</strong> 北管直通炭棚，西管终点画着一扇门。两条管之间还有一条铅笔细线。她说那是从前用来一口气拉动两只轮子的牵索。她量过两个绞盘之间的距离，确认一根完整的吊篮索就够长。记录 <strong>知道联动</strong>。把伤员留在塔内的避风工棚，或安排下山。温暖工棚允许安全短休。</p>
+<h3>三　覆雪之路东湖的试炼</h3>
+<blockquote>湖心有柄剑，剑锷挂满水珠。风一吹，水珠排着队从剑上飞起来，穿过三个缺了顶的石环。对岸积雪下传来一声轻响。有什么东西也想走这条路。</blockquote>
+<p><strong>早到</strong>沿冰面走到湖心，顺手能从冰层里起出一整根 <strong>长索</strong>。<strong>晚到</strong>冰层已裂，长索断了。把车板、浮木或冰桥架在两块浮冰间就能过。也可派一人从岸边游 1 到小岛放下折桥，出水时此人受寒。沿湖岸搬桥板则风雪 +1。踏上湖心石台才会开始试炼，其他人可以等桥。</p>
+<p><strong>先讲规则，再让人拔剑。</strong> 三个石环代表岸、心、门。地面刻有前人试走的鞋印，两侧的环下有水道朝中央汇集，中央的出水口只通往石门。触碰岸环和门环时，各有一道蓝光流向湖心，松手就灭。要让两道光同时经过心环时拔剑。允许绳结、压石、召唤物代替手。一个人也能做到。若提前拔剑，水中冰影爬上岸，选「东湖」战或退回岸边等它们散去，风雪 +1。交战时三环各在同名区，花动作压住一环，压块能维持到结束。两边都亮后在心区花动作拔剑，试炼立即结束，冰影沉回水下。击退全部冰影也能从湖底升起的底座取匣。</p>
+<p>交出 <strong>Q01 公主之匣</strong>。打开后可见三瓣花围住一个缺角圆环的家纹。冰面透光，大家都看见北管尽头有一条货桥，西管穿过一整排藏书石柜。先来的人还能看见一张弹射架的倒影，指针朝着风井中央。把倒影画下，终幕能在开战前任选一侧安放弹射架。</p>
+<h3>四　回声报数</h3>
+<p>旧巡道尽头，两截铜管伸出积雪。凑近听，先是十二下，再是六下。若山脚已清点，那是伙计分别报告两拨人平安。若还没有，是送炭人听见点名后，自己拿碗敲出的回答。玩家此时能把撤离命令送到山脚。若问山上还缺谁，从管道深处传来一男一女的争吵。</p>
+<blockquote>「你先放手。」</blockquote>
+<blockquote></blockquote>
+<blockquote>「你上回叫阿团先放手，他那口锅捡回来了吗？」</blockquote>
+<p><strong>若直奔洞窟。</strong> 不强行发匣。让谷里二人自行脱险，暂留肋骨台等接应，无车。玩家可在管口派人去接，风雪 +1。没安排接应就将姓名条留在山上。回头补走按晚到处理。另有办法在旧宫知道联动和找到长索。</p></section>
+<section id="snow5"><div class="kicker">雪山长篇</div><h2>第三幕 · 星荧洞窟的两片天空</h2><div class="quicklinks"><a href="#snow2">备团与真相</a><a href="#snow3">第一幕</a><a href="#snow4">第二幕</a><b aria-current="location">第三幕</b><a href="#snow6">第四幕</a><a href="#snow7">第五幕</a><a href="#snow8">结局</a><a href="#snow9">场记</a><a href="#snow10">纸条</a></div><p><strong>第二天下午。</strong> 这幕要把两个人从一扇门的两边救出来。桌上摆三张空白灯座，依次写「近门、临水、靠崖」。另给三枚能移动的记号，分别画上叶、鱼、鸟。先别摆出魔物。</p>
+<blockquote>你们以为路已经断了。低头一看，脚底下还有一片天，满是蓝色的星星。</blockquote>
+<blockquote></blockquote>
+<blockquote>有一颗星逆着水流往上游。它游到一张惨白的脸旁边，那张脸忽然说话了。</blockquote>
+<blockquote></blockquote>
+<blockquote>「别踩我的手。行行好，我还得用它开门。」</blockquote>
+<h3>一　门的两边</h3>
+<p>奥岑受伤的左臂垂在身侧，右手用扳手抵着检修口的齿轮。透过薄薄的冰能看见另一侧的素禾，她正用药箱顶住一扇铁门。刚才水里的人脸是倒影。真正的门在头顶的石梁上。把灯举高，倒影会往下走。直接告诉注意到这一点的人，石梁能从侧梯上去。</p>
+<p><strong>先拿到两份口供。</strong> 奥岑说前天下午修好轴后听见有人在管里哭。他说自己已经拆掉了传动销。素禾用袖子擦干净检修窗上的机油，指给玩家看销子仍在转。问他「你要我替你抓住哪一头」就能让他坦白。他怕认错后大家先抓他，让素禾独自留在里面。他愿意写下维修经过，并告诉大家西轮有两个档位。先别催他签字。若玩家已经问过阿团与奥岑的旧事，让阿团隔管补一句「上回你叫我松手，我那口汤锅还在谷底呢」。</p>
+<p><strong>两种开门法。</strong> 顺着石梁让三只温暖仙灵归位，门会自己抬起。或者拆下外罩，一人接替奥岑，一人用长杆从检修孔顶住内门，让素禾爬出来。后一种会把药箱压扁，里面的刻图还能取回，须去旧宫重新描线。若有能替代药箱的支撑，保住药箱。两种方法都能救人。</p>
+<h3>二　看得见的热</h3>
+<p>发纸条丙。三只仙灵在洞内绕着旧灯转，灯罩上分别刻着叶、鱼、鸟。把灯带到三个灯座边，仙灵就会跟过来。每个座只容一盏灯。读出所有痕迹，允许玩家在纸上试排。</p>
+<ul>
+<li>近门座顶盖完好，只有一枚窄缝。鸟灯顶端伸出的双翼太宽，塞不进去。</li>
+<li>临水座的灰里有两枚羽尖划出的平行沟。鸟灯双翼下的铜针间距完全吻合。</li>
+<li>靠崖座上写着「让游鱼离水最远」。量一量，石梁从门口斜向湖边，<strong>近门离湖最远</strong>，并非题字所在的位置。</li>
+</ul>
+<p><strong>答案。</strong> 近门放鱼，临水放鸟，靠崖放叶。摆对一盏便亮一盏，已亮的灯不会熄灭。第一次放错，只让仙灵拿肩膀顶灯。再放错，说明它们正聚在正确的位置上取暖，直接指给玩家看。故意掀翻整排灯会惊醒「洞底」的冰史莱姆。可以赔上一次受寒让一人下水捞灯，也可以开战。恢复三灯即停战。</p>
+<p><strong>如果想和仙灵多待一会儿。</strong> 最小的一只把玩家带到一片干燥的角落，那里有两个歪歪扭扭的炭笔小人。高个子举着碗，矮个子两只手各端一只。高个子头上写着「明年带你去」。拓下画送给米菈，她会告诉你们，母亲每次都用这一句哄她留在家。</p>
+<h3>三　两样东西只能抱一样</h3>
+<blockquote>门一打开，铜管终于不哭了。素禾一头撞进离她最近的人怀里。药箱底下却还传来敲击声。三长，三短。停一停。三长，三短。</blockquote>
+<p>那是下索站在问「人找齐了吗」。把六张姓名条重新排一次。<strong>此处可以和下索站、山脚各通一次完整的长谈</strong>，此后仍能传短句。若有队员答应别人会回去，安排那人来听。露卡可以解释旧宫的字，阿团可以把米菈的信念出来，老昆会在听见旧值房的地址后失手摔一只杯子。玩家可安排接人、撤离和送索。</p>
+<p><strong>素禾的选择。</strong> 她的药箱里有一册忍冬树生长记录和一幅脆弱的树纹刻图。温差会让刻图裂开，必须装进硬框。奥岑也需要那副硬框固定受伤的手臂。她问「如果这是一件你花了七年做成的事，你还会答得这么快吗？」</p>
+<div class="scroll"><table><thead>
+<tr><th>处理</th><th>如何兑现</th></tr>
+</thead><tbody>
+<tr><td>有车，或有完整药箱</td><td>拆下车栏或箱盖作第二副硬框，两件都保住。车仍能运货</td></tr>
+<tr><td>没有现成的材料</td><td>用旧灯座、盾背、拆下的木梯等做夹板，智力（修理工具）DC 10。成功两全，失败在旧宫重描刻图</td></tr>
+<tr><td>优先照料奥岑</td><td>他会当场签维修经过，刻图要重描。也可由一位玩家亲手抱着刻图走到旧宫，沿途不能同时搬重物</td></tr>
+<tr><td>先收好刻图</td><td>奥岑留在暖室等接应。派人来固定手臂才能把姓名条移到已交接。若从未派人，结尾须亲自回来找他</td></tr>
+</tbody></table></div>
+<p><strong>个人篇的起点。</strong> 有人想接下 W35 忍冬之果，就让素禾当面托付两样东西，约定由谁护送。丢了图例或压坏刻图都可在第四幕修复。若无意走这条线，她只请玩家在下山时给营地的孩子看一眼树的年轮。别把图鉴上的估值当作赏金。</p>
+<h3>四　无名碑前</h3>
+<p>出洞的石阶上有一座矮碑。碑上三瓣花围着一个缺角的圆环。与 Q01 的花纹完全一样。积雪下露出几段枯花茎和一只空杯。不要问玩家有没有带任务物品，直接问「如果要给一个连名字都不知道的人留句话，会说什么？」</p>
+<p><strong>献花得 Q03 记事者之匣。</strong> 来时带的鲜花、洞口的干花、亲手折的纸花都可以。有人沉默着放下也算。有 Q01 可辨认家纹，素禾会提到无名碑与匣中旧档的关系。若完全错过碑，第四幕能循家纹沿阶梯回走，无需加格。</p>
+<p><strong>在碑后扎营。</strong> 避风暖室里挂着第二副绿手套。右手是旧补丁，左手指尖磨破。若认出了阿璧的叙述，素禾告诉他们那是驻山人照着莉瑟的样式缝的，原来那只左手套还在西轮上。玩家可以请奥岑画出两个出口，拿到纸条丁。他指着检修手册说「我找了一天，只有一句话看得懂。一个人值守的时候，别把手松开。」若他已离开，就在手册里找到纸条和这句话。</p>
+<p><strong>结章二。</strong> 处理检修门、定下伤员和记录的去向后，累计 4 → 5 个里程碑，升至 4 级。生命上限与体力上限各加 1，当前值先各补 1，再安全过夜。问每个玩家「从今天起，你上山时会省下哪一步的力气？」照主职业表更新同行请托的范围。</p></section>
+<section id="snow6"><div class="kicker">雪山长篇</div><h2>第四幕 · 雪葬之都的旧账</h2><div class="quicklinks"><a href="#snow2">备团与真相</a><a href="#snow3">第一幕</a><a href="#snow4">第二幕</a><a href="#snow5">第三幕</a><b aria-current="location">第四幕</b><a href="#snow7">第五幕</a><a href="#snow8">结局</a><a href="#snow9">场记</a><a href="#snow10">纸条</a></div><p><strong>第三天清晨。</strong> 外廊通风井，密室通旧档。外廊的脚印比密室门上的灰新十一年。两处留下的是不同年代的事。所有人都能走外廊。</p>
+<blockquote>雪下面露出一排字。有人把一块记工的木板钉在古老的石墙上，钉子只敢钉进砖缝里。</blockquote>
+<blockquote></blockquote>
+<blockquote>牌上写着「当值六人，实到五人」。第六个名字被一遍遍描粗，像是写字的人总嫌那点墨不够黑。</blockquote>
+<h3>一　把自己放进十一年前</h3>
+<p>给一名玩家纸条戊，请他读出木板正面。让另一人站到屋外，隔着门说一次「我到岗了」。屋里听不见。拿掉通风管上的布塞，再说一次，只听见尾音。接下来让屋外的人用指节敲三下。屋里的人能听见的，是另一个方向传来的三下回音。</p>
+<p><strong>翻面。</strong> 木板背面用钉尖写着「西轮 · 莉瑟 · 还在」。字迹属于守在内室的搭档。墙角有一枚铜片，垫在收声口下，正面写「外岗答到，记在背页」。当年的第六人已到外岗。老昆只抄了正面。把拓印交给玩家，这份物证可以带走。即使跳过整座旧宫，西轮的手套里也有一张冻硬的副签。</p>
+<p><strong>连线老昆。</strong> 外廊仍有一只收声口。读出木板背面的字，或让阿璧说出父亲的名字，他便会承认自己刮了六个人名。他最怕的是米菈问他为何一次都没来吃过饭。请一名玩家扮演接线人，决定让谁听到、是否誊写证词。若已拿到签字，他补上六个姓名。若既没读背页也没提到塔洛，老昆只会说「把木板翻过来」，然后拔掉自己的听筒。米菈那头的线路依然通畅。</p>
+<p><strong>给出一段安静的时间。</strong> 让每位玩家挑一样带走。名单、拓印、药箱、汤碗和自己的行李都很好拿。真正难带的是整排石柜。请说清哪些证据已经离开旧宫，再准备分流决定。</p>
+<h3>二　外廊的守卫</h3>
+<p>外廊是一段长石台，入口、吊臂、出口依次相连。吊臂下的遗迹重机只有一只眼亮着。每逢风从西边回灌，地上就扫过一道光，照亮刻有两个半圆的墙面。</p>
+<ul>
+<li><strong>等它转身。</strong> 观察一次便看见光每次都止于嵌铜的地砖。沿铜线内侧贴墙走，免掷。若扛着整副门板或成捆器材，先拆小或请同伴分担。</li>
+<li><strong>让吊臂挡光。</strong> 一人拉住绞链，一人卡住底座，能让所有人通过。单人尝试用敏捷（巧手）DC 15，失败重机醒来，开「外廊」战。战中在吊臂区、出口区各用一个操作动作，先落下吊臂再合上隔门，就能留下重机脱身。</li>
+<li><strong>从外沿走。</strong> 每人攀 1 过侧墙，挂篮能运伤员。绕过的玩家回望时会看见两个半圆在风中先后合拢。知道联动，无需掷骰。</li>
+</ul>
+<p><strong>谁都能得到的图。</strong> 站到出口看墙上的两道弧。北半轮刻了短线，西半轮刻了长线，中间是一只断齿的离合盘。拿到纸条己。照图拨动小模型，先拉北半格再拉西半格，两个风口各吐出一缕白气。记录 <strong>知道联动</strong>。若从谷里已知道，可以把时间用来从吊臂上拆出一根 <strong>长索</strong>，代价是以后补给不能用吊臂吊运。若这是第一次学会，仍可拆索，风雪 +1。拆索的后果当场告知，走货桥仍可照常补给。</p>
+<h3>三　三匣密室，可选</h3>
+<p>石门上有三处凹槽。第一处是缺角花纹，第二处有一座朝反方向站立的祭台，第三处刻着一支笔。依次放入 <strong>公主之匣、祭司之匣、记事者之匣</strong>。匣底能帮玩家找正倒置的祭台，三匣都到位才开门。装入后留在锁中，全队共记「已开库」。若缺匣，外廊三块路标分别指向湖中、废塔、无名碑。可以回去找，回同一片谷湖地区合计风雪 +1，碑在近处免费。也可等危机解除再来，先告知西排会损毁库藏。</p>
+<p><strong>打开的瞬间。</strong> 风从背后推来。让玩家说谁护灯，谁去接快掉下来的卷册。没人接也不会损失文字，卷册散开，露出一张十一年前夹进去的送餐单。正面是上山领餐时六位在册守井人的签名。背面挤了六枚按得不太圆的炭指印，旁边一行小字「拿第七份分了，碗洗了再还」。最后一个指印旁画了一只胡萝卜船。老昆只要看见这张纸，便肯交出自己保存的原始底账。</p>
+<div class="scroll"><table><thead>
+<tr><th>石柜里能做的事</th><th>拿到手的结果</th></tr>
+</thead><tbody>
+<tr><td>阅读匣藏旧档，找出空缺的一页</td><td>得知最后一块碑就在近郊西轮底座。指定一位想接 W32 雪葬的星银的角色保管拓纸</td></tr>
+<tr><td>找出最早的风道图</td><td>证实西排会冲毁密室的石柜。若知道联动，发现断齿恰能由手摇绞盘的齿片替代</td></tr>
+<tr><td>抄下完整当值名单</td><td>把副本带出密室。西排也不会抹掉莉瑟的名字。可以请阿璧保管，或交给当年值房的家属</td></tr>
+</tbody></table></div>
+<p><strong>没有进密室也能做的事。</strong> 外墙刻有一圈树纹。把素禾的残图贴上去，重描缺线和图例。若有人承担护送刻图的个人篇，就请他说一处在年轮里读出的往事。若玩家忘了拿拓纸，营地旧账的空白背面也可拓印。没有读过旧档，单有碑拓仍不足以完成 W32。</p>
+<h3>四　最后一次试风</h3>
+<p>接近风井前，请玩家在外廊拧开小铜阀。把一条布带放到北面，另一条放到西面。北面飘起煤灰，西面落下纸屑。两阀都开半格时，桌上只剩咔哒咔哒的打齿声。告诉他们分流会毁掉整个机头，明春也未必修得好。接着把第五幕的三种结果全部公开。</p>
+<p>留足下山的安排。<strong>只有一副雪橇</strong>时，现在可以让它带伤员回营，也可以留给终幕运货。若送炭人已撤到石台并愿帮忙，他们能代运伤员。若不愿拆传动轴，阿团会问「没了这个，明年我们拿什么送汤？」让玩家说说看。此处为安全落脚点，可按两战之间的规则短休。</p></section>
+<section id="snow7"><div class="kicker">雪山长篇</div><h2>第五幕 · 最后一班外岗</h2><div class="quicklinks"><a href="#snow2">备团与真相</a><a href="#snow3">第一幕</a><a href="#snow4">第二幕</a><a href="#snow5">第三幕</a><a href="#snow6">第四幕</a><b aria-current="location">第五幕</b><a href="#snow8">结局</a><a href="#snow9">场记</a><a href="#snow10">纸条</a></div><p><strong>第三天，距正午还有一场行动的时间。</strong> 风井上有个能进退的露台。先在露台做安排，再去井边。把选项摊开，让玩家先决定要保住什么，谁愿意为此站到外岗去。看完结果仍能改主意，直到真正落闸。</p>
+<blockquote>一只绿手套套在西轮的一个把手上，五根手指全朝里弯。皮革早就硬透了。</blockquote>
+<blockquote></blockquote>
+<blockquote>你们伸手去拿，隔着自己的手套，刚好握住了她握过的地方。</blockquote>
+<blockquote></blockquote>
+<blockquote>铜管里，米菈在说话。</blockquote>
+<blockquote></blockquote>
+<blockquote>「听得见吗？上面冷不冷？」</blockquote>
+<h3>一　把选择和代价说在前面</h3>
+<p>取下手套，就会摸到袖口里那张副签。到西轮底座用纸和炭拓印最后一块碑，不必等战斗结束。检查传声管能得到山脚最后一次完整报数。若有人在山脚接替工作，先切到他的视角，让他亲口说「我这里还差谁」。</p>
+<div class="scroll"><table><thead>
+<tr><th>操作</th><th>要满足什么条件</th><th>当天的结果</th></tr>
+</thead><tbody>
+<tr><td>北排，保住旧宫</td><td>朝北到底，西轮锁死。闸前还有最后一次传令机会</td><td>货桥折断，桥下的药箱会被埋。按「山脚受风」处理。索道机头、旧档与修好的风井都能保住</td></tr>
+<tr><td>西排，保住营地</td><td>用露台的红矿解除旧冰封，再朝西到底，北轮锁死。让所有人离开旧宫</td><td>西廊和石柜被冰尘灌满，没带出的原件和未读旧档埋到来年。货桥与机头仍在</td></tr>
+<tr><td>两边分流</td><td>知道联动，装好长索，两端同时有人拉，中央有人落闸</td><td>两处都保住。机头报废，来年开春前要靠人力运送第一批补给</td></tr>
+<tr><td>无人掌闸</td><td>错过正午、彻底撤离，或战败后无人接替</td><td>北管爆开，货桥断，机头冻裂。冰尘散去后山脚不再有第二次冲击，风井需封存。追查去向与救人仍可继续</td></tr>
+</tbody></table></div>
+<p><strong>西管的冰封。</strong> 西排或分流都要先处理。露台边有一筐守井人用来开闸的深赤之石，沿检修沟走到西口，取一份敲开即可。也可以让奥岑提前拆掉结冰的旁通盖，留下一个待修的缺口。主闸还关着，不会立刻排气。</p>
+<p><strong>联动要付出的东西。</strong> 长索可来自索站、东湖或旧宫吊臂。若都没有，露台上还有紧急吊笼，拆索就要把笼里的桥修料留到春天，风雪 +1。用上玩家已备好的等效长索也行。两个拉索位可分别由清醒角色或已获救且能到位的帮手承担。已清点的送炭人可从石台远拉北端，留在下索站的露卡能锁住一端。<strong>中央只需一人</strong>，机关自锁后大家都能走。给手少的队伍看绞盘旁的脚踏扣，固定一端免去一名帮手，代价是把一把随身工具留在冰里。没有工具可用奥岑的扳手。</p>
+<p><strong>想改造或破坏风井。</strong> 先问两件事，冰尘会排到哪里，谁在出口。只砸机头等同无人掌闸。若搭成能导向空谷的第三条路，就问得拆谁家的管、谁会留下善后。玩家有足够的路线、材料和人手，可以保全两地，让他们亲自命名新出口。用下方同一场挑战检验能否顶住风压，不再要一次「说服主持人」检定。</p>
+<h3>二　选一种办法靠近主闸</h3>
+<p><strong>公开地形。</strong> 西轮 — 井心 — 北轮，三处互相可见，只有相邻处相通。西轮和北轮各有一枚冰钉。北轮外接露台，露台是撤离出口。两枚冰钉锁住的是检修把手。去掉它们即可绕开核心直接开闸。若击退无相之冰，钉子自行融化。</p>
+<p><strong>先做准备。</strong> 长索穿好、帮手站定、要带的纸收好才进场。主轮与副轮靠一根牵绳相连，选好位置只需在落闸时响应口令，不占战中动作。帮手站在场外的副轮边，敌人打不到。两个办法任选一个。玩家一旦让风井开始泄压，就直接进入「落闸」，不要再追加一场首领战。</p>
+<h3>路线甲　沿检修层潜入</h3>
+<p>外圈有一道窄窄的检修层，离核心很远。站在下层的人只看得见同伴的鞋底。主持人在桌上放两枚冰钉。这是紧迫场景，照下面三步走，每步先说明风险。通过后拿走相应的冰钉，不使用战斗轮。</p>
+<ol>
+<li><strong>北轮。</strong> 让一人趁风停拔钉。用深赤之石化开冰套，或让山脚的人配合松绳，直接成功。露台的红矿可以带到这里。若先前用尽，检修层下另有矿脉，取矿者先攀 1，回程有梯。也可硬拔，力量（运动）DC 15，失败仍拔出，但拔钉者受寒。</li>
+<li><strong>西轮。</strong> 让一人逆风攀 2 到西侧。能从塔上看懂路旗，或有澄枝带路，可走检修梯免去攀爬。到位后，把热量传到钉根，或垫扳手借力就能取下。若隔井用钩索取，敏捷（巧手）DC 15，失败钉子落进井里，惊动核心。可转路线乙，已经拔掉的两钉都算数。也可留在检修层，让一人顶着碎冰压下盖板，受寒一次后继续。</li>
+<li><strong>井心。</strong> 把手旁刻着一条口诀「风停时推，风起时松」。请一位玩家说出自己靠什么判断风停。旗、面粉、汤上的蒸气、邻伴的口哨都行。只要肯等到信号，直接落闸。硬顶风推，操作者受寒一次仍能落闸。无需按职业或神之眼再设门槛。</li>
+</ol>
+<h3>路线乙　风井上的无相之冰</h3>
+<blockquote>一整片蓝天碎成方块。最大的那一块落在井口，滚过轮缘。每滚过一齿，山脚的钟就轻轻地响一下。这次的声音在你们脚下。</blockquote>
+<p><strong>目标有两个，完成其一即可。</strong> 击败首04 无相之冰，或拔掉两钉后在井心用一个操作动作落闸。落闸立刻停止战斗，核心退入冰层。告知玩家两条路对救援同样有效。放在桌面的两枚钉子让每个人都看得见进度。</p>
+<ul>
+<li><strong>开局。</strong> 玩家在北轮，首领在井心。弹射架默认在北轮，画过东湖倒影可改在西轮。每次第一招后，冰球落在井心。冰球与弹射架都只是实物。玩家可以从任何一侧接近井心。</li>
+<li><strong>拔钉。</strong> 首轮开始即可在同区花一个操作动作拔一枚，不耗骰、体力，不用检定。每轮至多拔一枚，第一枚拔出后露出台阶，下一轮才能够到另一枚。可以先拔任一侧。第二枚取下后，同轮就能由另一人在井心落闸。若潜入时已拔完两钉，直接在井心操作。</li>
+<li><strong>发动。</strong> 速度 4，同速玩家先。冰轮打同区或相邻一人 3 冰，随即标记两步内看得见且清醒玩家最多的一区。并列先选仍有任务目标的区，再并列由玩家选。第二招棘雨只打标记区，至多三名不同的人各受 2 冰。第三招霜刺打两步内一人 4 冰。三招循环，不另加严寒损血。</li>
+<li><strong>打断。</strong> 冰轮结算后、棘雨出手前，可用武器射程内的重击回弹冰球，花任意 1 骰与 1 体力。也可在弹射架同区花一个操作动作拨架。两者任选其一，棘雨空过。若无人打断且预告区已无人，棘雨打空，那片冰面可步行至第三招结束。冰球不附冰，拨架不同时拔钉。</li>
+<li><strong>免冰、底冰。</strong> 冰伤为 0。冰仍可命中、附着和触发反应。入场有冰①，完整动作后及轮末，元素位为空且仍清醒就补冰①。别把免疫扩展到物理伤害。首领不可推拉，只有一条生命。人数和生命查场记。</li>
+<li><strong>所有人都想撤。</strong> 到北轮决定退出，可沿露台撤离。按总纲背负倒地同伴。若有清醒者接手且已经拔掉两枚钉，可从检修层完成最后一步。若全队倒下，接应者把人拖回去，按无人掌闸处理。本幕没有临时冒出的第二管生命。</li>
+</ul>
+<p><strong>三人示例。</strong> 一人守北轮拔钉，一人走到井心掩护同伴，第三人可用普通移动加冲刺到西轮。第一招预告后，若北轮的人已用掉动作，他要到下一轮才有机会拨架，且得赶在棘雨前行动。也可以让留在井心的人重击冰球。第二轮西轮拔钉，井心同伴若排在前面，可延后到拔钉后落闸。不要强迫玩家先吃完一次棘雨。</p>
+<h3>三　落闸</h3>
+<p><strong>先暂停，等桌上每个人都听完。</strong> 问操作的人「你左手握的是哪只轮？你要对管子那头说什么？」一旦得到回答，再拿走机头、货桥或石柜的标记。选分流时，先听两端各答一声「在」，再请中间的人敲一下碗沿。开场叫停过钟声的玩家会认得这一响。</p>
+<p>让米菈在风停后才回答。她刚刚数过所有人。这次请她把玩家的名字也逐个念出来，念到谁，谁就报到。</p></section>
+<section id="snow8"><div class="kicker">雪山长篇</div><h2>下山 · 谁来喝第七碗</h2><div class="quicklinks"><a href="#snow2">备团与真相</a><a href="#snow3">第一幕</a><a href="#snow4">第二幕</a><a href="#snow5">第三幕</a><a href="#snow6">第四幕</a><a href="#snow7">第五幕</a><b aria-current="location">结局</b><a href="#snow9">场记</a><a href="#snow10">纸条</a></div><p>先给出雪山的变化，再回营地处理报酬。挑一段适合结果的文字念给玩家，接着留时间做三件小事。</p>
+<div class="scroll"><table><thead>
+<tr><th>结果</th><th>下山时看见的第一件事</th><th>下一回再来</th></tr>
+</thead><tbody>
+<tr><td>北排</td><td>货桥两端各站着一个人，正把捆了干袜子的石头扔过溪去</td><td>旧档开放查阅。修桥的人在桥栏留了六处空白，让当年的临工来刻自己的名字</td></tr>
+<tr><td>西排</td><td>一张浸湿的送餐单贴在石门上。落款糊了，六枚手印还在</td><td>新修的食堂有一面空墙，等春天的人把能抢救的旧档抄回来</td></tr>
+<tr><td>分流</td><td>滑轮停了。山脚的人排成一条长线，用手把第一筐蔬菜一节一节递上坡</td><td>若有人践约返山，米菈让他在新吊篮底下写第一句话</td></tr>
+<tr><td>无人掌闸</td><td>雪橇道上铺满了拆开的床板。米菈抱着点名册，在最后一块板上等人</td><td>协会张贴封山告示。印刷铺多备了一行空位，等待最后一位证人的陈述</td></tr>
+</tbody></table></div>
+<h3>一　把所有人送到有火的地方</h3>
+<p>逐张念六个名字，核实有人接手。还有姓名条在山上，就让玩家决定亲自回去，还是把准确位置交给接应者。位置清楚便能救回，代价是下一班补给延误。若从未去过且无人能证实位置，协会先派寻人队，缺席者去向记作未知，委托等回信再结。玩家若已经把人全接下来，就让他们体会早做准备的好处。</p>
+<p><strong>下一班车。</strong> 西排后，药箱已搬走或已经挖回，且无人仍需紧急接应，就能准时发车。北排或分流后，还需要一副可用的雪橇和两名帮手，或者玩家承诺全队亲自人力运完第一批。若用了雪橇接伤员，确认它是否已回到石台。明确安排救出棚顶送炭人可免去延误。拖到下山才救、临时回山补救、无人掌闸都会延误。这些条件在最后选闸前就要告诉玩家。</p>
+<h3>二　给木板翻个面</h3>
+<p><strong>一件物证与一位证人。</strong> 背页拓印、副签、送餐单或带出的当值副本，任取一件。愿意出面的人可为老昆、阿璧请来的父亲、能认出笔迹和补缝的米菈，或亲眼见过西轮副签的玩家。两者都有，协会当场补发值勤牌，问谁愿意把它钉在哪儿。若缺一项，先由当事人决定是否公开目前的发现。营地会在木板上写「待查」，以后仍可补证。旧宫被埋也不会撤销已带出的证据。</p>
+<p><strong>老昆要不要认账。</strong> 若公开他的签字或他亲口作证，协会暂停他的记账工作，请他亲自找回当年的六个人。若玩家替他保密，他会把账本交给阿璧。米菈可以接受真相，同时拒绝替任何人原谅他。让玩家指定由谁把事情说给她听。</p>
+<h3>三　开饭</h3>
+<blockquote>阿团又切了六只胡萝卜船。切到第七只，他停下来，切了一条很长的栈桥。</blockquote>
+<blockquote></blockquote>
+<blockquote>米菈拿来那只修补过的铜碗，把汤盛到刚好盖住碗底的字。她用围裙擦手，等大家落座。</blockquote>
+<blockquote></blockquote>
+<blockquote>「谁还在外头？」</blockquote>
+<p>把开团时装在碗里的东西一件件拿出来。让每人挑一件，说它去了谁家、留在山上，或随自己去了下一座城。最后只问一次「这碗给谁？」如果玩家端着碗出门，让最后一个镜头停在从里头替他掀门帘的那只手上。如果大家都在，就让他们把这一碗分了。</p>
+<h3>结章与奖励</h3>
+<ul>
+<li><strong>结章三。</strong> 风井有了不可逆的结果，回到安全地带完成点名，累计 5 → 6 个里程碑，仍为 4 级。已有队伍按原累计数各章加 1。整篇最多三个里程碑，战斗、和平、救援和寻匣路线不重复计。三次结章只签了一份有偿合同。</li>
+<li><strong>协会报酬。</strong> 六人安危全部查实，查明原因并受控泄压，每人 2,000 摩拉，或事先约定的一把普通 2★ 武器或一套 2★ 两件套。六人安全归队且补给准时，现金改为 3,000。现金和实物只选一份。无人掌闸未完成受托排险，不发合同款。厨房照样开饭。</li>
+<li><strong>个人篇。</strong> 读过三匣旧档并带回碑拓，兑现 W32 雪葬的星银。取回生长记录、补齐刻图并护送回营，兑现 W35 忍冬之果。每条线只给事前接下委托的一人一件 4★ 名武，分别占用该角色的一次个人篇奖励，不付估值。同一人若接了两条，本次选一条交付，另一条保留线索。未承接的物件只作后续委托线索。三匣在任务栏记作已使用或仍持有，不作现金分赃。</li>
+<li><strong>回山的理由。</strong> 欠了补给队一趟脚程，就从第一批货物里找出一封写给塔洛的旧信。想继续调查雪山奇异的牙齿，可接<a href="#snow-sequel">风雪中的第三封回信</a>，依原委托另走龙脊长枪的线索。本篇没有额外掉落的长枪。</li>
+</ul></section>
+<section id="snow9"><div class="kicker">雪山长篇</div><h2>场记 · 遭遇与续团速查</h2><div class="quicklinks"><a href="#snow2">备团与真相</a><a href="#snow3">第一幕</a><a href="#snow4">第二幕</a><a href="#snow5">第三幕</a><a href="#snow6">第四幕</a><a href="#snow7">第五幕</a><a href="#snow8">结局</a><b aria-current="location">场记</b><a href="#snow10">纸条</a></div><p><strong>用法。</strong> 主持人单独打印本节。每次续团，先问队伍现在站在哪里，哪些人知道你们的位置，谁还欠谁一个答复。把空白填完，再读当幕第一段。</p>
+<h3>交接单</h3>
+<div class="scroll"><table><thead>
+<tr><th>记哪一项</th><th>在这里打钩或填写</th></tr>
+</thead><tbody>
+<tr><td>行程</td><td>□ 营地　□ 索站过夜　□ 谷　□ 湖　□ 洞窟过夜　□ 旧宫　□ 风井　□ 石台</td></tr>
+<tr><td>风雪</td><td>□ 1 吊篮冻　□ 2 图例损　□ 3 山脚受风。到顶后每次再加改为领路者受 1 环境伤害</td></tr>
+<tr><td>山脚</td><td>□ 停钟　□ 名册十二人　□ 炭棚六人　□ 后来者已点齐　□ 药箱已移　□ 送炭人接索</td></tr>
+<tr><td>下索站</td><td>露卡在哪 ______　阿团在哪 ______　吊篮能否用 ______</td></tr>
+<tr><td>眠龙谷</td><td>贝诺在哪 ______　澄枝在哪 ______　接应者 ______</td></tr>
+<tr><td>星荧洞窟</td><td>奥岑在哪 ______　素禾在哪 ______　药箱与刻图 ______</td></tr>
+<tr><td>旧案</td><td>□ 工牌　□ 背页拓印或副签　□ 名单或送餐单　愿出面的人 ______</td></tr>
+<tr><td>物资</td><td>□ 雪橇在 ______　□ 长索来自 ______　□ 知道联动　□ 弹射架倒影</td></tr>
+<tr><td>密室</td><td>□ Q01 公主　□ Q02 祭司　□ Q03 记事者　□ 读档　□ 碑拓　□ 记录与刻图完整</td></tr>
+<tr><td>个人篇</td><td>W32 委托人选 ______　W35 委托人选 ______　尚欠的事 ______</td></tr>
+<tr><td>终幕</td><td>□ 北钉　□ 西钉　北端 ______　西端 ______　井心 ______　出口 ______</td></tr>
+<tr><td>结算</td><td>□ 索站结章　□ 洞窟结章　□ 下山结章　□ 补给准时　合同款 ______</td></tr>
+<tr><td>下一场</td><td>说好要兑现的承诺 ______　碗里有 ______　下次先问 ______</td></tr>
+</tbody></table></div>
+<h3>四场可选遭遇</h3>
+<p>按在场 3～5 人查列。每格先写<a href="#monsters">魔物志</a>编号，后两数是耐久与峰值，均为整波合计。前 3 场按 3 级，外廊按 4 级。甲已计进耐久预算，别把它再加到生命上。战斗中无默认水附着和额外风雪伤害。队伍消耗很大时，撤掉末尾一只普通怪，单独的重机可直接绕开。</p>
+<div class="scroll"><table><thead>
+<tr><th>场次</th><th>3 人</th><th>4 人</th><th>5 人</th></tr>
+</thead><tbody>
+<tr><td>索站</td><td>普24 普27 普30 · 18／4</td><td>普24 普27 普30 普24 · 26／5</td><td>普24 普27 普30 普24 普27 · 31／6</td></tr>
+<tr><td>东湖</td><td>普12 普04 普04 · 20／4</td><td>普12 普04 普04 普04 · 25／5</td><td>普12 普04 普04 普04 普04 · 30／6</td></tr>
+<tr><td>洞底</td><td>普12 普04 · 15／3</td><td>普12 普04 普04 · 20／4</td><td>普12 普04 普04 普04 · 25／5</td></tr>
+<tr><td>外廊</td><td>精30 · 19／4</td><td>精30 · 19／4</td><td>精30 · 19／4</td></tr>
+</tbody></table></div>
+<p><strong>摆位和停战。</strong> 玩家从左端开始。若已走到场中才开打，保留每个人的位置。敌人写在同区时可按普通规则走一步。平路都能步行。除外廊隔门落下外，三个区之间视线畅通。</p>
+<div class="scroll"><table><thead>
+<tr><th>地图</th><th>敌人从哪里来</th><th>怎样提前结束</th></tr>
+</thead><tbody>
+<tr><td>木道 — 火盆 — 站门</td><td>盾在火盆，弓在站门，冰弹和筐在站门</td><td>在火盆花一个动作分出火种，放低武器让它们带走</td></tr>
+<tr><td>岸 — 心 — 门</td><td>大型在门，小型从心和门交替出现</td><td>压住岸、门两个环，再到心环拔剑</td></tr>
+<tr><td>近门 — 临水 — 靠崖</td><td>大型在靠崖，小型在临水</td><td>在临水区花一个动作捞起所有灯，各区分别花一个动作安好对应灯。可传递给同区同伴</td></tr>
+<tr><td>入口 — 吊臂 — 出口</td><td>重机在吊臂</td><td>吊臂、出口依次操作，全部人过门后放下隔门</td></tr>
+</tbody></table></div>
+<h3>遇敌时只读这几张</h3>
+<div class="scroll"><table><thead>
+<tr><th>编号</th><th>生命、速度与属性</th><th>行动</th></tr>
+</thead><tbody>
+<tr><td>普24 冰盾丘丘人</td><td>生命 6，速 3，抗冰，冰甲 1</td><td>同区 1 冰。破甲后改 1 物理</td></tr>
+<tr><td>普27 冰箭丘丘人</td><td>生命 5，速 4，无抗性</td><td>距离 1～2，优先带水者，1 冰。箭穿过点燃的火盆改 1 物理。同区花动作点火</td></tr>
+<tr><td>普30 冰弹丘丘人</td><td>生命 5，速 2，无抗性</td><td>同区或相邻 2 冰。受火命中后下一击改 1 物理</td></tr>
+<tr><td>普04 冰史莱姆</td><td>生命 5，速 3，免冰、底冰</td><td>同区或相邻 1 冰。浅水起步能走结冰捷径，火击可封捷径。本图无捷径</td></tr>
+<tr><td>普12 大型冰史莱姆</td><td>生命 8，速 2，免冰、底冰，冰甲 1</td><td>距离 0～2，优先最快者，2 冰。破甲改同区 1 物理</td></tr>
+<tr><td>精30 遗迹重机</td><td>生命 19，速 1，抗物理</td><td>先扫腿，同区最多两人各 2 物理。再光束，距离 0～2 一人 4 物理。循环。钝击拆腿后固定，此后弓命中可取消一次下一发光束</td></tr>
+</tbody></table></div>
+<p>抗性把对应伤害合并后减 1，最低为 0。冰甲在未克制时抵 2 点伤害，火击拆一层且本击不受甲减伤，同区花一个操作动作也能拆一层。操作默认不花骰、不充能。玩家可以把整个回合延后。两场独立战斗之间清空个人能量、元素骰与战斗临时标记。生命与体力按实带入下一场。</p>
+<h3>近郊风井的首领</h3>
+<div class="scroll"><table><thead>
+<tr><th>4 级常规</th><th>3 人</th><th>4 人</th><th>5 人</th></tr>
+</thead><tbody>
+<tr><td>首04 无相之冰</td><td>生命 30，峰 6</td><td>生命 39，峰 6</td><td>生命 48，峰 6</td></tr>
+<tr><td>轻松档生命</td><td>27</td><td>35</td><td>43</td></tr>
+</tbody></table></div>
+<p>速度 4，免冰、底冰。西轮 — 井心 — 北轮。冰轮 3 冰后放冰球并标区 → 棘雨至多三人各 2 冰 → 霜刺 4 冰 → 重来。重击冰球或同区拨架打断棘雨。另一条路是每轮拔一钉，两钉齐后井心落闸。队伍主力被免疫时采用轻松档，允许直接选检修层。已有其他等级队伍用<a href="#monsters5">魔物志第 5 节</a>换算。首次主持建议保留检修层与联动操作的提示，别把每次谈判失手都变成战斗。</p>
+<h3>把机会给不同角色</h3>
+<div class="scroll"><table><thead>
+<tr><th>角色</th><th>把这件事交给他决定</th></tr>
+</thead><tbody>
+<tr><td>冒险家</td><td>把谷口旗交到他手里。让他先划出撤退线，再问想把唯一的雪橇留在哪里</td></tr>
+<tr><td>军人</td><td>让送炭人把清点权交给他。问他愿不愿在漏了六人的名册上签字</td></tr>
+<tr><td>艺人</td><td>把报数演成一段节奏。让他替山脚和山上各约一个容易认出的回音</td></tr>
+<tr><td>匠人</td><td>递给他断齿和能拆的图。请他先说出分流会坏掉什么，再决定是否动手</td></tr>
+<tr><td>圣职者</td><td>请他主持无名碑前的片刻沉默。让他决定第一位被念出名字的人是谁</td></tr>
+</tbody></table></div>
+<p>这些邀请不消耗应变，不授予额外数值，任何玩家都能接。也可以用角色的出身、背景或玩家开场的回答来替换。若玩家说欠他一顿饭的是奥岑，请让奥岑把自己的饭票翻到背面，写下认错的话。</p>
+<h3>取材和改编范围</h3>
+<p>本团借用<a href="https://genshin.hoyoverse.com/m/en/news/detail/7398">雪山探索中的严寒与深赤之石</a>、<a href="https://wiki.biligame.com/ys/蒙德·地理">蒙德地理中的雪山地点</a>和<a href="https://wiki.biligame.com/ys/山中之物">山中之物的奇异冰块</a>。人物、旧案、机关、路径连线、试炼解法、三天行程与结局均为这份桌上剧本的原创安排。日常严寒改为少数明确的险段，匣与名武按<a href="#relics">装备与奇物图鉴</a>结算。风井没有原作任务对应的标准结局。</p></section>
+<section id="snow10"><div class="kicker">雪山长篇</div><h2>桌边纸条 · 逐张交给玩家</h2><div class="quicklinks"><a href="#snow2">备团与真相</a><a href="#snow3">第一幕</a><a href="#snow4">第二幕</a><a href="#snow5">第三幕</a><a href="#snow6">第四幕</a><a href="#snow7">第五幕</a><a href="#snow8">结局</a><a href="#snow9">场记</a><b aria-current="location">纸条</b></div><p><strong>主持人使用。</strong> 沿标题剪开。甲在开场交付，乙在索站过夜前，丙在洞内看见三盏灯后，丁在离开暖室前，戊在旧宫外廊，己在看清风向图后。没有拿到的纸条可以让在场的人口述。请勿一次发完整页。</p>
+<h3>甲 · 碗盖下的油纸</h3>
+<blockquote>山脚有几个人？</blockquote>
+<blockquote></blockquote>
+<blockquote>连睡着的都算。</blockquote>
+<blockquote></blockquote>
+<blockquote>别敲第三声。</blockquote>
+<h3>乙 · 在两块路牌之间</h3>
+<blockquote>左边。去眠龙谷。蓝布在动，底下有哨声。雪橇快挂不住了。</blockquote>
+<blockquote></blockquote>
+<blockquote>右边。去东湖。冰下能看到风管，冰里冻着一根整索。等日头照到湖心，这层冰就要碎了。</blockquote>
+<blockquote></blockquote>
+<blockquote>两条路都到星荧洞窟。谷和湖之间的旧巡道也还能走。</blockquote>
+<h3>丙 · 守灯人的炭笔画</h3>
+<blockquote>三座各容一灯，三盏都要归位。近门离湖最远，临水离湖最近，靠崖在两者之间。</blockquote>
+<blockquote></blockquote>
+<blockquote>叶灯很轻。鱼灯很窄。鸟灯有双翼，翼下两枚长针。</blockquote>
+<blockquote></blockquote>
+<blockquote>近门的缝容不下鸟翼。临水的灰里有两道和长针正好对齐的凹痕。</blockquote>
+<blockquote></blockquote>
+<blockquote>有人在靠崖的座上写着「让游鱼离水最远」。</blockquote>
+<h3>丁 · 用扳手压住的纸</h3>
+<blockquote>北，沿旧货桥往下，穿炭棚，过灶房。</blockquote>
+<blockquote></blockquote>
+<blockquote>西，走旧宫，在一排石柜之间出风。</blockquote>
+<blockquote></blockquote>
+<blockquote>上回试车，我只拉开了北边一点点。山脚说灶里的灰飞了满屋。</blockquote>
+<blockquote></blockquote>
+<blockquote>以后要是再问是谁干的，就说是我。别找修下索站的人。</blockquote>
+<blockquote></blockquote>
+<blockquote>奥岑</blockquote>
+<h3>戊 · 木板正面</h3>
+<blockquote>当值六人，实到五人。内室五人均已答到。</blockquote>
+<blockquote></blockquote>
+<blockquote>外岗莉瑟，离开值房，第三次叫名仍未闻应答。</blockquote>
+<blockquote></blockquote>
+<blockquote>抄录时请看清本页。木板钉在这里，请勿弃置。</blockquote>
+<h3>己 · 旧宫出口的风向图</h3>
+<blockquote>北到底，西锁死，风去货桥。</blockquote>
+<blockquote></blockquote>
+<blockquote>西到底，北锁死，风进石柜。</blockquote>
+<blockquote></blockquote>
+<blockquote>先把北轮拉到短线，再把西轮拉到长线。两轮各走半程，两端同时握住。中间的人听到两声答到，才可以落闸。</blockquote>
+<blockquote></blockquote>
+<blockquote>记住，离合盘只承得住这一次。回程请备人手。</blockquote></section>
+<section id="audit"><div class="kicker">设计复核</div><h1>设计复核 · v0.18 的选择与试跑依据</h1><div class="quicklinks"><a href="#audit1">装备试算</a><a href="#audit2">技能定价</a><a href="#audit5">周本</a><a href="#audit6">遭遇</a><a href="#audit12">静止靶</a></div><blockquote><a href="#rules">回到规则书</a>　｜　这是给组团者和规则作者的附录。首次游玩可以跳过。</blockquote>
 <blockquote>本附录记录条文审读、案例推演、期望值计算和固定策略模拟。没有组织真人试玩，也没有测量真实查表时间。模拟中的击倒比例只适用于该场景和行动策略。</blockquote>
 <p><strong>怎样读这些数字。</strong> 查现行数值请用<a href="#rules">规则正文</a>。第一节比较不同星级，后面的试算保留各次测试使用的角色、装备和场景。早期结论可能只适用于起始装备。</p></section>
 <section id="audit1"><div class="kicker">设计复核</div><h2>装备星级、摩拉与职业成长</h2><h3>一把武器和一套圣遗物能差多少</h3>
@@ -4533,6 +4974,15 @@ section{padding-top:20px}
 </tbody></table></div>
 <p>若同一场多次停在扩散链上，第二场先改用单目标风技。若每次轮末都要回翻正文，把速查第二页摊在桌上。若有人一直没有骰，先检查是否按人留骰，再试改色能力。若仍然卡住，记录原因再改下一条。不要同时调整生命、费用与暴击数值，否则很难知道是哪项有用。</p></section></main></div>
 <script>
+if(document.documentElement.classList.contains('snow-only')){
+ document.querySelectorAll('section:not(#snow1), #snow1 .quicklinks, nav a:not([href="#snow1"])').forEach(el=>el.remove());
+ document.title="龙脊雪山 · 第七碗汤｜玩家委托书";
+ const heading=document.createElement("strong");
+ heading.textContent="龙脊雪山 · 第七碗汤";
+ document.querySelector("header").prepend(heading);
+ document.getElementById("one").textContent="打印委托书";
+ document.querySelector("#snow1 .kicker").textContent="第七碗汤　｜　3～5 位玩家 · 3 级起 · 4～6 次";
+}
 const $=s=>document.querySelector(s), sections=[...document.querySelectorAll("section")], nav=[...document.querySelectorAll("nav a")];
 const shell=$(".shell");
 let selected=null,anchoredAt=0;

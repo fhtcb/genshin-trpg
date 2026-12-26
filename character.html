@@ -99,7 +99,7 @@ input:not([type=checkbox]),select,textarea{width:100%;display:block;margin-top:3
 @media(max-width:560px){.guide{padding:12px}.guide nav a{font-size:14px;padding:5px 8px}}
 </style></head>
 <body>
-<header><h1>角色工坊 <small>原神桌上剧团　/　v0.17</small></h1><a id="jump" href="#player">看角色卡与回合助手 ↓</a><a href="index.html#rules2" target="_blank" rel="noopener">建卡规则 ↗</a><a href="index.html#cards1" target="_blank" rel="noopener">战斗速查 ↗</a></header>
+<header><h1>角色工坊 <small>原神桌上剧团　/　v0.18</small></h1><a id="jump" href="#player">看角色卡与回合助手 ↓</a><a href="index.html#rules2" target="_blank" rel="noopener">建卡规则 ↗</a><a href="index.html#cards1" target="_blank" rel="noopener">战斗速查 ↗</a></header>
 <main>
 <form id="editor" autocomplete="off" onsubmit="return false">
 <div class="guide">
@@ -885,7 +885,7 @@ function refresh(){
   let p=put('p','');put('strong',label+'　',p);p.append(body);
   md+='- **'+label+'**　'+safe(body)+'\n'
  }
- const name=v('hero')||'未命名的旅人',stamp='原神桌上剧团　/　v0.17　·　'+element+'神之眼';
+ const name=v('hero')||'未命名的旅人',stamp='原神桌上剧团　/　v0.18　·　'+element+'神之眼';
  put('div',stamp).id='stamp';put('h2',name+' · '+c.name);
  md='# '+safe(name)+' · '+c.name+'\n\n'+stamp+'\n\n';
  line('出身',home[0]+' · '+home[1]);
