@@ -3,8 +3,65 @@
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>原神桌上剧团 · 跑团规则书 v0.25</title>
 <style>
-:root{--ink:#203537;--teal:#146254;--sep:#d8d8ca;--gold:#965d24;--bg:#fbfaf5;--pane:#153c39;--line:#ebede4;--hint:#586b60;color-scheme:light}
-*{box-sizing:border-box}html{scroll-padding-top:78px}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.88 "Microsoft YaHei UI","Noto Sans SC",sans-serif}a{color:var(--teal);text-decoration:underline;text-underline-offset:.22em;text-decoration-thickness:1px}a:hover{color:var(--gold)}
+/* 阅读版和角色工坊共用的版心、字体、导航与题图 */
+:root{--ink:#203537;--teal:#146254;--sep:#d8d8ca;--gold:#965d24;--bg:#fbfaf5;--pane:#153c39;--line:#ebede4;--hint:#586b60;--sans:"Microsoft YaHei UI","PingFang SC","Noto Sans SC",sans-serif;color-scheme:light}
+[hidden]{display:none!important}
+:root{--rule:#dddcd0;--soft:#67756e;--paper:#fffef9;--ochre:#ad7733;--serif:Georgia,"Noto Serif SC","Songti SC",SimSun,serif;--bound:1160px}
+:focus-visible{outline:3px solid #bd8734;outline-offset:3px}
+.page,.bar{width:min(var(--bound),92%);margin-inline:auto}
+header{position:sticky;z-index:5;top:0;background:#fffef9f7;border-bottom:1px solid var(--rule);backdrop-filter:blur(10px)}
+.bar,.brand,.tabs,.tabs a,#openSearch,.lineTitle{display:flex;align-items:center}
+.bar{justify-content:space-between;gap:20px;min-height:72px}
+header a{text-decoration:none}
+.brand{gap:10px;font:700 23px/1 var(--serif);letter-spacing:1px;color:var(--pane);white-space:nowrap}
+.brand svg{width:35px;color:var(--ochre)}
+.tabs{align-self:stretch;gap:clamp(16px,2.4vw,35px)}
+.tabs a{color:#435a55;font-size:15px;position:relative;height:100%;white-space:nowrap}
+.tabs a:is(:hover,[aria-current]){color:var(--teal);font-weight:bold}
+.tabs [aria-current]::after{content:'';position:absolute;inset:auto 0 -1px;height:3px;background:var(--teal);border-radius:2px}
+#openSearch{font:14px/1.6 var(--sans);padding:0 12px;height:38px;border:1px solid var(--sep);gap:9px;color:#56655f;background:#f7f6ef;min-width:178px;border-radius:9px}
+#openSearch:is(:hover,:focus-visible){border-color:var(--teal)}
+#openSearch svg,.query svg{width:21px;flex:none}
+#openSearch span{margin-left:auto;font-size:16px}
+kbd{margin-left:auto;font:14px/21px Georgia;width:21px;border-radius:4px;background:var(--paper);border:1px solid var(--rule)}
+.hero{isolation:isolate;border-radius:17px;position:relative;overflow:hidden;background:var(--pane);color:#fffdf2;display:flex;align-items:center;min-height:clamp(298px,26vw,320px)}
+.panorama,.hero:before,.hero:after{content:'';position:absolute;inset:0;width:100%;height:100%;z-index:-2}
+.hero:before{z-index:-1;background:linear-gradient(90deg,#072e34a8,transparent 64%)}
+.hero:after{inset:10px;width:auto;height:auto;border:1px solid #edce895e;border-radius:10px;z-index:-1}
+.edition{color:#ffe3a7;letter-spacing:.13em;font-size:13px}
+.edition:before{content:'✦';font-size:16px;margin-right:9px}
+.lineTitle{margin:34px 0 17px;color:var(--pane);font-size:24px;gap:13px}
+.lineTitle:before{content:'';display:block;box-sizing:border-box;flex:none;width:10px;height:10px;transform:rotate(45deg);background:var(--ochre);box-shadow:inset 0 0 0 2px var(--bg);border:1px solid var(--ochre);margin-left:3px}
+footer{font-size:13px;color:var(--soft);text-align:center;margin:44px auto 0;padding:20px 0 24px;border-top:1px solid var(--rule)}
+@media(max-width:1100px){
+ #openSearch{min-width:auto}
+ .tabs{gap:17px}
+}
+@media(max-width:940px){
+ .brand{font-size:20px}
+ .bar{flex-wrap:wrap;gap:0;padding-top:10px}
+ .tabs{order:3;width:100%;height:44px;gap:0;justify-content:space-between}
+ .tabs a{font-size:14px}
+ .hero:before{background:linear-gradient(90deg,#0c3034e8,60%,#0c303412)}
+}
+@media(max-width:740px){
+ .hero:before{background:linear-gradient(90deg,#062b32ec 0%,#103337b8 48%,#16333a24 100%)}
+ .edition{font-size:11px;letter-spacing:.09em}
+ .lineTitle{margin:23px 0 12px;font-size:21px}
+ #openSearch{font-size:13px;height:34px;gap:5px;padding:0 10px}
+ #openSearch kbd{display:none}
+ #lookup{padding:14px}
+ footer{margin-top:26px;font-size:12px}
+}
+@media(max-width:480px){
+ .brand{font-size:18px;gap:6px}
+ .brand svg{width:28px}
+ .tabs a{font-size:clamp(11px,3.5vw,14px)}
+ .hero:after{inset:7px}
+ .hero:before{background:linear-gradient(90deg,#062b32ef 0%,#123539b3 67%,#16333a3d 100%)}
+}
+
+*{box-sizing:border-box}html{scroll-padding-top:78px}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.88 var(--sans)}a{color:var(--teal);text-decoration:underline;text-underline-offset:.22em;text-decoration-thickness:1px}a:hover{color:var(--gold)}
 button,input{font:inherit;font-size:14px;height:38px;border-radius:6px;border:1px solid var(--sep);color:var(--ink);background:var(--bg);padding:0 12px;min-width:0}button{cursor:pointer;white-space:nowrap}button:hover{color:var(--teal);background:var(--line)}
 main{max-width:995px;margin:auto;padding:0 clamp(16px,4.6vw,70px) 22vh}
 section{border-bottom:1px solid var(--sep);padding:38px 0 34px}section:is(:target,.located) .kicker{color:var(--teal)}
@@ -179,32 +236,10 @@ section[id^=snow] blockquote+p{margin-top:16px}
 @media(max-width:680px){.snow-link span{display:block;margin:2px 0 0}.snow-link{padding:10px 12px}}
 @media print{.snow-link{display:none}#snow1{break-before:page}#snow10 blockquote{padding:3pt 7pt}#snow10 h3{margin-top:8pt;padding-top:6pt}}
 /* 入口和分册目录 */
-[hidden]{display:none!important}
-:root{--rule:#dddcd0;--soft:#67756e;--paper:#fffef9;--ochre:#ad7733;--serif:Georgia,"Noto Serif SC","Songti SC",SimSun,serif;--bound:1160px}
-:focus-visible{outline:3px solid #bd8734;outline-offset:3px}
-.page,.bar{width:min(var(--bound),92%);margin-inline:auto}
-header{position:sticky;z-index:5;top:0;background:#fffef9f7;border-bottom:1px solid var(--rule);backdrop-filter:blur(10px)}
-.bar,.brand,.tabs,.tabs a,#openSearch,.rowTitle,.readHead,.query,.actions,.actions a,.tool,.fast a,.lineTitle{display:flex;align-items:center}
-.bar{justify-content:space-between;gap:20px;min-height:72px}
-:is(header,.path,.shelf,#paging,#nearby,.actions,.grid,#lookup) a{text-decoration:none}
-.brand{gap:10px;font:700 23px/1 var(--serif);letter-spacing:1px;color:var(--pane);white-space:nowrap}
-.brand svg{width:35px;color:var(--ochre)}
-.tabs{align-self:stretch;gap:clamp(16px,2.4vw,35px)}
-.tabs a{color:#435a55;font-size:15px;position:relative;height:100%;white-space:nowrap}
-.tabs a:is(:hover,[aria-current]){color:var(--teal);font-weight:bold}
-.tabs [aria-current]::after{content:'';position:absolute;inset:auto 0 -1px;height:3px;background:var(--teal);border-radius:2px}
-#openSearch{gap:9px;color:#56655f;background:#f7f6ef;min-width:178px;border-radius:9px}
-#openSearch:is(:hover,:focus-visible){border-color:var(--teal)}
-#openSearch svg,.query svg{width:21px;flex:none}
-kbd{margin-left:auto;font:14px/21px Georgia;width:21px;border-radius:4px;background:var(--paper);border:1px solid var(--rule)}
+.rowTitle,.readHead,.query,.actions,.actions a,.tool,.fast a{display:flex;align-items:center}
+:is(.path,.shelf,#paging,#nearby,.actions,.grid,#lookup) a{text-decoration:none}
 #home{padding-top:26px}
-.hero{isolation:isolate;border-radius:17px;position:relative;overflow:hidden;background:var(--pane);color:#fffdf2;display:flex;align-items:center;min-height:clamp(298px,26vw,320px)}
-.panorama,.hero:before,.hero:after{content:'';position:absolute;inset:0;width:100%;height:100%;z-index:-2}
-.hero:before{z-index:-1;background:linear-gradient(90deg,#072e34a8,transparent 64%)}
-.hero:after{inset:10px;width:auto;height:auto;border:1px solid #edce895e;border-radius:10px;z-index:-1}
 .welcome{padding:38px clamp(26px,4.4vw,62px)}
-.edition{color:#ffe3a7;letter-spacing:.13em;font-size:13px}
-.edition:before{content:'✦';font-size:16px;margin-right:9px}
 .welcome h1{font-size:clamp(36px,4.15vw,52px);letter-spacing:.04em;margin:10px 0 4px;line-height:1.35;text-shadow:0 2px 10px #132f38}
 .welcome p span{display:inline-block}
 .welcome p{margin:0 0 25px;font-size:16px;line-height:1.8;color:#f3f4e8}
@@ -215,8 +250,6 @@ kbd{margin-left:auto;font:14px/21px Georgia;width:21px;border-radius:4px;backgro
 .actions a:hover{background:#fff2cc;color:var(--pane)}
 .rowTitle,.readHead{gap:12px;justify-content:space-between}
 .rowTitle>a{font-size:14px;text-decoration:none;margin-top:18px}
-.lineTitle{margin:34px 0 17px;color:var(--pane);font-size:24px;gap:13px}
-.lineTitle:before{content:'';display:block;width:10px;height:10px;transform:rotate(45deg);background:var(--ochre);box-shadow:inset 0 0 0 2px var(--bg);border:1px solid var(--ochre);margin-left:3px}
 .grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
 .tool,.volume,.fast a,.entries a,#results a,#paging a{color:var(--ink);border:1px solid var(--rule);border-radius:11px;background:var(--paper);line-height:1.55}
 .tool,.volume{padding:22px;box-shadow:0 3px 8px #2e3c3005}
@@ -232,7 +265,6 @@ kbd{margin-left:auto;font:14px/21px Georgia;width:21px;border-radius:4px;backgro
 .fast{row-gap:10px}
 .fast a{padding:12px 19px;border-radius:8px;font-size:15px;justify-content:space-between}
 .fast span,.entries a:after{color:#8c713d;font:22px/1 Georgia}
-footer{font-size:13px;color:var(--soft);text-align:center;margin:44px auto 0;padding:20px 0 24px;border-top:1px solid var(--rule)}
 #library,.shelf{padding-top:32px}
 #library h1,.shelf h1{margin:0 0 6px;color:var(--pane);font-size:34px}
 .lead{font-size:15px;color:#53635d;margin:6px 0 14px}
@@ -296,16 +328,9 @@ footer{font-size:13px;color:var(--soft);text-align:center;margin:44px auto 0;pad
  .tool svg{width:25px}
  .tool small{font-size:13px}
  .grid{gap:10px}
- #openSearch{min-width:auto}
- .tabs{gap:17px}
  .spread{grid-template-columns:205px minmax(0,1fr);gap:22px}
 }
 @media(max-width:940px){
- .brand{font-size:20px}
- .bar{flex-wrap:wrap;gap:0;padding-top:10px}
- .tabs{order:3;width:100%;height:44px;gap:0;justify-content:space-between}
- .tabs a{font-size:14px}
- .hero:before{background:linear-gradient(90deg,#0c3034e8,60%,#0c303412)}
  .spread{display:block}
  #nearby{display:none}
  .tool{align-items:flex-start}
@@ -325,14 +350,11 @@ footer{font-size:13px;color:var(--soft);text-align:center;margin:44px auto 0;pad
  .tool small{margin-top:0}
  .welcome{padding:32px 23px}
  .hero{min-height:260px}
- .hero:before{background:linear-gradient(90deg,#062b32ec 0%,#103337b8 48%,#16333a24 100%)}
  .welcome h1{font-size:clamp(23px,7.25vw,36px);margin:12px 0 8px}
  .welcome p{max-width:18em;font-size:14px;margin-bottom:22px;text-shadow:0 1px 4px var(--pane)}
- .edition{font-size:11px;letter-spacing:.09em}
  .actions{gap:9px}
  .actions a{padding:0 13px;height:42px;font-size:14px;gap:9px}
  #home{padding-top:16px}
- .lineTitle{margin:23px 0 12px;font-size:21px}
  .rowTitle>a{margin-top:10px}
  .readHead{padding:12px 0}
  .path{gap:7px;font-size:13px}
@@ -342,19 +364,11 @@ footer{font-size:13px;color:var(--soft);text-align:center;margin:44px auto 0;pad
  .entries{gap:8px;margin-top:16px}
  .entries a{padding:13px;font-size:15px}
  #paging a{padding:10px;flex:1;font-size:13px}
- #openSearch{font-size:13px;height:34px;gap:5px;padding:0 10px}
- #openSearch kbd{display:none}
  #lookup{padding:14px}
- footer{margin-top:26px;font-size:12px}
 }
 @media(max-width:480px){
- .brand{font-size:18px;gap:6px}
- .brand svg{width:28px}
- .tabs a{font-size:clamp(11px,3.5vw,14px)}
- .hero:after{inset:7px}
  .welcome{padding:27px 19px}
  .welcome p{font-size:13px;max-width:16em}
- .hero:before{background:linear-gradient(90deg,#062b32ef 0%,#123539b3 67%,#16333a3d 100%)}
  .actions a{font-size:13px;padding:0 11px}
  .path{gap:5px}
 }
@@ -373,10 +387,7 @@ footer{font-size:13px;color:var(--soft);text-align:center;margin:44px auto 0;pad
       <header>
         <div class="bar">
           <a class="brand" href="#home"><svg aria-hidden="true" viewBox="0 0 36 36" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-linecap="round" stroke-width="1.8"><path d="M18 1 33 10 33 26 18 35 3 26 3 10Z M3 10 18 30 33 10 3 10 M18 1 9 18 18 30 27 18 18 1Z"/><path fill="currentColor" stroke="none" d="M18 12 19.5 16.5 23 18 19.5 19.5 18 24 16.5 19.5 13 18 16.5 16.5Z"/></svg>原神桌上剧团</a>
-          <nav class="tabs" aria-label="主要导航">
-            <a href="#home">首页</a><a href="#library">规则目录</a><a href="#shelf-cards">玩家速查</a>
-            <a href="#shelf-gm">主持人手册</a><a href="#stories">冒险剧本</a>
-          </nav>
+          <nav class="tabs" aria-label="主要导航"><a href="#home">首页</a><a href="#library">规则目录</a><a href="#shelf-cards">玩家速查</a><a href="#shelf-gm">主持人手册</a><a href="#stories">冒险剧本</a></nav>
           <button id="openSearch" aria-haspopup="dialog"><svg aria-hidden="true" viewBox="0 0 36 36" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-linecap="round" stroke-width="1.8"><circle cx="15.5" cy="15.5" r="10.5"/><path d="m23 23 8 8" stroke-width="3"/></svg>搜索全书<kbd>/</kbd></button>
         </div>
         <div id="finder" hidden>
@@ -1454,9 +1465,9 @@ footer{font-size:13px;color:var(--soft);text-align:center;margin:44px auto 0;pad
 <p><strong>9 级常规技、10 级强技的临场选择。</strong> 学全该类三项天赋后，每次施放可重新选一项或不用。常规技在宣告时选，强技在结算后选。远引和腾挪不能用于同一次常规技，接力和余辉也不能在一次强技中同时使用。若腾挪的额外移动已经花掉，可选用护身。两式常规技的长按仍要付体力。角色卡多列两项备选，只在施放对应类别的那一招时生效。</p>
 <p><strong>曲舟的成长。</strong> 他在开闸时学会看机关，结章升 2 级，生命从 11 到 12，第四项熟练选调查。他学会第四招「渡灯引」，准备上限仍是 3。出发前把通用常规技换成渡灯引。到第 3 个里程碑，他学会第五招「回潮」，现在能准备 4 招。他选远引，站在值房也能隔着闸桥对可见的绞盘台放常规技。他也拜师学做破浪领渡人，过险滩前可以在「飞索」和「同舟」中挑一招。第 5 个里程碑后体力 4，够付一次冲刺、一次远引和一次闪避。第 7 个里程碑学会并准备「潮间急诊」，选接力，用潮间急诊救起船员后可让刚清醒的同伴回 2 体力。第 9 个里程碑后生命 14、体力 4，远引免体力。他学会了「借潮」，渡河前先放浮木找出回流点。第 11 个里程碑补上求生，学通用强技，第 13 个里程碑生命 15、体力 5。第 15 个里程碑学了满舱灯，可在隔岸时选远引，贴身遇险时改选腾挪。他用「并舟破浪」替换「同舟」，现在能带两名队友同行，并在渡口留下了一本归途路书。到第 17 个里程碑，生命 16，强技后也能临场选择余辉救治清醒同伴。精准弓和渡口巡卫仍是 15+、+2、0。</p>
 <h3>6. 开着角色工坊跑团</h3>
-<p>在<a href="character.html">角色工坊</a>第 03 栏选择累计里程碑，工坊会算出等级、生命与体力上限，解锁对应选项，并在技能册里显示最高环阶。角色卡把常驻被动列在战斗记录前，回合助手也显示生效的两行。主职业下方可预览七条师承，3 级起所选子职才会写入卡片。第四和第五项熟练先给出不重复的建议值，可改为符合故事的技能。改等级时会重开回合记录，请在安全处操作。出发前导出角色卡，页面刷新后不保留输入。</p>
-<p>第 04 栏的「技能册」显示已学和已准备的数量。可以搜角色参考、招式、编号、效果和技法，按学习范围、总骰数、类别和用途筛选。选择「当前等级可学」会隐藏未开放的招式。想先试算手写技能，展开「自创技能 · 按点数查学习等级」。选一招后点「学会」，有准备空位时会自动勾上。已学名额满时，可在建卡或结章重练时点「替换」换掉正在编辑的同类招式。准备已满时先把一招收起，再准备另一招。点「编辑」会把这招放进下方对应类别的编辑区。那里可以载入示范、改名、改配方，改动直接写回选中的招式。想保留旧招就先学新招，再编辑。调整里程碑不会删除已写好的配方。超环草稿不参与施放。请在打印或导出前调整等级、改写或移除草稿，并处理名额超限和元素冲突。</p>
-<p><strong>跨场次保留技能册。</strong> 在第 04 栏点「保存或读入技能册」，把已学招式和勾选状态保存为 JSON 文件。下次选好同一神之眼，设好里程碑，再读入这个文件。只替换技能册，其他资料仍要另存角色卡。工坊允许随时编辑，换招时机和每次短休的名额由桌上核对。</p>
+<p>在<a href="character.html">角色工坊</a>的导航条点「升级」，选择累计里程碑，工坊会算出等级、生命与体力上限，解锁对应选项，并在技能册里显示最高环阶。角色卡把常驻被动列在战斗记录前，回合助手也显示生效的两行。主职业下方可预览七条师承，3 级起所选子职才会写入卡片。第四和第五项熟练先给出不重复的建议值，可改为符合故事的技能。改等级时会重开回合记录，请在安全处操作。出发前导出角色卡，页面刷新后不保留输入。</p>
+<p>点「技能」可进入技能册，查看已学和已准备的数量。可以搜角色参考、招式、编号、效果和技法，按学习范围、总骰数、类别和用途筛选。选择「当前等级可学」会隐藏未开放的招式。想先试算手写技能，展开「自创技能 · 按点数查学习等级」。选一招后点「学会」，有准备空位时会自动勾上。已学名额满时，可在建卡或结章重练时点「替换」换掉正在编辑的同类招式。准备已满时先把一招收起，再准备另一招。点「编辑」会把这招放进下方对应类别的编辑区。那里可以载入示范、改名、改配方，改动直接写回选中的招式。想保留旧招就先学新招，再编辑。调整里程碑不会删除已写好的配方。超环草稿不参与施放。请在打印或导出前调整等级、改写或移除草稿，并处理名额超限和元素冲突。</p>
+<p><strong>跨场次保留技能册。</strong> 在「技能」中点「保存或读入技能册」，把已学招式和勾选状态保存为 JSON 文件。下次选好同一神之眼，设好里程碑，再读入这个文件。只替换技能册，其他资料仍要另存角色卡。工坊允许随时编辑，换招时机和每次短休的名额由桌上核对。</p>
 <p>展开“回合助手”记这一轮的行动。选“普通移动”或“冲刺”后，游、爬、滑翔每花 1 点另点一次“地形等 −1”。没有身体支出的动作统一按“一般动作”。单式常规技与点按不发动天赋时也归这一项。长按可点“长按”或“长按加天赋”，会自动扣掉相应体力。完整结算一轮才点“轮末结算”，延后或仅自己的回合结束都不点。可在「现在的余骰够用哪一招？」填余骰总数、本色与万能的合计、给后手的留骰数。助手逐招试算原价。选中已准备的招式和模式，可在「升环试算」对照各环的费用、效果和余骰，桌上照常取走实骰。行动时机、地形、目标和敌人仍由全桌判断。</p></section>
 <section id="rules10" data-book="rules"><div class="kicker">规则正文</div><h2>09　实战推演 · 涨潮前开闸</h2><p><strong>局面</strong>　渡船被急流推向闸齿。第三轮结束前把绞盘转满三格，或击毁失控的守闸机。每轮最多转一格。救船成功立即收场。更完整的谈判、地图、敌人行动和失败后续见<a href="#start">开团剧本</a>。</p>
 <p><strong>登场</strong>　采用预设中的曲舟（水，速度 6）、梁砚（岩，5）、朱弦（火，3）、照铃（雷，2）。四人都准备了引星、通用常规技和包扎，穿两件套。曲舟对巡检做说服检定，骰面 11 + 魅力 2 + 熟练 2 = 15，借到钥匙，战斗前交给梁砚。</p>
@@ -2864,7 +2875,7 @@ footer{font-size:13px;color:var(--soft);text-align:center;margin:44px auto 0;pad
 </tbody></table></div>
 <p><strong>这五行是五种独立配方。</strong> 可以直接学第三行，无需先学前两行。想换主式、改技法或让它用上强技天赋，就学新配方，或结章时重练。若只想把手上这招打得更重，直接升环。</p>
 <p><strong>想一招两用？</strong> 水17「两岸潮歌」是 C22 ／ C12 X57，点按 2 点、长按 4 点。两式固定二环，3 级就能学，合占一个名额。1 级想先练点按，可以单独学 C22，日后再学或重练成两式。</p>
-<p><strong>手写新技法时</strong>，先按<a href="#arts9">第 9 节</a>的对照表和主持人商量点数。可在<a href="character.html">角色工坊</a>第 04 栏展开「自创技能 · 按点数查学习等级」，只填类别和点数就能查出环阶、最低等级和骰费。两式分别填。试算不会改动已学招式。</p>
+<p><strong>手写新技法时</strong>，先按<a href="#arts9">第 9 节</a>的对照表和主持人商量点数。可在<a href="character.html">角色工坊</a>的「技能」中展开「自创技能 · 按点数查学习等级」，只填类别和点数就能查出环阶、最低等级和骰费。两式分别填。试算不会改动已学招式。</p>
 <h3 id="upcast-examples">升环与配方</h3>
 <p><strong>先学一招，按需出力。</strong> 挑一招已经准备的技能，选模式，再从卡面本环到已开最高环中选一个施放环阶。每升一环加付 1 枚本色，万能可以替代。任意骰、体力和生命代价不变。照常留骰，整笔一起付。只占原来的动作和名额，下一次仍能按原价使用。</p>
 <p><strong>只学水06「断桥雨帘」就能这样用。</strong> 这是一环常规技 C01 X57。下表按起始武器、精通 0、无暴击和常抗计算。雨帘仍只挡 1、回 1。只有主目标的那一下水伤提高。</p>
@@ -3149,7 +3160,7 @@ footer{font-size:13px;color:var(--soft);text-align:center;margin:44px auto 0;pad
 <p>队伍里两人已经用零骰动作救人、操作机关，修灯师和同区的火系同伴还没出手。池里有雷、雷、万能、岩、火、火、水、风。修灯师付雷、雷、万能、岩打出 4 雷，经同伴同意用 X15 把风改成万能。火系同伴正好能付火、火、万能、水打强技。若先前有一人改用普攻花掉风骰，接灯把水骰改成万能后也只剩三枚，就改用常规技。</p>
 <p><strong>教令院生论派采样员 · 希望洪水后第一批种子有人照看。</strong> 草神之眼，背景 J22，主职业冒险家。常规技「护圃人」用点按把敌人脚边的旧核移到相邻的另一群敌人之间，长按先打 2 草再放一枚己方核。若另有水附着触发绽放，按两枚依次放置。强技「林间值夜」抵达另一处时先救人，再留芽灯。若同伴已经放好追击牌，可舍弃芽灯，或换带「回生花房」，让治疗领域与同伴的追击各自生效。</p>
 <p><strong>把来历带进动作。</strong> 天狗可以把 X06 演成收翼俯冲，普通人可以从货架蹬下。两人同价、同射程，都要有下行路。天狗另有的「振翼」仍得用应变支付，不会免费多走第三段。</p></section>
-<section id="arts7" data-book="arts"><div class="kicker">元素技能</div><h2>7　七种神之眼的 35 张示范卡</h2><div class="quicklinks"><a href="#arts12">七系技能库</a><a href="#upcast-examples">升环算例</a><a href="#rank-craft">自创判环</a><a href="#arts2">主式</a><a href="#arts3">技法</a><a href="#arts5">结算</a></div><p>前十四张按元素成对，接着七张是两式常规技，再给十四张可选招式。末七张专门展示更省骰或更费骰的配方。配方里的斜线左边为点按，右边为长按，骰费也按此顺序。<strong>在<a href="character.html">角色工坊</a>选好神之眼，第 04 栏就能学习符合等级的同色示范。也可在编辑区切到「自创」，载入示范并改写当前招式。</strong> 同一角色能带不同风格的常规技和强技。 <a href="#arts12">七系技能库</a>另有每系 35 招。</p>
+<section id="arts7" data-book="arts"><div class="kicker">元素技能</div><h2>7　七种神之眼的 35 张示范卡</h2><div class="quicklinks"><a href="#arts12">七系技能库</a><a href="#upcast-examples">升环算例</a><a href="#rank-craft">自创判环</a><a href="#arts2">主式</a><a href="#arts3">技法</a><a href="#arts5">结算</a></div><p>前十四张按元素成对，接着七张是两式常规技，再给十四张可选招式。末七张专门展示更省骰或更费骰的配方。配方里的斜线左边为点按，右边为长按，骰费也按此顺序。<strong>在<a href="character.html">角色工坊</a>选好神之眼，就能在「技能」中学习符合等级的同色示范。也可在编辑区切到「自创」，载入示范并改写当前招式。</strong> 同一角色能带不同风格的常规技和强技。 <a href="#arts12">七系技能库</a>另有每系 35 招。</p>
 <div class="scroll"><table><thead>
 <tr><th>元素</th><th>栏位</th><th>招式</th><th>配方</th><th>施放费用</th><th>角色怎样用</th></tr>
 </thead><tbody>
@@ -3244,7 +3255,7 @@ footer{font-size:13px;color:var(--soft);text-align:center;margin:44px auto 0;pad
 </ul>
 <p><a href="#rules">回到规则总纲</a>　·　<a href="#audit2">查技能复核</a>　·　<a href="character.html">写进角色卡</a></p></section>
 <section id="arts11" data-book="arts"><div class="kicker">元素技能</div><h2>11　从七个开场各做一对招式</h2><div class="quicklinks"><a href="#heritage8">七个开场</a><a href="#arts1">预算</a><a href="#arts2">主式</a><a href="#arts3">即时技法</a><a href="#art-reactions">反应技法</a><a href="#arts5">留场规则</a></div><blockquote><a href="character.html">打开角色工坊</a>　·　<a href="#heritage8">七个开场</a>　·　<a href="#art-reactions">反应技法</a>　·　<a href="#arts5">留场规则</a></blockquote>
-<p>想先看看一个角色实际上怎样出手，就在工坊第 04 栏展开「按打法配一对招式」。先看对手和队友的位置，再想用哪个动作改变它。<strong>每行的基础配方都能给任意神之眼、职业和武器。</strong> 角色的出身提供动作的来由。表里的招式可以拆开拿，也可以把故事换成另一座城市的记忆。</p>
+<p>想先看看一个角色实际上怎样出手，就在工坊的「技能」中展开「按打法配一对招式」。先看对手和队友的位置，再想用哪个动作改变它。<strong>每行的基础配方都能给任意神之眼、职业和武器。</strong> 角色的出身提供动作的来由。表里的招式可以拆开拿，也可以把故事换成另一座城市的记忆。</p>
 <h3>先选队伍里缺的那一步</h3>
 <p>先在工坊选打法，或点元素预览按钮。预览只展示招式，不会改动人物卡。斜线前为点按，后为长按。没有斜线就是单式常规技。在工坊里可以单独采用常规技或强技。采用后会替换当前正在编辑的同类招式，准备状态照旧。若想保留旧招，先在技能册学一招再编辑。手动编辑该招、改选编辑对象或换元素之前，可撤销最近一次替换。换成长地、背景或主职业不会重写已选技能。第一招强技可从技能册的「学会」加入，再用打法替换。</p>
 <div class="scroll"><table><thead>
@@ -3310,7 +3321,7 @@ footer{font-size:13px;color:var(--soft);text-align:center;margin:44px auto 0;pad
 <tr><td>26～30</td><td>强技</td><td>本色 3 ＋ 任意 1</td><td>分一半四人骰池给这招时，先问队友怎么接</td><td>四环 · 7 级</td></tr>
 <tr><td>31～35</td><td>强技</td><td>本色 4 ＋ 任意 1</td><td>需要队伍留色，三人队尤其要商量谁省骰</td><td>五环 · 9 级</td></tr>
 </tbody></table></div>
-<p><strong>只查一招。</strong> 在阅读版选元素，点配方编号看完整规则，点「工坊试配」预览该招。也可以在<a href="character.html">角色工坊</a>第 04 栏按学习等级、骰数、类别、招名、角色参考或效果找招。点「学会」用空名额，点「替换」改选中的同类招式。不要在战斗中看完骰子才换招。</p>
+<p><strong>只查一招。</strong> 在阅读版选元素，点配方编号看完整规则，点「工坊试配」预览该招。也可以在<a href="character.html">角色工坊</a>的「技能」中按学习等级、骰数、类别、招名、角色参考或效果找招。点「学会」用空名额，点「替换」改选中的同类招式。不要在战斗中看完骰子才换招。</p>
 <p><strong>读表。</strong> 同系编号只用于查找。每次施放花一个动作，万能逐枚抵本色。攻击默认同区或相邻区可见，双目标须在同一区，按名单顺序结算。表内骰费为原价。升环见<a href="#arts1">第 1 节</a>。表内写主式原值，不含武器、增幅和暴击。两式按点按／长按读。盾取高，复起、射程和到期看配方原文。每人一张留场，全队一张追击。场外可以按<a href="#rules2">第 01 章</a>把招式演成生活小技巧，不能因此免费获得战斗效果。</p>
 <h3>从一招改出自己的流派</h3>
 <ul>
@@ -4040,7 +4051,7 @@ footer{font-size:13px;color:var(--soft);text-align:center;margin:44px auto 0;pad
 <tr><td>梁砚</td><td>已攒 5000，订捕风瓶 4000，另买绳钩 200。回营取货后才结清订款</td><td>余 800。若以后回售捕风瓶，收回 2000，归还借来的同款则不收钱</td></tr>
 <tr><td>迟霜</td><td>钱袋有 8000。西风长枪可以凭引荐订购，「渔获」只能估值</td><td>选择夜钓委托拿「渔获」，交付后钱袋仍是 8000，不能再领同一份现金</td></tr>
 </tbody></table></div>
-<p><strong>开工坊。</strong> <a href="character.html">角色工坊</a>第 04 栏按当前装备列价。预览和换装不会扣款。收货时只选本次要买、升品或回售的行，核对后记账。账本不替你判断产权、保管背包或推进剧情，卖掉的物品要从装备栏换下。导出前确认余额，刷新页面会清空输入。</p></section>
+<p><strong>开工坊。</strong> <a href="character.html">角色工坊</a>的「钱袋」按当前装备列价。预览和换装不会扣款。收货时只选本次要买、升品或回售的行，核对后记账。账本不替你判断产权、保管背包或推进剧情，卖掉的物品要从装备栏换下。导出前确认余额，刷新页面会清空输入。</p></section>
 <section id="cards" data-book="cards"><div class="kicker">玩家速查</div><h1>桌边速查与七名预设角色</h1><div class="quicklinks"><a href="#cards1">回合</a><a href="#cards2">反应</a><a href="#equipment">换装</a><a href="#cards3">升级</a><a href="#cards4">预设</a><a href="#cards5">空白卡</a><a href="#book-sheet">技能册</a><a href="#cards6">场记</a></div><blockquote>玩家用页　｜　<a href="#rules">规则书 v0.25</a>　｜　第一次开团先选一位角色，记住自己能用的几行反应即可。</blockquote></section>
 <section id="cards1" data-book="cards"><div class="kicker">玩家速查</div><h2>速查一　轮到我了</h2><div class="quicklinks"><a href="#upcast">升环施放</a><a href="#turn">动作费用</a><a href="#dodge">闪避</a><a href="#attack">伤害结算</a><a href="#cards2">元素反应</a></div><p><strong>场外检定</strong>　掷 1d20，加一项属性加值。若有适用的熟练，再加 2。结果达到难度就成功（简单 10、一般 15、困难 20）。有优势掷两枚取高，有劣势取低，两者相抵。没风险直接做。</p>
 <h3>轮初 · 掷骰和排顺序</h3>
@@ -6439,6 +6450,7 @@ function goToChapter(id,keepHits=false){
     const book=current?.dataset.book||shelf?.id.slice(6)
     const active=page.id==="home"?"home":id==="stories"||["start","snow"].includes(book)?"stories":
       ["cards","gm"].includes(book)?"shelf-"+book:"library"
+    if(id==="search")openSearch()
     for(const a of document.querySelectorAll(".tabs a")){
       if(a.hash==="#"+active)a.setAttribute("aria-current","page")
       else a.removeAttribute("aria-current")
