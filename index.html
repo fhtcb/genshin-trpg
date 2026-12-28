@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="zh-CN"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>原神桌上剧团 · 跑团规则书 v0.18</title>
+<title>原神桌上剧团 · 跑团规则书 v0.19</title>
 <style>
 :root{--ink:#203537;--teal:#146254;--sep:#d8d8ca;--gold:#965d24;--bg:#fbfaf5;--pane:#153c39;--line:#ebede4;--hint:#586b60;color-scheme:light}
 *{box-sizing:border-box}html{scroll-padding-top:78px}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.88 "Microsoft YaHei UI","Noto Sans SC",sans-serif}a{color:var(--teal);text-decoration:underline;text-underline-offset:.22em;text-decoration-thickness:1px}a:hover{color:var(--gold)}
@@ -44,6 +44,13 @@ blockquote{margin:14px 0;padding:13px 18px;border-left:3px solid #bc8d52;color:v
 #heritage4 table:has(th:nth-child(7)) :is(td,th):nth-child(4){width:19%}
 #heritage4 table:has(th:nth-child(7)) :is(td,th):nth-child(5){width:28%}
 #heritage4 table:has(th:nth-child(7)) :is(td,th):last-child{width:21%}
+#heritage9 td:first-child{width:20%}#heritage9 td:nth-child(2){width:39%}
+#arts11 table:has(th:nth-child(6)){min-width:705px}
+#arts11 table:has(th:nth-child(6)):not(:has(th:nth-child(7))) :is(td,th):nth-child(2n+4){min-width:8.6em}
+#arts11 :is(td,th):first-child{min-width:7em}
+#arts11 .tryPair{display:block;font-size:12px;margin-top:4px}
+@media print{.tryPair{display:none!important}}
+@media screen{tr:is([id^="home-"],[id^="art-"]):target td{background:#fff1c9;box-shadow:inset 0 2px #ab7435}#heritage9 table{min-width:460px}}
 #heritage8 table{min-width:780px}#heritage8 td:nth-child(5){width:29%}
 }
 @media screen{
@@ -147,7 +154,7 @@ section[id^=snow] blockquote+p{margin-top:16px}
 </style>
 <script>if(new URLSearchParams(location.search).get("play")==="snow")document.documentElement.classList.add("snow-only")</script></head>
 <body>
-<aside id="drawer"><div class="logo"><span>✧</span> 原神桌上剧团</div><div class="small">跑团规则书　/　v0.18</div><a class="atelier" href="character.html">打开角色工坊 ↗</a><a class="atelier" href="encounter.html">打开遭遇工坊 ↗</a><a class="atelier" href="weekly.html">打开周本场记 ↗</a><nav><div class="navgroup"><p>规则正文</p>
+<aside id="drawer"><div class="logo"><span>✧</span> 原神桌上剧团</div><div class="small">跑团规则书　/　v0.19</div><a class="atelier" href="character.html">打开角色工坊 ↗</a><a class="atelier" href="encounter.html">打开遭遇工坊 ↗</a><a class="atelier" href="weekly.html">打开周本场记 ↗</a><nav><div class="navgroup"><p>规则正文</p>
 <a href="#rules">从这里开始</a>
 <a href="#rules1">00　第一次开团</a>
 <a href="#rules2">01　从愿望开始建卡</a>
@@ -170,6 +177,7 @@ section[id^=snow] blockquote+p{margin-top:16px}
 <a href="#heritage6">6　三张人物小传</a>
 <a href="#heritage7">7　预设角色如何接入</a>
 <a href="#heritage8">8　七个可以直接开场的身份</a>
+<a href="#heritage9">9　故乡带得走的本事</a>
 </div>
 <div class="navgroup"><p>主职业与成长</p>
 <a href="#classes">五种主职业</a>
@@ -217,6 +225,7 @@ section[id^=snow] blockquote+p{margin-top:16px}
 <a href="#arts8">8　用旧招校准</a>
 <a href="#arts9">9　主持人怎样审核一张新卡</a>
 <a href="#arts10">10　原作参照与桌面取舍</a>
+<a href="#arts11">11　从七个开场各做一对招式</a>
 </div>
 <div class="navgroup"><p>装备与奇物</p>
 <a href="#relics">战利品目录</a>
@@ -319,7 +328,7 @@ section[id^=snow] blockquote+p{margin-top:16px}
 </div></nav></aside>
 <div class="shell">
 <header><button id="menu" aria-expanded="false" aria-controls="drawer">目录</button><input id="search" type="search" autocomplete="off" aria-label="搜索整本规则书" placeholder="搜索名称、编号或规则"><div id="finder" hidden><span id="position" aria-live="polite"></span><button id="prevHit" title="上一处（Shift + Enter）" aria-label="上一处匹配">↑</button><button id="nextHit" title="下一处（Enter）" aria-label="下一处匹配">↓</button></div><span id="stat" aria-live="polite"></span><button id="one">打印本节</button><button id="whole">打印全书</button></header>
-<main><p id="empty" hidden>没有找到相关条目。可以改搜简短名称或编号，例如“闪避”“精28”“W15”。清空搜索框可恢复全书。</p><section id="rules"><div class="kicker">规则正文</div><h1>原神桌上剧团 · 跑团规则书</h1><div class="routes"><a href="#rules1"><b>第一次开团</b><span>用一分钟了解流程</span></a><a href="#cards4"><b>直接选角色</b><span>七张预设卡任选一张</span></a><a href="#cards1"><b>轮到我了</b><span>查动作、费用和闪避</span></a><a href="#cards2"><b>查元素反应</b><span>查伤害和剩余附着</span></a><a href="#equipment"><b>换装查数值</b><span>按星级查伤害和暴击</span></a><a href="#gm"><b>主持人备团</b><span>选剧本、敌人和奖励</span></a></div><div class="snow-link"><a href="#snow"><b>龙脊雪山 · 第七碗汤</b><span>五幕长篇　3 级起 · 4～6 次</span></a><a class="player-link" href="?v=0.18&amp;play=snow#snow1" target="_blank" rel="noopener">单独打开玩家页 ↗</a></div><blockquote><strong>v0.18</strong>　｜　1 名主持人，3～5 名玩家　｜　两枚八面骰和一枚二十面骰即可轮流使用</blockquote>
+<main><p id="empty" hidden>没有找到相关条目。可以改搜简短名称或编号，例如“闪避”“精28”“W15”。清空搜索框可恢复全书。</p><section id="rules"><div class="kicker">规则正文</div><h1>原神桌上剧团 · 跑团规则书</h1><div class="routes"><a href="#rules1"><b>第一次开团</b><span>用一分钟了解流程</span></a><a href="#cards4"><b>直接选角色</b><span>七张预设卡任选一张</span></a><a href="#cards1"><b>轮到我了</b><span>查动作、费用和闪避</span></a><a href="#cards2"><b>查元素反应</b><span>查伤害和剩余附着</span></a><a href="#equipment"><b>换装查数值</b><span>按星级查伤害和暴击</span></a><a href="#gm"><b>主持人备团</b><span>选剧本、敌人和奖励</span></a></div><div class="snow-link"><a href="#snow"><b>龙脊雪山 · 第七碗汤</b><span>五幕长篇　3 级起 · 4～6 次</span></a><a class="player-link" href="?v=0.19&amp;play=snow#snow1" target="_blank" rel="noopener">单独打开玩家页 ↗</a></div><blockquote><strong>v0.19</strong>　｜　1 名主持人，3～5 名玩家　｜　两枚八面骰和一枚二十面骰即可轮流使用</blockquote>
 <p>「水还挂在守闸机上。你先出手，还是等我点火？」</p>
 <p><strong>这是一本非官方的《原神》桌面角色扮演规则书。</strong> 1 名主持人（GM）负责描述场景、扮演其他人物并说明风险。3～5 名玩家各扮演一位持有神之眼的冒险者。下文以四人小队为例。</p>
 <p><strong>探险时</strong>，先说想做什么、用什么办法。只有结果不确定、失败有代价时才掷二十面骰（d20）。说服守卫、假扮信使、从腰间取下钥匙，都可以有不同的解法。</p>
@@ -371,13 +380,13 @@ section[id^=snow] blockquote+p{margin-top:16px}
 <li><strong>轮末收尾。</strong> 先处理到期的技能牌、感电与燃烧、草原核①。收走①，再把②翻到①。清醒且整轮没花过体力的人恢复 1 体力。清空公共骰池，保留个人能量。</li>
 </ol>
 <p><strong>裁定顺序</strong>　当次场景明确的特殊条件优先于技能和装备，技能和装备写明的例外优先于通则。例外只改它写出的部分。若规则没覆盖，GM 先说明代价，让玩家决定是否行动。临时裁定记在场记里，同一场按同样办法处理。</p></section>
-<section id="rules2"><div class="kicker">规则正文</div><h2>01　从愿望开始建卡</h2><div class="quicklinks"><a href="#heritage">出身和背景</a><a href="#lineages">来历</a><a href="#classes">主职业</a><a href="#subclasses">子职</a><a href="#cards5">空白卡</a></div><h3>1. 身份、愿望、牵挂</h3>
+<section id="rules2"><div class="kicker">规则正文</div><h2>01　从愿望开始建卡</h2><div class="quicklinks"><a href="#heritage">出身和背景</a><a href="#heritage9">故乡线索</a><a href="#lineages">来历</a><a href="#classes">主职业</a><a href="#subclasses">子职</a><a href="#cards5">空白卡</a></div><h3>1. 身份、愿望、牵挂</h3>
 <p>各写一句。你平时靠什么谋生？你最大的心愿是什么？谁曾为你冒险？把神之眼出现的那一刻讲给另一位玩家，请他补充一件自己在场时看到的小事。愿望可以改变，元素不限制性格和职业。</p>
 <p>在<a href="#heritage">角色志</a>各选一项，也可直接选<a href="#heritage8">七个开场</a>之一。<strong>出身、背景、种族、主职业</strong>分别记录。出身只填成长地，家庭、年龄和童年都可以留白。各栏可跨国搭配，神之眼、武器和技能自由选择。地方称呼只影响故事。子职从 3 级起选，1 级建卡无须决定。</p>
 <div class="scroll"><table><thead>
 <tr><th>身份</th><th>这项选择怎样影响游戏</th><th>曲舟的选择</th></tr>
 </thead><tbody>
-<tr><td>出身 · 成长地 H</td><td>本地常识，认识一位旧识，每次委托可提出一次合理的小请求</td><td>璃月港，认识码头账房</td></tr>
+<tr><td>出身 · 成长地 H</td><td>熟悉本地习惯，认识一位旧识。小请托与背景、职业共用</td><td>璃月港，认识码头账房</td></tr>
 <tr><td>背景 J</td><td>一项熟练、工具与日常本领、一种专门经验、一位联系人</td><td>南十字船队水手，专做解缆，选航海训练</td></tr>
 <tr><td>种族 · 来历 R</td><td>一项场外天赋，增加一个共用应变的选项</td><td>R02 走南闯北，估算脚程、帮人留一口气</td></tr>
 <tr><td>主职业 V</td><td>常驻被动、职业应变、战外专长、同行请托和传承，跟随小队升级</td><td>V01 冒险家，抛索救人</td></tr>
@@ -385,6 +394,7 @@ section[id^=snow] blockquote+p{margin-top:16px}
 <tr><td>自由熟练</td><td>任选两项不同熟练</td><td>察觉、说服</td></tr>
 </tbody></table></div>
 <p><strong>种族怎样写。</strong> 从<a href="#lineages">种族与特殊血统</a>抄一行。普通人接新委托、听完简报后可重选 R01～04 之一，直到这份委托结束。其他来历保留自己的专长。混合来历只取第一行的日常天赋和第二行的战时本领，固定下来，不能再换人类训练。收养、师承也可以解释两条来历。场外事实直接给，涉险仍检定。战时只能按战时本领做。外形不送熟练、抗性、动作或额外元素骰。</p>
+<p><strong>故乡能帮到哪里。</strong> 选一处熟悉的地方或自写住处，查<a href="#heritage9">故乡带得走的本事</a>。本地认得的记号直接读，异乡先核实这里有没有相同习惯。请旧识、业内熟人或符合等级的职业同行代办小事，每人每份委托合计一次。自己认出痕迹不耗次数。</p>
 <p><strong>看到什么，能做什么。</strong> 摸到旧缆绳，曲舟凭解缆手的经验认出绳子从岸上解过，直接得到这条事实。想在涨潮时抢回绳子才掷骰。水手背景让他会测水深。作为 1 级冒险家，他可花动作并勾应变，从相邻区拉回落水者。若改选军人，仍会测水深，危急时可让同区队友少受 2 点直击伤害。三件事分别裁定。</p>
 <p>没有合适条目就自写一个身份，借用相近的一行规则。旧角色保留三项熟练，不因加写身份而重复获得。身份不会替你付钱、绕过人物底线或决定其他玩家的行为。</p>
 <h3>2. 六项属性与熟练</h3>
@@ -778,7 +788,7 @@ section[id^=snow] blockquote+p{margin-top:16px}
 <p><strong>冲突裁定</strong>　带感电的敌人脚下有一枚核。火系可选蒸发加超载，留下核。也可只选超载，清空感电后引爆那枚核。若选反向蒸发加烈绽放，感电②还会剩①。扩散传递占去追加机会，即使传去的火遇到了核也不能顺便点燃。选定前可以讨论，付款后不能因暴击结果换掉已声明的选择。</p>
 <p><strong>第一次用风系时</strong>　若扩散与群攻交在一起，按主目标→传递目标→剩余直接目标的顺序看标记。传递的元素伤害允许反应一次，不占后续直接命中自己的主反应。超载位移留到伤害结算完，先以原位置判断传导和核的范围。</p>
 <p><strong>主持人的简记法</strong>　每次行动把一枚硬币正面向上，传递、双反应或催核用掉一次就翻面。只要没有上述冲突，就不用摆这枚硬币。</p></section>
-<section id="rules8"><div class="kicker">规则正文</div><h2>07　七种神之眼与原创招式</h2><div class="quicklinks"><a href="#arts1">技能设计</a><a href="#arts5">留场与追击</a><a href="#arts7">示范卡</a></div><p><strong>初次上桌</strong>可以全用通用战技与爆发。想要自己的打法，把通用战技或爆发的效果替换为下表同元素的一项，也可按本章第 3 节自创。书写名字与描述不改变规则。每次出发只带一个战技和一个爆发，战斗中不能临时挑选整列技能。</p>
+<section id="rules8"><div class="kicker">规则正文</div><h2>07　七种神之眼与原创招式</h2><div class="quicklinks"><a href="#arts11">七套打法</a><a href="#art-reactions">反应技法</a><a href="#arts1">技能设计</a><a href="#arts5">留场与追击</a><a href="#arts7">示范卡</a></div><p><strong>初次上桌</strong>可以全用通用战技与爆发。想要自己的打法，把通用战技或爆发的效果替换为下表同元素的一项，也可按本章第 3 节自创。书写名字与描述不改变规则。每次出发只带一个战技和一个爆发，战斗中不能临时挑选整列技能。</p>
 <h3>1. 战技库</h3>
 <p>本章两张技能表均写招式原值。高星武器按<a href="#rules3">第 02 章</a>只强化主目标直伤。战技统一花本色 1 ＋ 任意 1，结算后能量 +1。伤害均为自身元素。若写“至多两名”，至少选一名，目标不能重复。</p>
 <div class="scroll"><table><thead>
@@ -815,6 +825,7 @@ section[id^=snow] blockquote+p{margin-top:16px}
 <li><strong>持续效果。</strong> 每人最多一张留场牌，全队最多一张追击牌。每个动作或独立移动全队只兑现一张旧牌，先触发旧牌再放新牌。默认一次后移除，最迟到放牌者下个实际回合结束，提前到期按卡。追击不掷暴击，不加精通、不回能、不触发新牌。只有明写可以附着时才查一次主反应，不能追加。与触发动作对同一目标合计最多拆一层甲。</li>
 <li><strong>算清主次。</strong> 同目标多段照旧只查一次附着。暴伤和精通满足条件时各结算一次。辅助技能不能靠画面获得攻击、反应或新的行动者。技能、场景与装备条款冲突时先查<a href="#arts5">技能分册第 5 节</a>。留场不占应变次数。</li>
 </ul>
+<p><strong>从一对招式开始。</strong> <a href="#arts11">七套打法</a>各有一套跨元素配方。想让配合更重要，可换上<a href="#art-reactions">反应技法</a>。例如水系把 X10 换成同价的 X49，放弃稳定的贴身小治疗，在直击引发冻结或感电时改为照顾一位同区或相邻区的清醒队友。只认本招直接目标的主反应，每次施放最多兑现一次。它们都是即时技法，仍须计点和占用技法栏。</p>
 <p><strong>建卡时写下</strong>　名称和神之眼 ／ 模式与配方 ／ 骰费、体力与能量 ／ 主次目标与射程 ／ 直伤、附着和增幅 ／ 触发条件、归属与到期。旧招直接沿用原表。新招先试单个固定首领、两名有附着的小怪和缺本色骰的局面，再决定是否替换。</p></section>
 <section id="rules9"><div class="kicker">规则正文</div><h2>08　抵伤、休整、升级与突破</h2><div class="quicklinks"><a href="#revive">倒地与复起</a><a href="#growth">升级表</a><a href="#talent">突破天赋</a></div><h3>1. 谁先受伤</h3>
 <p><strong>伤害与护盾。</strong> 同一动作对同一目标只扣一次总伤害。抗性和甲结算后，减伤最低减到 0。先扣护盾，剩余伤害再扣生命。获得新盾时，把它和旧盾的剩余值比较，只保留较高的一个。护盾在持有者下个实际回合开始时消失。若延后，在新位置开始回合时才移除。</p>
@@ -914,7 +925,7 @@ section[id^=snow] blockquote+p{margin-top:16px}
 <p><strong>桌上复盘</strong>　请每个人指出自己最想保留的那一枚骰。再问一次“如果这次没有暴击，我们还会按原顺序出手吗？”记录查表最多、争论最久的一步，供下次只改一个变量。</p>
 <hr>
 <p>规则组织参考 D&amp;D 五版的《玩家手册 2024》的检定与行动、《城主指南 2024》的交涉、探索、战斗和创建冒险。元素机制参照资料与桌面改写见<a href="#audit">复核附录</a>。人物与委托、敌人及招式示例为本团原创。图鉴中原作名称和用途的出处随各节列出。</p></section>
-<section id="heritage"><div class="kicker">角色志</div><h1>角色志 · 在提瓦特长大的人</h1><div class="quicklinks"><a href="#heritage2">成长地</a><a href="#heritage4">背景表</a><a href="#heritage8">七个开场</a><a href="#classes">主职业</a></div><blockquote><a href="#rules">规则书 v0.18</a>　·　<a href="#cards4">角色卡与预设</a>　·　<a href="#relics">装备与奇物</a>　·　<a href="character.html">打开建卡器</a></blockquote>
+<section id="heritage"><div class="kicker">角色志</div><h1>角色志 · 在提瓦特长大的人</h1><div class="quicklinks"><a href="#heritage2">成长地</a><a href="#heritage9">故乡线索</a><a href="#heritage4">背景表</a><a href="#heritage8">七个开场</a><a href="#classes">主职业</a></div><blockquote><a href="#rules">规则书 v0.19</a>　·　<a href="#cards4">角色卡与预设</a>　·　<a href="#relics">装备与奇物</a>　·　<a href="character.html">打开建卡器</a></blockquote>
 <p>霄灯放完了，曲舟还在璃月港等船。他看了眼缆绳，伸手拦住要上船的千岩军。绳结是从岸上解的。有人放走了一艘空船，又在岸边演了一场失踪。</p>
 <p>“这个结我见过。那年海灯节，是我教他打的。”</p>
 <p>曲舟什么时候学会了这个绳结？可能是小时候，也可能是上个月才第一次当班。<strong>你只需决定他现在会做什么。</strong> 若还有一位他舍不得放下的人，这趟航行已经有了开头。</p>
@@ -941,46 +952,47 @@ section[id^=snow] blockquote+p{margin-top:16px}
 </ul>
 <p>身份只免去自己熟悉的普通步骤。若必须冒险靠近证物、说服证人或在追杀中抢救物件，照总纲掷一次对应的 d20。拥有相似经历的两人可以分别描述所见，也可以按规则协助。缺少某个身份时，给其他人留一条靠调查、交易或实地试验能走通的路。</p>
 <p><strong>跨国搭配。</strong> 国家栏写的是这段经历从哪里来。在轻策庄学修水车、后来到枫丹科学院修机关的人，完全可以回璃月主持修闸。旧同事、外派、交换学习、退役、短工和借宿经历都成立。职业不要求特定元素、出身、血统或武器。普通工具不占奇物位，不能卖出名武的价钱，也不会免费发放同名奇物。</p></section>
-<section id="heritage2"><div class="kicker">角色志</div><h2>2　七国，三十五处成长地</h2><p>选一处你熟悉的地方作为成长地。它也可以是长期住处、行旅据点或愿意接纳你的第二故乡。没有固定住处的人可以用常走的路线，沿用一处相近地点的常识和旧识。北境商道是本团为安放原创村镇保留的泛称。地名、组织、风物参考原作，表中的师徒关系、信物、职位细分和本领均是可另作安排的团内设定。挪德卡莱按至冬分组。故事若跨越眼狩令、死域清理等事件，先约定年代，仍可使用过去的经历。</p>
+<section id="heritage2"><div class="kicker">角色志</div><h2>2　七国，三十五处成长地</h2><div class="quicklinks"><a href="#heritage9">查本地常识</a><a href="#heritage4">背景表</a><a href="#heritage8">七个开场</a></div><p>选一处你熟悉的地方作为成长地。它也可以是长期住处、行旅据点或愿意接纳你的第二故乡。没有固定住处的人可以用常走的路线，沿用一处相近地点的常识和旧识。北境商道是本团为安放原创村镇保留的泛称。地名、组织、风物参考原作，表中的师徒关系、信物、职位细分和本领均是可另作安排的团内设定。挪德卡莱按至冬分组。故事若跨越眼狩令、死域清理等事件，先约定年代，仍可使用过去的经历。</p>
+<p><strong>认得哪些细节。</strong> 选好地方就能用<a href="#heritage9">故乡带得走的本事</a>。在本地，熟悉的记号可以直接读。在异乡，先拿实物和当地习惯做比较。不用再选第二项出身。</p>
 <p><strong>人脉怎么用。</strong> 同乡之间的普通常识直接告诉玩家。故乡旧识、背景联系人和 4 级起的主职业同行共用每人每次委托一次小请托。能联系到其中一人时，可请对方提供一项小帮助，如介绍一人、借一件普通工具、提供一晚住处。无法即时到场就先得到回信、地址或替代联系人。遇到危险、贵重物或立场冲突时要谈条件。没有同乡也能通过其他途径拿到关键线索。</p>
 <div class="scroll"><table><thead>
 <tr><th>编号</th><th>国家</th><th>成长地</th><th>旧识能帮什么</th><th>对方为什么会再找你</th></tr>
 </thead><tbody>
-<tr><td>H01</td><td>蒙德</td><td>蒙德城</td><td>报信员认识值夜的骑士</td><td>送到酒馆的委托书竟签着你的名</td></tr>
-<tr><td>H02</td><td>蒙德</td><td>清泉镇</td><td>猎人能分辨兽道和伪造脚印</td><td>一条不会结冰的溪水突然封冻</td></tr>
-<tr><td>H03</td><td>蒙德</td><td>晨曦酒庄一带</td><td>车夫能借你货车和酒桶</td><td>有人在每只空桶里刻了一张地图</td></tr>
-<tr><td>H22</td><td>蒙德</td><td>雪山脚下的冒险营地</td><td>营地厨师记得哪队领过稠汁蔬菜炖肉</td><td>认领遗物的人竟然比探险队早到了一天</td></tr>
-<tr><td>H23</td><td>蒙德</td><td>风起地</td><td>采风车菊的老人知道哪片树荫避得开风</td><td>有人托他替你在大树下埋一把没开过锁的钥匙</td></tr>
-<tr><td>H04</td><td>璃月</td><td>璃月港</td><td>码头账房能核对船期与仓单</td><td>同一艘船领了两次沉船赔款</td></tr>
-<tr><td>H05</td><td>璃月</td><td>轻策庄</td><td>老木匠知道水渠暗门的位置</td><td>上游每逢涨水就漂来写有家谱的木片</td></tr>
-<tr><td>H06</td><td>璃月</td><td>沉玉谷</td><td>茶商能安排一夜船宿</td><td>今年第一批茶里夹着失传的路引</td></tr>
-<tr><td>H24</td><td>璃月</td><td>层岩巨渊矿口</td><td>矿灯匠能核实各班领油的时间</td><td>停用的升降机每天都在换班时往上走一趟</td></tr>
-<tr><td>H25</td><td>璃月</td><td>绝云间山麓</td><td>采药人能指认通往山中供桌的石阶</td><td>山里的供桌上出现了你幼时捏的泥鹤</td></tr>
-<tr><td>H07</td><td>稻妻</td><td>稻妻城</td><td>祭典摊主能引见街坊和手艺人</td><td>一盏灯笼连续三年被人买下又退回</td></tr>
-<tr><td>H08</td><td>稻妻</td><td>离岛</td><td>通译能辨认异国的货签</td><td>一家人带来的凭证上少了一个名字</td></tr>
-<tr><td>H09</td><td>稻妻</td><td>海祇岛</td><td>采珠人知道落潮时的浅滩</td><td>海洞深处的回声比说话人早半拍</td></tr>
-<tr><td>H26</td><td>稻妻</td><td>踏鞴砂</td><td>锻工认识熟悉旧炉道的向导</td><td>一块冷铁每到祭典就发出敲锤的回音</td></tr>
-<tr><td>H10</td><td>须弥</td><td>须弥城</td><td>抄书员能约到相关领域的学者</td><td>有人用你的旧笔迹改过一篇论文</td></tr>
-<tr><td>H11</td><td>须弥</td><td>化城郭</td><td>巡林员能指出安全树屋</td><td>兽群连续三晚避开同一棵树</td></tr>
-<tr><td>H12</td><td>须弥</td><td>阿如村</td><td>驮兽商熟悉沙路与水井</td><td>一道旧井壁后传来了敲击声</td></tr>
-<tr><td>H27</td><td>须弥</td><td>奥摩斯港</td><td>码头香料商能辨出卸货船队的货袋</td><td>一船空麻袋付了极高的护送费</td></tr>
-<tr><td>H28</td><td>须弥</td><td>大巴扎</td><td>祖拜尔剧场的布景师能借出一道折叠假门</td><td>昨晚有人从假门后走进一条真正的街</td></tr>
-<tr><td>H13</td><td>枫丹</td><td>枫丹廷</td><td>书记员能找到公开庭审记录</td><td>一份没有原告的诉状点了你的名</td></tr>
-<tr><td>H14</td><td>枫丹</td><td>白淞镇</td><td>修船人能借气囊与水下绳</td><td>水下打捞上来一块刚刷漆的门牌</td></tr>
-<tr><td>H15</td><td>枫丹</td><td>柔灯港</td><td>灯塔看守能解释海上灯号</td><td>已停航的航线昨夜重亮信号</td></tr>
-<tr><td>H29</td><td>枫丹</td><td>灰河</td><td>管道工能借你一张检修梯的手绘图</td><td>下水道里飘出了只在歌剧院排过一次的台词</td></tr>
-<tr><td>H30</td><td>枫丹</td><td>海沫村</td><td>热衷修理的朋友认得谁收藏过相似的零件</td><td>她把新朋友画进合影，指着画布外问你还记不记得</td></tr>
-<tr><td>H31</td><td>枫丹</td><td>梅洛彼得堡</td><td>生产区旧同事能辨认拳力斗技场的传话暗号</td><td>休息日也有人把你的午餐领走了</td></tr>
-<tr><td>H16</td><td>纳塔</td><td>回声之子</td><td>矿工能看出崩塌的先兆</td><td>一段矿脉正按舞步的节拍震动</td></tr>
-<tr><td>H17</td><td>纳塔</td><td>流泉之众</td><td>向导知道背风的水路</td><td>远海漂来的浮标带着自家的图案</td></tr>
-<tr><td>H18</td><td>纳塔</td><td>悬木人</td><td>绳匠能指出高处的落脚点</td><td>通往旧营地的索桥在一夜之间接好了</td></tr>
-<tr><td>H32</td><td>纳塔</td><td>烟谜主</td><td>织工能查出一束染线传到了谁手上</td><td>织卷多了一段以你明天的出发为开头的故事</td></tr>
-<tr><td>H33</td><td>纳塔</td><td>花羽会</td><td>照料绒翼龙的驯养人熟悉崖壁上风口的位置</td><td>禁飞时段有人在旧赛道投下了求援旗</td></tr>
-<tr><td>H34</td><td>纳塔</td><td>沃陆之邦</td><td>摔跤场裁判认识能运送重物的牧场主</td><td>一只突角龙把旧赛场的界桩顶到了你家门前</td></tr>
-<tr><td>H19</td><td>至冬</td><td>挪德卡莱·那夏镇</td><td>工坊学徒能查旧机器的编号</td><td>有人订做了十枚同样的住宅钥匙</td></tr>
-<tr><td>H20</td><td>至冬</td><td>挪德卡莱·希汐岛</td><td>霜月之坊的旧友熟悉岛上的迎客礼</td><td>一串脚印每逢新月都停在旧灯前</td></tr>
-<tr><td>H21</td><td>至冬</td><td>北境商道</td><td>驿站掌柜知道哪支商队可以托信</td><td>突然有人付清你家十年的住宿欠款</td></tr>
-<tr><td>H35</td><td>至冬</td><td>海屑镇</td><td>冰钓老友能借一副拖具和绳钩</td><td>每逢冰面封冻，家门口就有人按航海日历投信</td></tr>
+<tr><td><a href="#home-H01" title="看这处地方的本地常识与异乡查证">H01</a></td><td>蒙德</td><td>蒙德城</td><td>报信员认识值夜的骑士</td><td>送到酒馆的委托书竟签着你的名</td></tr>
+<tr><td><a href="#home-H02" title="看这处地方的本地常识与异乡查证">H02</a></td><td>蒙德</td><td>清泉镇</td><td>猎人能分辨兽道和伪造脚印</td><td>一条不会结冰的溪水突然封冻</td></tr>
+<tr><td><a href="#home-H03" title="看这处地方的本地常识与异乡查证">H03</a></td><td>蒙德</td><td>晨曦酒庄一带</td><td>车夫能借你货车和酒桶</td><td>有人在每只空桶里刻了一张地图</td></tr>
+<tr><td><a href="#home-H22" title="看这处地方的本地常识与异乡查证">H22</a></td><td>蒙德</td><td>雪山脚下的冒险营地</td><td>营地厨师记得哪队领过稠汁蔬菜炖肉</td><td>认领遗物的人竟然比探险队早到了一天</td></tr>
+<tr><td><a href="#home-H23" title="看这处地方的本地常识与异乡查证">H23</a></td><td>蒙德</td><td>风起地</td><td>采风车菊的老人知道哪片树荫避得开风</td><td>有人托他替你在大树下埋一把没开过锁的钥匙</td></tr>
+<tr><td><a href="#home-H04" title="看这处地方的本地常识与异乡查证">H04</a></td><td>璃月</td><td>璃月港</td><td>码头账房能核对船期与仓单</td><td>同一艘船领了两次沉船赔款</td></tr>
+<tr><td><a href="#home-H05" title="看这处地方的本地常识与异乡查证">H05</a></td><td>璃月</td><td>轻策庄</td><td>老木匠知道水渠暗门的位置</td><td>上游每逢涨水就漂来写有家谱的木片</td></tr>
+<tr><td><a href="#home-H06" title="看这处地方的本地常识与异乡查证">H06</a></td><td>璃月</td><td>沉玉谷</td><td>茶商能安排一夜船宿</td><td>今年第一批茶里夹着失传的路引</td></tr>
+<tr><td><a href="#home-H24" title="看这处地方的本地常识与异乡查证">H24</a></td><td>璃月</td><td>层岩巨渊矿口</td><td>矿灯匠能核实各班领油的时间</td><td>停用的升降机每天都在换班时往上走一趟</td></tr>
+<tr><td><a href="#home-H25" title="看这处地方的本地常识与异乡查证">H25</a></td><td>璃月</td><td>绝云间山麓</td><td>采药人能指认通往山中供桌的石阶</td><td>山里的供桌上出现了你幼时捏的泥鹤</td></tr>
+<tr><td><a href="#home-H07" title="看这处地方的本地常识与异乡查证">H07</a></td><td>稻妻</td><td>稻妻城</td><td>祭典摊主能引见街坊和手艺人</td><td>一盏灯笼连续三年被人买下又退回</td></tr>
+<tr><td><a href="#home-H08" title="看这处地方的本地常识与异乡查证">H08</a></td><td>稻妻</td><td>离岛</td><td>通译能辨认异国的货签</td><td>一家人带来的凭证上少了一个名字</td></tr>
+<tr><td><a href="#home-H09" title="看这处地方的本地常识与异乡查证">H09</a></td><td>稻妻</td><td>海祇岛</td><td>采珠人知道落潮时的浅滩</td><td>海洞深处的回声比说话人早半拍</td></tr>
+<tr><td><a href="#home-H26" title="看这处地方的本地常识与异乡查证">H26</a></td><td>稻妻</td><td>踏鞴砂</td><td>锻工认识熟悉旧炉道的向导</td><td>一块冷铁每到祭典就发出敲锤的回音</td></tr>
+<tr><td><a href="#home-H10" title="看这处地方的本地常识与异乡查证">H10</a></td><td>须弥</td><td>须弥城</td><td>抄书员能约到相关领域的学者</td><td>有人用你的旧笔迹改过一篇论文</td></tr>
+<tr><td><a href="#home-H11" title="看这处地方的本地常识与异乡查证">H11</a></td><td>须弥</td><td>化城郭</td><td>巡林员能指出安全树屋</td><td>兽群连续三晚避开同一棵树</td></tr>
+<tr><td><a href="#home-H12" title="看这处地方的本地常识与异乡查证">H12</a></td><td>须弥</td><td>阿如村</td><td>驮兽商熟悉沙路与水井</td><td>一道旧井壁后传来了敲击声</td></tr>
+<tr><td><a href="#home-H27" title="看这处地方的本地常识与异乡查证">H27</a></td><td>须弥</td><td>奥摩斯港</td><td>码头香料商能辨出卸货船队的货袋</td><td>一船空麻袋付了极高的护送费</td></tr>
+<tr><td><a href="#home-H28" title="看这处地方的本地常识与异乡查证">H28</a></td><td>须弥</td><td>大巴扎</td><td>祖拜尔剧场的布景师能借出一道折叠假门</td><td>昨晚有人从假门后走进一条真正的街</td></tr>
+<tr><td><a href="#home-H13" title="看这处地方的本地常识与异乡查证">H13</a></td><td>枫丹</td><td>枫丹廷</td><td>书记员能找到公开庭审记录</td><td>一份没有原告的诉状点了你的名</td></tr>
+<tr><td><a href="#home-H14" title="看这处地方的本地常识与异乡查证">H14</a></td><td>枫丹</td><td>白淞镇</td><td>修船人能借气囊与水下绳</td><td>水下打捞上来一块刚刷漆的门牌</td></tr>
+<tr><td><a href="#home-H15" title="看这处地方的本地常识与异乡查证">H15</a></td><td>枫丹</td><td>柔灯港</td><td>灯塔看守能解释海上灯号</td><td>已停航的航线昨夜重亮信号</td></tr>
+<tr><td><a href="#home-H29" title="看这处地方的本地常识与异乡查证">H29</a></td><td>枫丹</td><td>灰河</td><td>管道工能借你一张检修梯的手绘图</td><td>下水道里飘出了只在歌剧院排过一次的台词</td></tr>
+<tr><td><a href="#home-H30" title="看这处地方的本地常识与异乡查证">H30</a></td><td>枫丹</td><td>海沫村</td><td>热衷修理的朋友认得谁收藏过相似的零件</td><td>她把新朋友画进合影，指着画布外问你还记不记得</td></tr>
+<tr><td><a href="#home-H31" title="看这处地方的本地常识与异乡查证">H31</a></td><td>枫丹</td><td>梅洛彼得堡</td><td>生产区旧同事能辨认拳力斗技场的传话暗号</td><td>休息日也有人把你的午餐领走了</td></tr>
+<tr><td><a href="#home-H16" title="看这处地方的本地常识与异乡查证">H16</a></td><td>纳塔</td><td>回声之子</td><td>矿工能看出崩塌的先兆</td><td>一段矿脉正按舞步的节拍震动</td></tr>
+<tr><td><a href="#home-H17" title="看这处地方的本地常识与异乡查证">H17</a></td><td>纳塔</td><td>流泉之众</td><td>向导知道背风的水路</td><td>远海漂来的浮标带着自家的图案</td></tr>
+<tr><td><a href="#home-H18" title="看这处地方的本地常识与异乡查证">H18</a></td><td>纳塔</td><td>悬木人</td><td>绳匠能指出高处的落脚点</td><td>通往旧营地的索桥在一夜之间接好了</td></tr>
+<tr><td><a href="#home-H32" title="看这处地方的本地常识与异乡查证">H32</a></td><td>纳塔</td><td>烟谜主</td><td>织工能查出一束染线传到了谁手上</td><td>织卷多了一段以你明天的出发为开头的故事</td></tr>
+<tr><td><a href="#home-H33" title="看这处地方的本地常识与异乡查证">H33</a></td><td>纳塔</td><td>花羽会</td><td>照料绒翼龙的驯养人熟悉崖壁上风口的位置</td><td>禁飞时段有人在旧赛道投下了求援旗</td></tr>
+<tr><td><a href="#home-H34" title="看这处地方的本地常识与异乡查证">H34</a></td><td>纳塔</td><td>沃陆之邦</td><td>摔跤场裁判认识能运送重物的牧场主</td><td>一只突角龙把旧赛场的界桩顶到了你家门前</td></tr>
+<tr><td><a href="#home-H19" title="看这处地方的本地常识与异乡查证">H19</a></td><td>至冬</td><td>挪德卡莱·那夏镇</td><td>工坊学徒能查旧机器的编号</td><td>有人订做了十枚同样的住宅钥匙</td></tr>
+<tr><td><a href="#home-H20" title="看这处地方的本地常识与异乡查证">H20</a></td><td>至冬</td><td>挪德卡莱·希汐岛</td><td>霜月之坊的旧友熟悉岛上的迎客礼</td><td>一串脚印每逢新月都停在旧灯前</td></tr>
+<tr><td><a href="#home-H21" title="看这处地方的本地常识与异乡查证">H21</a></td><td>至冬</td><td>北境商道</td><td>驿站掌柜知道哪支商队可以托信</td><td>突然有人付清你家十年的住宿欠款</td></tr>
+<tr><td><a href="#home-H35" title="看这处地方的本地常识与异乡查证">H35</a></td><td>至冬</td><td>海屑镇</td><td>冰钓老友能借一副拖具和绳钩</td><td>每逢冰面封冻，家门口就有人按航海日历投信</td></tr>
 </tbody></table></div></section>
 <section id="heritage3"><div class="kicker">角色志</div><h2>3　背景怎么用</h2><p><strong>从一件做过的事开始。</strong> <a href="#heritage4">第 4 节</a>每国有两张表。先选一行背景，再看同编号的两种做法。任选一种，或自己写一句。它只说明你遇到什么痕迹能认出什么事实，换工作不要求转职，选定背景也不用替任何组织效忠。</p>
 <div class="scroll"><table><thead>
@@ -1179,7 +1191,7 @@ section[id^=snow] blockquote+p{margin-top:16px}
 <li>照铃在柔灯港长大，旁听过教令院的课，替挪德卡莱执灯人修过灯。她把三种抄录习惯挤在同一本线册里。</li>
 <li>迟霜从层岩巨渊随押运队北上。北国银行只认铅封编号，她却能读懂矿工藏在箱角的求救绳结。</li>
 </ul></section>
-<section id="heritage8"><div class="kicker">角色志</div><h2>8　七个可以直接开场的身份</h2><p>在<a href="character.html">角色工坊</a>选择同名开场，只会带出成长地、背景和建议的专门经验，保留你选好的种族和主职业。愿望是候选句，玩家也可以自己写。任选一个元素，描述它在下列场面中第一次出现时改变了哪件小事。</p>
+<section id="heritage8"><div class="kicker">角色志</div><h2>8　七个可以直接开场的身份</h2><div class="quicklinks"><a href="#heritage9">故乡线索</a><a href="#arts11">七套打法</a></div><p>在<a href="character.html">角色工坊</a>选择同名开场，只会带出成长地、背景和建议的专门经验，保留你选好的种族和主职业。愿望是候选句，玩家也可以自己写。任选一个元素，描述它在下列场面中第一次出现时改变了哪件小事。</p>
 <div class="scroll"><table><thead>
 <tr><th>开场</th><th>成长地</th><th>背景</th><th>专门经验</th><th>第一场戏</th><th>愿望</th></tr>
 </thead><tbody>
@@ -1198,7 +1210,109 @@ section[id^=snow] blockquote+p{margin-top:16px}
 <h3>把一个愿望变成招式的样子</h3>
 <p>需要把愿望写成不同的实际能力，翻<a href="#arts">战技与爆发工坊</a>。例如从灯塔发信号的人可以选「渡灯引」，给队友留下一次协同追击。水手也能把 C21 和 X08 写成「救生绳」，花战技费用沿通路拉回同伴，再给同区一人 1 盾。冒险家抛索则用应变，费用和会发生的事分别按各自的卡结算。</p>
 <p>同样使用通用水战技，夜泊水手让一道水线缠上缆桩，采珠医师把海雾凝成一颗珍珠，记者让水痕显出一行旧字。三人若都选攻击，仍是本色 1 加任意 1，近处单体 3 水，充能 1。若只带通用水战技，1 级冒险家可以用动作和应变抛索。若想救治，选治疗技能或圣职者本领。战斗中不能靠描述给同一次攻击再加治疗、位移或一次机关操作。</p></section>
-<section id="classes"><div class="kicker">主职业与成长</div><h1>主职业与成长 · 同一门本事，七种活法</h1><div class="quicklinks"><a href="#classes1">升级表</a><a href="#classes2">冒险家</a><a href="#classes3">军人</a><a href="#classes4">艺人</a><a href="#classes5">匠人</a><a href="#classes6">圣职者</a></div><blockquote><a href="#rules">规则书 v0.18</a>　·　<a href="#heritage">出身与背景</a>　·　<a href="#lineages">来历与血统</a>　·　<a href="character.html">填写角色卡</a></blockquote>
+<section id="heritage9"><div class="kicker">角色志</div><h2>9　故乡带得走的本事</h2><div class="quicklinks"><a href="#heritage2">查旧识</a><a href="#heritage4">背景表</a><a href="#heritage8">七个开场</a><a href="#arts11">七套打法</a></div><blockquote><a href="character.html">打开角色工坊</a>　·　<a href="#heritage2">成长地和旧识</a>　·　<a href="#arts11">拿出身写一对招式</a></blockquote>
+<p>“这只碗怎么没刻名字？”</p>
+<p>“碗底那两道横杠是说要还到灶房。你再找找，门边会挂一条专收空碗的绳。”</p>
+<p><strong>只填一个地方就能开玩。</strong> <a href="#heritage2">第 2 节</a>的 H 编号已经包含本节同一行。你可以熟悉一个街区、一段往返的船路，或只在雪季住人的营地。家世和童年仍可留白。下表所写的记号、规矩和市井习惯是本团为这些地点编的例子，开场前可以和主持人改成自己桌上的版本。</p>
+<h3>我为什么把这里叫作家</h3>
+<p>想把角色写得更具体，可以从下列四句话里挑一句填空，或者跳过。只写眼下仍有联系的人和事。每一行都是叙事提示，没有额外的数值或次数。</p>
+<div class="scroll"><table><thead>
+<tr><th>我怎样生活在这里</th><th>选一句话带上桌</th><th>主持人可以接着问</th></tr>
+</thead><tbody>
+<tr><td>邻里</td><td>整条街只有我知道，______ 家的门要敲在窗上</td><td>那扇窗这次为什么换了位置？</td></tr>
+<tr><td>借住</td><td>______ 还给我留着一把椅子，我替他留着 ______</td><td>如果明天得搬家，哪件东西必须带走？</td></tr>
+<tr><td>往返</td><td>每次路过 ______，我都替两边的人捎 ______</td><td>上一趟谁没来取？</td></tr>
+<tr><td>久别</td><td>我离开时这里叫 ______，只有 ______ 还这样称呼它</td><td>新旧两种叫法会把你领到哪里？</td></tr>
+</tbody></table></div>
+<h3>主持人什么时候直接回答</h3>
+<ol>
+<li><strong>看见熟悉的东西。</strong> 当地规矩已经成立、角色看得见相应痕迹，就把第二栏的事实直接给他。人人都知道的常识照样公开。没选这处出身的人可以问路、看告示、做试验。</li>
+<li><strong>走到异乡。</strong> 第三栏给你一种比较方法。先说拿什么和什么比。当地也有同样的标记或做法，才读得出相同含义。没有对应物，主持人说清差异，指出当地能查证的东西。不会凭空多出一条暗道或一个同乡。</li>
+<li><strong>有人替你办事。</strong> 认出什么、自己走访和正常问答都免费。请旧识代查一班记录、留宿或代送一件东西，才用本委托的小请托。旧识、背景联系人和主职业同行合计一次。对方办不到时先说清条件，玩家接受并委托后再勾。危险和立场冲突按总纲处理。</li>
+<li><strong>需要冒险时。</strong> 认出车走过哪条道，与追上车是两件事。只为仍有风险的一步检定。合适的熟练照常加 2，出身不再加数值，不减免行动、体力、骰费、装备或关卡要求。</li>
+</ol>
+<h3>蒙德</h3>
+<div class="scroll"><table><thead>
+<tr><th>成长地</th><th>在当地，见到什么就知道什么</th><th>离开当地，怎么查证</th></tr>
+</thead><tbody>
+<tr id="home-H01"><td>H01 蒙德城</td><td>风车下的告示把纸角向内折，表示张贴人还在附近等回音</td><td>看同一块告示板上已办结的委托怎么折，再找等候处</td></tr>
+<tr id="home-H02"><td>H02 清泉镇</td><td>泉边晾肉架上两截短木哨绑在一起，表示猎队分了两路</td><td>请当地人吹一次分队哨，再和林中传来的应答比节拍</td></tr>
+<tr id="home-H03"><td>H03 晨曦酒庄一带</td><td>酒车轮上缠着干净草辫，说明刚从洗桶场出来</td><td>找车辙里最先掉落的湿草，回查车在哪换过包轮</td></tr>
+<tr id="home-H22"><td>H22 雪山脚下的冒险营地</td><td>餐具底刻双横的归灶房周转，清点人数要看领餐签</td><td>把退还的器皿和领用单对一次，问借来的餐具算在哪栏</td></tr>
+<tr id="home-H23"><td>H23 风起地</td><td>大树下压在石片里的风车菊花梗指向留话人走的岔路</td><td>看几处路标是否随风同转，挑出特意固定的那一处</td></tr>
+</tbody></table></div>
+<h3>璃月</h3>
+<div class="scroll"><table><thead>
+<tr><th>成长地</th><th>在当地，见到什么就知道什么</th><th>离开当地，怎么查证</th></tr>
+</thead><tbody>
+<tr id="home-H04"><td>H04 璃月港</td><td>绯云坡铺子给同批货的两半提货签盖一道骑缝印。印对得上，签就出自同一张纸</td><td>拼货签的毛边和印纹，看看收条与货物能否对上</td></tr>
+<tr id="home-H05"><td>H05 轻策庄</td><td>水车旁的竹筹每放完一畦水就移一格，空槽是下一畦</td><td>沿渠看泥面的水痕，与当地放水次序交叉核对</td></tr>
+<tr id="home-H06"><td>H06 沉玉谷</td><td>茶篓口向外折的一片箬叶是留给渡工验茶的样包</td><td>让茶商示范一次封篓，比较样包和货篓用的绳</td></tr>
+<tr id="home-H24"><td>H24 层岩巨渊矿口</td><td>换班墙上灯牌翻到白面，只说明灯已交回</td><td>分开查归还工具的簿子和过闸点名册，找两份记录的空缺</td></tr>
+<tr id="home-H25"><td>H25 绝云间山麓</td><td>供桌下用草绳捆起的空竹筒是留给下山人捎口信的</td><td>查看供物和回程物件分别摆在哪边，先征得看守许可再取信</td></tr>
+</tbody></table></div>
+<h3>稻妻</h3>
+<div class="scroll"><table><thead>
+<tr><th>成长地</th><th>在当地，见到什么就知道什么</th><th>离开当地，怎么查证</th></tr>
+</thead><tbody>
+<tr id="home-H07"><td>H07 稻妻城</td><td>祭典灯笼竹圈上的墨点是摊位号，换过灯纸也能找回原摊</td><td>比对两件陈设的旧骨架与新外皮，查谁借过其中一件</td></tr>
+<tr id="home-H08"><td>H08 离岛</td><td>同一联货签上两行不同文字共用一个箱号，下面一行是译名</td><td>找两份双语单据，先对号再对名，圈出只在译文出现的词</td></tr>
+<tr id="home-H09"><td>H09 海祇岛</td><td>珊瑚礁边的贝串竖着挂，说明这条小路只在落潮后走</td><td>看贝壳附着的高度，向常走这段路的人核实潮时</td></tr>
+<tr id="home-H26"><td>H26 踏鞴砂</td><td>炉边的空饭匣倒扣在架上，表示有人替当班者领走了饭</td><td>对照取餐处和工作台上的匣号，问那一班由谁代领</td></tr>
+</tbody></table></div>
+<h3>须弥</h3>
+<div class="scroll"><table><thead>
+<tr><th>成长地</th><th>在当地，见到什么就知道什么</th><th>离开当地，怎么查证</th></tr>
+</thead><tbody>
+<tr id="home-H10"><td>H10 须弥城</td><td>教令院附近抄书铺会在散页末尾预写下页首词，能看出哪两页之间缺了纸</td><td>把散页按首尾词重排，再查有没有同一页的另一版</td></tr>
+<tr id="home-H11"><td>H11 化城郭</td><td>林道边的叶包绑在树根背面，表示补给留给返程的巡林队</td><td>比较往返两个方向能看见的记号，找出只给回程人看的那面</td></tr>
+<tr id="home-H12"><td>H12 阿如村</td><td>水罐提绳上系碎陶片，表示罐子要还给公共水窖</td><td>让两家人认罐底的窑印，区分公用和私藏的容器</td></tr>
+<tr id="home-H27"><td>H27 奥摩斯港</td><td>香料袋缝口夹有两层不同粗细的线，粗线是转运时加的</td><td>看内外两道线哪道被割过，先判断开包发生在转运之前还是之后</td></tr>
+<tr id="home-H28"><td>H28 大巴扎</td><td>祖拜尔剧场的布景轮脚涂白的那侧永远朝观众</td><td>找地板上弧形的轮痕，复原布景先前遮住了哪里</td></tr>
+</tbody></table></div>
+<h3>枫丹</h3>
+<div class="scroll"><table><thead>
+<tr><th>成长地</th><th>在当地，见到什么就知道什么</th><th>离开当地，怎么查证</th></tr>
+</thead><tbody>
+<tr id="home-H13"><td>H13 枫丹廷</td><td>报摊给号外打单孔，装订时仍能与当日正刊分开</td><td>拿同一天两个摊位的版本比对，看哪一条消息后来才印</td></tr>
+<tr id="home-H14"><td>H14 白淞镇</td><td>栈道柱上的一圈白漆记录上次换板时的水位</td><td>找同批新板的接缝，核实各处水线是否属于同一天</td></tr>
+<tr id="home-H15"><td>H15 柔灯港</td><td>港口试灯先盖住朝海那面，岸边看得见、船上看不见</td><td>分别在泊位和入口观察一次信号，画出两处都看不到的范围</td></tr>
+<tr id="home-H29"><td>H29 灰河</td><td>扶梯最低一级刷斜纹，说明下方还有一段能翻下的踏板</td><td>沿扶手找反复磨亮的转轴，请看守示范梯子的收放方向</td></tr>
+<tr id="home-H30"><td>H30 海沫村</td><td>共用工具的归位图描的是物件外轮廓，能读出空位原来放什么</td><td>用纸覆在空格上比轮廓，找外形吻合的零件</td></tr>
+<tr id="home-H31"><td>H31 梅洛彼得堡</td><td>食堂餐券剪去一角就代表这份饭领过了，代领也剪</td><td>请人用废券演示一次核销，查两张券的缺口是否出自同一把剪钳</td></tr>
+</tbody></table></div>
+<h3>纳塔</h3>
+<div class="scroll"><table><thead>
+<tr><th>成长地</th><th>在当地，见到什么就知道什么</th><th>离开当地，怎么查证</th></tr>
+</thead><tbody>
+<tr id="home-H16"><td>H16 回声之子</td><td>舞台旁用白粉圈住的石板留给领舞试音，下面留有空腔</td><td>先请人指出能敲的铺面，比较空响和实响的分界</td></tr>
+<tr id="home-H17"><td>H17 流泉之众</td><td>冲浪板架上的小贝壳朝海，表示板主人下水还没回架</td><td>把借板记录与晾干的脚绳逐一对上，去找最后一个还板人</td></tr>
+<tr id="home-H18"><td>H18 悬木人</td><td>高处两根平行索中，打有成排布结的那根走货篮</td><td>查滑轮和货篮的磨痕，推测沉东西从哪一端上来</td></tr>
+<tr id="home-H32"><td>H32 烟谜主</td><td>织卷边缘留空一行，是等讲述人回来补名</td><td>比对前后两段的收边，辨认哪一段特意留了空位</td></tr>
+<tr id="home-H33"><td>H33 花羽会</td><td>旧赛道旗面翻成素色，表示这一段改作降落区</td><td>从两头看旗子哪面迎着来路，再问落地的人能看到哪一面</td></tr>
+<tr id="home-H34"><td>H34 沃陆之邦</td><td>赛场界桩上的两道新粉线是挪桩前后各量的一次高度</td><td>量一量桩上旧土印和附近空洞的深度，找它原先的位置</td></tr>
+</tbody></table></div>
+<h3>至冬</h3>
+<div class="scroll"><table><thead>
+<tr><th>成长地</th><th>在当地，见到什么就知道什么</th><th>离开当地，怎么查证</th></tr>
+</thead><tbody>
+<tr id="home-H19"><td>H19 挪德卡莱·那夏镇</td><td>蛋卷工坊给换过外壳的旧机器留两块铭牌，内侧那块随原机芯走</td><td>从检修窗比对机芯和机壳编号，再问谁换过零件</td></tr>
+<tr id="home-H20"><td>H20 挪德卡莱·希汐岛</td><td>门外的小灯留着半截未点的灯芯，表示主人还等一位迟客</td><td>问主人平日何时收灯，比较别家灯台上的余蜡</td></tr>
+<tr id="home-H21"><td>H21 北境商道</td><td>驿站门背的绳每系一个结代表一封等人来认领的信</td><td>把寄存记号和实际待领件排在一起，看哪一件缺了记号</td></tr>
+<tr id="home-H35"><td>H35 海屑镇</td><td>冰钓棚门边的雪橇横放时，这间棚暂借过路人避风</td><td>查看雪橇拖痕和屋内临时铺盖，问上一批借宿的人往哪走</td></tr>
+</tbody></table></div>
+<h3>一张借灯单，三种人</h3>
+<p>在雪山营地放下一张借灯单、一盏归还的矿灯和一只刻着双横的空碗。借灯人的名字已经划掉。主持人知道他把灯交给下山的同伴，自己改走了另一条路。</p>
+<ul>
+<li><strong>H22 在本地。</strong> 他知道空碗得交回灶房，去找领餐签就能知道今天谁领过饭。不能据此确认领饭人已经回来。</li>
+<li><strong>H24 在异乡。</strong> 他想到把交灯与报到分开查。营地确实有两份记录，灯已归还，名册却少一笔。要是营地只记一本，主持人就说这里谁都能代还灯，请他找接灯的人。</li>
+<li><strong>J25 的侦察员。</strong> 听见岔路边的哨声才用得上「传讯」。他可以和前两个人是同一个角色，结论仍各自需要证据。没有相关经历，就让收灯人说出交灯者戴着不同的手套。</li>
+</ul>
+<p>若队伍希望灶房替自己挨户找人，才谈小请托。想抢在大雪之前追上去，就由领路者按实际做法检定。失败可以晚到、失去雪橇的踪迹，仍能在避风处找到下一张字条。</p>
+<h3>自写成长地</h3>
+<p>在工坊的「出身」选自写。写一个能在地图上指出的去处，再填一件能核对的事。旧识、来信和牵挂都可留空。跨国路线可任选一端作称呼与同乡背景的参考。把几处住过的地方写在故事里，当前只用一处的规矩和旧识。完成委托后，角色若把新的住处当成家，下次出发前可换成新的一行，不补发请托。</p>
+<p><strong>示例 · 璃月与稻妻间的候风船。</strong> 住处是一艘常年等季风的旧客船。船上旅客把湿鞋挂在自己铺位的正下方，空铺下面有两双鞋就值得去看看。到了异乡，先问当天接待了多少借宿者，再去比对鞋架。认识的掌勺人能替我留一封信。这次他寄来了半张盖过两国港印的船票。</p></section>
+<section id="classes"><div class="kicker">主职业与成长</div><h1>主职业与成长 · 同一门本事，七种活法</h1><div class="quicklinks"><a href="#classes1">升级表</a><a href="#classes2">冒险家</a><a href="#classes3">军人</a><a href="#classes4">艺人</a><a href="#classes5">匠人</a><a href="#classes6">圣职者</a></div><blockquote><a href="#rules">规则书 v0.19</a>　·　<a href="#heritage">出身与背景</a>　·　<a href="#lineages">来历与血统</a>　·　<a href="character.html">填写角色卡</a></blockquote>
 <p>船沉了。你会先把绳子抛给落水者，守住被人群挤歪的跳板，喊起让所有人一齐用力的号子，还是扑向卡死的绞盘？有人已经在岸边等着，把一块干净的布铺到受伤的人身下。</p>
 <p><strong>你想经常为队友做什么？</strong> 所有角色都能尝试救人、修东西或安慰他人。主职业决定你能反复使用的被动、每场可选的应变，以及升级后学到的本领。先找最想做的事，再读这一职业的成长表。</p>
 <div class="scroll"><table><thead>
@@ -1430,7 +1544,7 @@ section[id^=snow] blockquote+p{margin-top:16px}
 <li><strong>换子职。</strong> 3 级起，结章后在安全处可以重新拜师，原来的师承故事照旧，规则换成新子职的被动和当前等级的有效行。更换主职业后原子职失效，再从新主职业下选一条。换国、换背景或改称呼不必重选。</li>
 </ol>
 <p><a href="#heritage">回到角色志</a>　·　<a href="#cards4">七张预设与空白卡</a>　·　<a href="#arts">设计元素技能</a></p></section>
-<section id="subclasses"><div class="kicker">七国子职</div><h1>七国子职 · 跟谁学的，遇事怎么做</h1><blockquote><a href="#rules">规则书 v0.18</a>　·　<a href="#classes">主职业与成长</a>　·　<a href="#heritage">出身与背景</a>　·　<a href="character.html">打开角色工坊</a></blockquote>
+<section id="subclasses"><div class="kicker">七国子职</div><h1>七国子职 · 跟谁学的，遇事怎么做</h1><blockquote><a href="#rules">规则书 v0.19</a>　·　<a href="#classes">主职业与成长</a>　·　<a href="#heritage">出身与背景</a>　·　<a href="character.html">打开角色工坊</a></blockquote>
 <p>潮水涨过膝盖。曲舟往回望，一名伤员在栈桥那头，两个孩子抓着他的大衣。他会把伤员拉过来，还是带孩子一起渡过急流？<strong>冒险家教会他赶去接应，南十字船队教会他靠舷时给人掩护。</strong> 这两手可以反复用。要抛索拉回伤员，还是带孩子一起渡过急流，才需要选一次应变。</p>
 <p><strong>先找主职业，再看常驻被动。</strong> 每个主职业有七种师承，分别取材于七国。回想上一场战斗，哪条被动会改变你的选择？再读那条师承的应变和场外手艺。</p>
 <p><strong>师承可以只是一位前辈。</strong> 书中的地区、组织、习俗与场所来自原作。师门分工、职称、考题和本领由本团创作。选中师承不会自动获得行会资格、官职、宗教身份、血统或古名。</p>
@@ -1920,7 +2034,7 @@ section[id^=snow] blockquote+p{margin-top:16px}
 <li><strong>双相调校师。</strong> 可在明确使用普通能量块的机械装置前替代一枚普通供能。周本里的专属能量、护罩、考验和场景指定钥匙仍按原卡处理。遇到专属考验先说清有没有普通操作检定。没有检定就不能凭优势通过。</li>
 </ul>
 <p><a href="#classes">主职业与成长</a>　·　<a href="#heritage">角色志</a>　·　<a href="#rules">回到总纲</a></p></section>
-<section id="lineages"><div class="kicker">种族与血统</div><h1>种族与特殊血统 · 谁在提瓦特同行</h1><div class="quicklinks"><a href="#lineages1">选法与混合传承</a><a href="#lineages2">普通人</a><a href="#lineages11">人物范例</a></div><blockquote><a href="#rules">规则总纲 v0.18</a>　·　<a href="#heritage">角色志</a>　·　<a href="character.html">角色工坊</a>　·　<a href="#gm">主持人手册</a></blockquote>
+<section id="lineages"><div class="kicker">种族与血统</div><h1>种族与特殊血统 · 谁在提瓦特同行</h1><div class="quicklinks"><a href="#lineages1">选法与混合传承</a><a href="#lineages2">普通人</a><a href="#lineages11">人物范例</a></div><blockquote><a href="#rules">规则总纲 v0.19</a>　·　<a href="#heritage">角色志</a>　·　<a href="character.html">角色工坊</a>　·　<a href="#gm">主持人手册</a></blockquote>
 <p>退潮了，渡口只剩一盏倒扣的铜灯。美露莘说灯罩有两层光，里面那一层正轻轻颤动。同行的人类拿出补锅的小锤，敲开卷边。一张被潮气泡软的求救纸条落在他们之间。</p>
 <p>“你早就看见它了？”</p>
 <p>“没有。我以为灯在哭。”</p>
@@ -2140,10 +2254,11 @@ section[id^=snow] blockquote+p{margin-top:16px}
 <li><strong>等级照旧。</strong> 1～10 级按总纲增加生命、体力、熟练和技能天赋。日常本领在高等级可以带角色认识更复杂的遗迹与更远的地方，边界仍是一个可核对的事实。高阶周本的特殊考验与破甲条件按各自手册执行。</li>
 </ul>
 <p><a href="#rules">回到规则总纲</a>　·　<a href="#heritage">选择出身与背景</a>　·　<a href="character.html">填写角色卡</a></p></section>
-<section id="arts"><div class="kicker">战技与爆发</div><h1>战技与爆发工坊 · 把愿望写成招式</h1><div class="quicklinks"><a href="#arts1">设计点</a><a href="#arts2">主式</a><a href="#arts3">即时技法</a><a href="#arts4">持续技法</a><a href="#arts5">结算</a><a href="#arts7">示范卡</a></div><blockquote><a href="#rules">规则总纲 v0.18</a>　·　<a href="character.html">打开角色工坊</a>　·　<a href="#heritage">角色志</a>　·　<a href="#gm">主持人手册</a></blockquote>
+<section id="arts"><div class="kicker">战技与爆发</div><h1>战技与爆发工坊 · 把愿望写成招式</h1><div class="quicklinks"><a href="#arts1">设计点</a><a href="#arts11">七套打法</a><a href="#art-reactions">反应技法</a><a href="#arts2">主式</a><a href="#arts3">即时技法</a><a href="#arts4">持续技法</a><a href="#arts5">结算</a><a href="#arts7">示范卡</a></div><blockquote><a href="#rules">规则总纲 v0.19</a>　·　<a href="character.html">打开角色工坊</a>　·　<a href="#heritage">角色志</a>　·　<a href="#gm">主持人手册</a></blockquote>
 <p>“等潮水退了，我想让每个落水的人都看得见岸。”</p>
 <p>同样许下这个愿望，船医把灯挂在伤员头顶，水手把灯系在绳索上，灯塔守望员却把灯射到敌人的背后，给弓手指路。先想角色最想守住什么，再选一两条规则，让伙伴能看出差别。</p>
 <p><strong>直接选招。</strong> 想马上出发，可以使用总纲的通用战技和爆发，也可以从<a href="#arts7">示范招式</a>选同元素的一对技能。</p>
+<p><strong>想把经历用在战斗里。</strong> 翻到<a href="#arts11">七套打法</a>，每个开场都备有一套任意元素能用的战技与爆发，另有一处同价替换供相应神之眼选择。</p>
 <p><strong>自己配招。</strong> 先选一个主式（C），决定这招的基本效果。再选最多两项不同类的技法（X），补充位移、护盾或后续效果。<a href="#arts5">第 5 节</a>讲留场与追击的顺序，<a href="#arts6">第 6 节</a>有完整算例。</p>
 <p><strong>分清设计点和骰费。</strong> 设计点只在建卡时计算。战斗中，战技通常花 2 枚元素骰，爆发通常花 3 枚元素骰和 2 点个人能量。长按、战技天赋和技法若有额外代价，按卡上写的支付。</p>
 <p><strong>职业常驻写在技能卡外。</strong> 它们不会占设计点，也不能作为技法重复购买。一次战技即使打到多人也只做一次被动结算。被动不启动追击，不会再触发其他被动。额外移动与腾挪等共用一步，同一动作中，同一角色最多从被动获得一次体力恢复。</p></section>
@@ -2175,95 +2290,110 @@ section[id^=snow] blockquote+p{margin-top:16px}
 <div class="scroll"><table><thead>
 <tr><th>编号</th><th>主式</th><th>标签</th><th>点数</th><th>限制</th><th>直伤</th><th>实际效果</th></tr>
 </thead><tbody>
-<tr><td>C01</td><td>直击一</td><td>单</td><td>1</td><td>通用</td><td>1</td><td>选一名可见敌人，造成 1 点本色伤害</td></tr>
-<tr><td>C02</td><td>直击二</td><td>单</td><td>2</td><td>通用</td><td>2</td><td>选一名可见敌人，造成 2 点本色伤害</td></tr>
-<tr><td>C03</td><td>直击三</td><td>单</td><td>3</td><td>通用</td><td>3</td><td>选一名可见敌人，造成 3 点本色伤害</td></tr>
-<tr><td>C04</td><td>直击四</td><td>单</td><td>4</td><td>爆发</td><td>4</td><td>选一名可见敌人，造成 4 点本色伤害</td></tr>
-<tr><td>C05</td><td>直击五</td><td>单</td><td>5</td><td>爆发</td><td>5</td><td>选一名可见敌人，造成 5 点本色伤害</td></tr>
-<tr><td>C06</td><td>直击六</td><td>单</td><td>6</td><td>爆发</td><td>6</td><td>选一名可见敌人，造成 6 点本色伤害</td></tr>
-<tr><td>C07</td><td>双目标一</td><td>双</td><td>2</td><td>通用</td><td>1</td><td>同一区至多两名可见敌人，各受 1 点本色伤害</td></tr>
-<tr><td>C08</td><td>双目标二</td><td>双</td><td>3</td><td>通用</td><td>2</td><td>同一区至多两名可见敌人，各受 2 点本色伤害</td></tr>
-<tr><td>C09</td><td>双目标三</td><td>双</td><td>5</td><td>爆发</td><td>3</td><td>同一区至多两名可见敌人，各受 3 点本色伤害</td></tr>
-<tr><td>C10</td><td>双目标四</td><td>双</td><td>6</td><td>爆发</td><td>4</td><td>同一区至多两名可见敌人，各受 4 点本色伤害</td></tr>
-<tr><td>C11</td><td>散射</td><td>群</td><td>5</td><td>爆发</td><td>2</td><td>同一区至多三名可见敌人，各受 2 点本色伤害，按宣告顺序结算</td></tr>
-<tr><td>C12</td><td>包扎</td><td>疗</td><td>2</td><td>通用</td><td>0</td><td>自己或同区一名同伴恢复 2 生命，可扶起</td></tr>
-<tr><td>C13</td><td>急救术</td><td>疗</td><td>3</td><td>通用</td><td>0</td><td>自己或同区一名同伴恢复 3 生命，可扶起</td></tr>
-<tr><td>C14</td><td>同舟</td><td>疗</td><td>4</td><td>爆发</td><td>0</td><td>自己与同区至多两名同伴各恢复 2 生命，可扶起</td></tr>
-<tr><td>C15</td><td>救难</td><td>疗</td><td>6</td><td>爆发</td><td>0</td><td>自己与同区至多两名同伴各恢复 3 生命，可扶起</td></tr>
-<tr><td>C16</td><td>护壁</td><td>盾</td><td>2</td><td>通用</td><td>0</td><td>自己或同区一名清醒同伴获得 2 盾</td></tr>
-<tr><td>C17</td><td>坚壁</td><td>盾</td><td>3</td><td>通用</td><td>0</td><td>自己或同区一名清醒同伴获得 3 盾</td></tr>
-<tr><td>C18</td><td>护阵</td><td>盾</td><td>4</td><td>爆发</td><td>0</td><td>自己和同区至多两名清醒同伴各获得 2 盾</td></tr>
-<tr><td>C19</td><td>城垣</td><td>盾</td><td>6</td><td>爆发</td><td>0</td><td>自己和同区所有清醒同伴各获得 3 盾</td></tr>
-<tr><td>C20</td><td>扶风</td><td>援</td><td>2</td><td>通用</td><td>0</td><td>自己与同区一名清醒同伴各恢复 1 体力，不能擦掉支出记录</td></tr>
-<tr><td>C21</td><td>救援</td><td>援</td><td>2</td><td>通用</td><td>0</td><td>把相邻区一名自愿的同伴沿合法通路拉回自己所在区，可带倒地者。强制固定者无效，照算地形</td></tr>
-<tr><td>C22</td><td>远程支护</td><td>援</td><td>2</td><td>通用</td><td>0</td><td>同区或相邻区一名可见清醒同伴获得 1 盾并恢复 1 体力，不能选自己</td></tr>
+<tr id="art-C01"><td>C01</td><td>直击一</td><td>单</td><td>1</td><td>通用</td><td>1</td><td>选一名可见敌人，造成 1 点本色伤害</td></tr>
+<tr id="art-C02"><td>C02</td><td>直击二</td><td>单</td><td>2</td><td>通用</td><td>2</td><td>选一名可见敌人，造成 2 点本色伤害</td></tr>
+<tr id="art-C03"><td>C03</td><td>直击三</td><td>单</td><td>3</td><td>通用</td><td>3</td><td>选一名可见敌人，造成 3 点本色伤害</td></tr>
+<tr id="art-C04"><td>C04</td><td>直击四</td><td>单</td><td>4</td><td>爆发</td><td>4</td><td>选一名可见敌人，造成 4 点本色伤害</td></tr>
+<tr id="art-C05"><td>C05</td><td>直击五</td><td>单</td><td>5</td><td>爆发</td><td>5</td><td>选一名可见敌人，造成 5 点本色伤害</td></tr>
+<tr id="art-C06"><td>C06</td><td>直击六</td><td>单</td><td>6</td><td>爆发</td><td>6</td><td>选一名可见敌人，造成 6 点本色伤害</td></tr>
+<tr id="art-C07"><td>C07</td><td>双目标一</td><td>双</td><td>2</td><td>通用</td><td>1</td><td>同一区至多两名可见敌人，各受 1 点本色伤害</td></tr>
+<tr id="art-C08"><td>C08</td><td>双目标二</td><td>双</td><td>3</td><td>通用</td><td>2</td><td>同一区至多两名可见敌人，各受 2 点本色伤害</td></tr>
+<tr id="art-C09"><td>C09</td><td>双目标三</td><td>双</td><td>5</td><td>爆发</td><td>3</td><td>同一区至多两名可见敌人，各受 3 点本色伤害</td></tr>
+<tr id="art-C10"><td>C10</td><td>双目标四</td><td>双</td><td>6</td><td>爆发</td><td>4</td><td>同一区至多两名可见敌人，各受 4 点本色伤害</td></tr>
+<tr id="art-C11"><td>C11</td><td>散射</td><td>群</td><td>5</td><td>爆发</td><td>2</td><td>同一区至多三名可见敌人，各受 2 点本色伤害，按宣告顺序结算</td></tr>
+<tr id="art-C12"><td>C12</td><td>包扎</td><td>疗</td><td>2</td><td>通用</td><td>0</td><td>自己或同区一名同伴恢复 2 生命，可扶起</td></tr>
+<tr id="art-C13"><td>C13</td><td>急救术</td><td>疗</td><td>3</td><td>通用</td><td>0</td><td>自己或同区一名同伴恢复 3 生命，可扶起</td></tr>
+<tr id="art-C14"><td>C14</td><td>同舟</td><td>疗</td><td>4</td><td>爆发</td><td>0</td><td>自己与同区至多两名同伴各恢复 2 生命，可扶起</td></tr>
+<tr id="art-C15"><td>C15</td><td>救难</td><td>疗</td><td>6</td><td>爆发</td><td>0</td><td>自己与同区至多两名同伴各恢复 3 生命，可扶起</td></tr>
+<tr id="art-C16"><td>C16</td><td>护壁</td><td>盾</td><td>2</td><td>通用</td><td>0</td><td>自己或同区一名清醒同伴获得 2 盾</td></tr>
+<tr id="art-C17"><td>C17</td><td>坚壁</td><td>盾</td><td>3</td><td>通用</td><td>0</td><td>自己或同区一名清醒同伴获得 3 盾</td></tr>
+<tr id="art-C18"><td>C18</td><td>护阵</td><td>盾</td><td>4</td><td>爆发</td><td>0</td><td>自己和同区至多两名清醒同伴各获得 2 盾</td></tr>
+<tr id="art-C19"><td>C19</td><td>城垣</td><td>盾</td><td>6</td><td>爆发</td><td>0</td><td>自己和同区所有清醒同伴各获得 3 盾</td></tr>
+<tr id="art-C20"><td>C20</td><td>扶风</td><td>援</td><td>2</td><td>通用</td><td>0</td><td>自己与同区一名清醒同伴各恢复 1 体力，不能擦掉支出记录</td></tr>
+<tr id="art-C21"><td>C21</td><td>救援</td><td>援</td><td>2</td><td>通用</td><td>0</td><td>把相邻区一名自愿的同伴沿合法通路拉回自己所在区，可带倒地者。强制固定者无效，照算地形</td></tr>
+<tr id="art-C22"><td>C22</td><td>远程支护</td><td>援</td><td>2</td><td>通用</td><td>0</td><td>同区或相邻区一名可见清醒同伴获得 1 盾并恢复 1 体力，不能选自己</td></tr>
 </tbody></table></div>
 <p>双目标每人 1／2／3／4 点，分别花 2／3／5／6 点。单体火战技打 3 点，遇冰能融化到 6。双目标各打 2，只有一名带冰时合计也是 6，但少一个敌人就只打 4。两个敌人都带冰，双目标更有价值。相同预算能把选择留给队伍的铺垫。</p></section>
 <section id="arts3"><div class="kicker">战技与爆发</div><h2>3　即时技法</h2><p>按编号从上往下只是为了找表。建卡时把两项即时技法的先后顺序写死，结算按卡上顺序。除提到宣告、付款或命中前的条目外，主式先完整结算，技法再生效。治疗、盾和位移按生效时的位置判断。推拉受固定、地形与场景限制。额外移动、换位与腾挪都遵守总纲的移动上限。对同一目标，本招的推拉和反应推拉合计至多一区，不能先推再拉。固定、冻结等按总纲处理。转核和额外种荚在同一张卡上时，先处理触发反应产生的核。</p>
 <div class="scroll"><table><thead>
 <tr><th>编号</th><th>技法</th><th>点数</th><th>类别</th><th>主式</th><th>限制</th><th>实际效果</th></tr>
 </thead><tbody>
-<tr><td>X01</td><td>推开</td><td>1</td><td>位移</td><td>单双</td><td>通用</td><td>主目标沿通路退出一区。和本击超载合计最多推一区</td></tr>
-<tr><td>X02</td><td>牵引</td><td>1</td><td>位移</td><td>单双</td><td>通用</td><td>把相邻区的主目标拉进自己区。若为双目标，可一并拉入该次的另一直接目标</td></tr>
-<tr><td>X03</td><td>换位</td><td>1</td><td>位移</td><td>单双疗盾</td><td>通用</td><td>与相邻区一名自愿且能移动的队友沿通路交换位置，双方照算地形，自己占额外移动</td></tr>
-<tr><td>X04</td><td>送行</td><td>1</td><td>位移</td><td>单双疗盾</td><td>通用</td><td>让同区一名清醒队友自愿移动一区，照付爬、游、滑费用</td></tr>
-<tr><td>X05</td><td>突进</td><td>1</td><td>位移</td><td>单双</td><td>通用</td><td>结算后可沿平路前进至主目标受击时所在的相邻区，占额外移动</td></tr>
-<tr><td>X06</td><td>腾空下击</td><td>1</td><td>位移</td><td>单</td><td>通用</td><td>宣告时若主目标在相邻低处，可沿合法通路下落至敌区再打。免 1 路费，占额外移动。没能抵达就失去本次攻击，仍付费</td></tr>
-<tr><td>X07</td><td>转核</td><td>1</td><td>位移</td><td>单双</td><td>草</td><td>把主目标区在命中前已有且仍在的一枚草原核移到相邻区，保留格数。超限照常引爆</td></tr>
-<tr><td>X08</td><td>薄盾</td><td>1</td><td>防护</td><td>单双群疗援</td><td>通用</td><td>给自己或同区一名清醒同伴 1 盾</td></tr>
-<tr><td>X09</td><td>成盾</td><td>2</td><td>防护</td><td>单双疗援</td><td>通用</td><td>给自己或同区一名清醒同伴 2 盾。和结晶可分给不同人</td></tr>
-<tr><td>X10</td><td>缝合</td><td>1</td><td>救护</td><td>单盾援</td><td>通用</td><td>自己或同区一名清醒同伴恢复 1 生命，不能扶起</td></tr>
-<tr><td>X11</td><td>回春</td><td>2</td><td>救护</td><td>单盾援</td><td>通用</td><td>自己或同区一名同伴恢复 2 生命，可以扶起</td></tr>
-<tr><td>X12</td><td>净洗</td><td>1</td><td>救护</td><td>单双疗盾援</td><td>通用</td><td>清除自己或同区一名清醒同伴身上的一种普通附着，不清复合状态、冻结或专有标记</td></tr>
-<tr><td>X13</td><td>喘息</td><td>1</td><td>救护</td><td>单双群疗盾</td><td>通用</td><td>同区一名清醒队友恢复 1 体力，保留本轮支出勾</td></tr>
-<tr><td>X14</td><td>拨弦</td><td>2</td><td>调度</td><td>单双疗盾援</td><td>通用</td><td>经同意把池中一枚未花的骰改成一名清醒队友的本色。没有余骰就跳过</td></tr>
-<tr><td>X15</td><td>传能</td><td>2</td><td>调度</td><td>单双疗盾援</td><td>通用</td><td>同区一名清醒队友获得 1 能量，上限 2。不能给自己，不能当场插队</td></tr>
-<tr><td>X16</td><td>额外种荚</td><td>2</td><td>调度</td><td>单</td><td>草</td><td>在主目标命中位置放一枚己方草原核②。先放反应产生的核，本项不算触发反应</td></tr>
-<tr><td>X17</td><td>破岩</td><td>1</td><td>变式</td><td>单</td><td>岩</td><td>若主目标原有岩甲且本击拆掉一层，给自己 1 盾。否则可把同区一名可移动的普通敌人推一区</td></tr>
-<tr><td>X18</td><td>碎冰重砸</td><td>2</td><td>变式</td><td>单</td><td>非岩</td><td>仅限非岩。主目标被冻结时可按钝击优先碎冰，另加 3 物理并解冻，不挂元素或再反应。直接伤害仍为本色</td></tr>
-<tr><td>X19</td><td>借色</td><td>1</td><td>变式</td><td>单双</td><td>风</td><td>宣告时从自己或同区自愿同伴的普通水火冰雷附着借色，不擦除。可将全部直伤改成该色。只查一次附着，无额外风伤或扩散。无合适颜色就打风</td></tr>
-<tr><td>X20</td><td>净化</td><td>2</td><td>救护</td><td>单疗盾援</td><td>通用</td><td>移除自己或同区一名清醒同伴的感电、燃烧或物理易伤之一，再给此人恢复 1 生命。不能解除冻结和专有标记</td></tr>
+<tr id="art-X01"><td>X01</td><td>推开</td><td>1</td><td>位移</td><td>单双</td><td>通用</td><td>主目标沿通路退出一区。和本击超载合计最多推一区</td></tr>
+<tr id="art-X02"><td>X02</td><td>牵引</td><td>1</td><td>位移</td><td>单双</td><td>通用</td><td>把相邻区的主目标拉进自己区。若为双目标，可一并拉入该次的另一直接目标</td></tr>
+<tr id="art-X03"><td>X03</td><td>换位</td><td>1</td><td>位移</td><td>单双疗盾</td><td>通用</td><td>与相邻区一名自愿且能移动的队友沿通路交换位置，双方照算地形，自己占额外移动</td></tr>
+<tr id="art-X04"><td>X04</td><td>送行</td><td>1</td><td>位移</td><td>单双疗盾</td><td>通用</td><td>让同区一名清醒队友自愿移动一区，照付爬、游、滑费用</td></tr>
+<tr id="art-X05"><td>X05</td><td>突进</td><td>1</td><td>位移</td><td>单双</td><td>通用</td><td>结算后可沿平路前进至主目标受击时所在的相邻区，占额外移动</td></tr>
+<tr id="art-X06"><td>X06</td><td>腾空下击</td><td>1</td><td>位移</td><td>单</td><td>通用</td><td>宣告时若主目标在相邻低处，可沿合法通路下落至敌区再打。免 1 路费，占额外移动。没能抵达就失去本次攻击，仍付费</td></tr>
+<tr id="art-X07"><td>X07</td><td>转核</td><td>1</td><td>位移</td><td>单双</td><td>草</td><td>把主目标区在命中前已有且仍在的一枚草原核移到相邻区，保留格数。超限照常引爆</td></tr>
+<tr id="art-X08"><td>X08</td><td>薄盾</td><td>1</td><td>防护</td><td>单双群疗援</td><td>通用</td><td>给自己或同区一名清醒同伴 1 盾</td></tr>
+<tr id="art-X09"><td>X09</td><td>成盾</td><td>2</td><td>防护</td><td>单双疗援</td><td>通用</td><td>给自己或同区一名清醒同伴 2 盾。和结晶可分给不同人</td></tr>
+<tr id="art-X10"><td>X10</td><td>缝合</td><td>1</td><td>救护</td><td>单盾援</td><td>通用</td><td>自己或同区一名清醒同伴恢复 1 生命，不能扶起</td></tr>
+<tr id="art-X11"><td>X11</td><td>回春</td><td>2</td><td>救护</td><td>单盾援</td><td>通用</td><td>自己或同区一名同伴恢复 2 生命，可以扶起</td></tr>
+<tr id="art-X12"><td>X12</td><td>净洗</td><td>1</td><td>救护</td><td>单双疗盾援</td><td>通用</td><td>清除自己或同区一名清醒同伴身上的一种普通附着，不清复合状态、冻结或专有标记</td></tr>
+<tr id="art-X13"><td>X13</td><td>喘息</td><td>1</td><td>救护</td><td>单双群疗盾</td><td>通用</td><td>同区一名清醒队友恢复 1 体力，保留本轮支出勾</td></tr>
+<tr id="art-X14"><td>X14</td><td>拨弦</td><td>2</td><td>调度</td><td>单双疗盾援</td><td>通用</td><td>经同意把池中一枚未花的骰改成一名清醒队友的本色。没有余骰就跳过</td></tr>
+<tr id="art-X15"><td>X15</td><td>传能</td><td>2</td><td>调度</td><td>单双疗盾援</td><td>通用</td><td>同区一名清醒队友获得 1 能量，上限 2。不能给自己，不能当场插队</td></tr>
+<tr id="art-X16"><td>X16</td><td>额外种荚</td><td>2</td><td>调度</td><td>单</td><td>草</td><td>在主目标命中位置放一枚己方草原核②。先放反应产生的核，本项不算触发反应</td></tr>
+<tr id="art-X17"><td>X17</td><td>破岩</td><td>1</td><td>变式</td><td>单</td><td>岩</td><td>若主目标原有岩甲且本击拆掉一层，给自己 1 盾。否则可把同区一名可移动的普通敌人推一区</td></tr>
+<tr id="art-X18"><td>X18</td><td>碎冰重砸</td><td>2</td><td>变式</td><td>单</td><td>非岩</td><td>仅限非岩。主目标被冻结时可按钝击优先碎冰，另加 3 物理并解冻，不挂元素或再反应。直接伤害仍为本色</td></tr>
+<tr id="art-X19"><td>X19</td><td>借色</td><td>1</td><td>变式</td><td>单双</td><td>风</td><td>宣告时从自己或同区自愿同伴的普通水火冰雷附着借色，不擦除。可将全部直伤改成该色。只查一次附着，无额外风伤或扩散。无合适颜色就打风</td></tr>
+<tr id="art-X20"><td>X20</td><td>净化</td><td>2</td><td>救护</td><td>单疗盾援</td><td>通用</td><td>移除自己或同区一名清醒同伴的感电、燃烧或物理易伤之一，再给此人恢复 1 生命。不能解除冻结和专有标记</td></tr>
 </tbody></table></div></section>
-<section id="arts4"><div class="kicker">战技与爆发</div><h2>4　持续技法与特殊动作</h2><h3>一个记号，等一个时机</h3>
+<section id="arts4"><div class="kicker">战技与爆发</div><h2>4　持续技法与特殊动作</h2><div class="quicklinks"><a href="#art-reactions">反应技法</a><a href="#arts5">留场规则</a><a href="#arts11">七套打法</a></div><h3>一个记号，等一个时机</h3>
 <p><strong>留场</strong>用一张小纸片。写上谁放的、放在哪、等什么、什么时候收走。下表默认在施放者<strong>下一个实际回合结束</strong>时到期。写明本轮末或回合开始的优先。触发一次就收走，下一次施放同名技能不会刷新出两张。下文所有“追击”都按<a href="#arts5">第 5 节</a>办理。</p>
 <div class="scroll"><table><thead>
 <tr><th>编号</th><th>技法</th><th>点数</th><th>类别</th><th>主式</th><th>限制</th><th>实际效果</th></tr>
 </thead><tbody>
-<tr><td>X21</td><td>协同印</td><td>2</td><td>留场</td><td>单</td><td>通用</td><td>印在主目标。下次队友直接攻击它并完成结算，若它仍在场，追击 1 点本色，可附着。此印在自己下回合开始就到期</td></tr>
-<tr><td>X22</td><td>巡弋召唤</td><td>3</td><td>留场</td><td>单双疗盾援</td><td>通用</td><td>在本区或相邻可见区放召唤物。本轮末以它为视点，对当地一名可见敌人追击 2 点本色，可附着。没有敌人也移除</td></tr>
-<tr><td>X23</td><td>旋环</td><td>2</td><td>留场</td><td>单双疗盾援</td><td>通用</td><td>放在自己身边。自己下一次主动移入有敌人的区域后，对当地一名可见敌人追击 1 点本色，可附着</td></tr>
-<tr><td>X24</td><td>反应连印</td><td>2</td><td>留场</td><td>单</td><td>通用</td><td>标记主目标。队友下一次直接攻击它且在它身上引发反应后，对仍在的它追击 2 点本色，不附着</td></tr>
-<tr><td>X25</td><td>伏雷</td><td>2</td><td>留场</td><td>单双疗盾援</td><td>通用</td><td>在本区或相邻可见区埋设。第一名主动走入的敌人走完该段后，追击它 2 点本色，不附着。推拉不触发</td></tr>
-<tr><td>X26</td><td>守势反击</td><td>2</td><td>留场</td><td>单盾援</td><td>通用</td><td>下次敌人直击自己时减伤 1。若受击后仍清醒且对方在同区或相邻可见区，对它追击 1 点本色，不附着</td></tr>
-<tr><td>X27</td><td>诱饵</td><td>2</td><td>留场</td><td>单疗盾援</td><td>通用</td><td>自己所在区置诱饵。下次该区普通敌人对区内玩家单体直击时，受击者减伤 2。仍命中和附着，不改点名</td></tr>
-<tr><td>X28</td><td>岩造物</td><td>2</td><td>留场</td><td>单疗盾援</td><td>岩</td><td>在本区或相邻可见区立柱。下次该区同伴或自己受直击时减伤 2，或有人从该区攀爬时免 1 路费。先发生者用掉柱子</td></tr>
-<tr><td>X29</td><td>疗愈领域</td><td>2</td><td>留场</td><td>单盾援</td><td>通用</td><td>以自己当前区域为定点。本轮末当地至多两名清醒己方各恢复 1 生命，不能扶起</td></tr>
-<tr><td>X30</td><td>鼓舞领域</td><td>2</td><td>留场</td><td>单疗盾援</td><td>通用</td><td>本区放领域。下一名在这里直接攻击的队友，若生命不超过 5，在攻击前回 2 生命，否则本击主目标增伤 1</td></tr>
-<tr><td>X31</td><td>附魔</td><td>2</td><td>留场</td><td>单疗盾援</td><td>通用</td><td>选自己或同区一名清醒同伴。其下次普通物理攻击可改成施法者本色 2 点。不得用于重击，钝击仅看新属性。照常付普攻费</td></tr>
-<tr><td>X32</td><td>变换架势</td><td>2</td><td>留场</td><td>单疗盾援</td><td>通用</td><td>自己下次普攻可按同区近战打 2 本色，或按相邻远射打 1 本色。均非重击，照常花骰和充能</td></tr>
-<tr><td>X33</td><td>减抗</td><td>1</td><td>留场</td><td>单</td><td>通用</td><td>标记主目标。下一次队友直接对它造成此技能本色伤害时，仅该次此色抗视作常。常、弱、免不变</td></tr>
-<tr><td>X34</td><td>涌流</td><td>2</td><td>留场</td><td>单疗盾援</td><td>通用</td><td>交给同区一名清醒队友。他下次直接攻击时，若从放牌到宣告前曾实际增减生命，本击主目标增伤 2，否则增伤 1</td></tr>
-<tr><td>X35</td><td>余震蓄势</td><td>3</td><td>留场</td><td>单</td><td>爆发</td><td>悬在主目标旁。本轮末对它追击 2 物理。期间若队友直接命中过它，改为 3 物理。非钝击，不附着</td></tr>
-<tr><td>X36</td><td>架盾待发</td><td>1</td><td>留场</td><td>单盾援</td><td>通用</td><td>下次自己带盾受直击时，该击即使打破盾也能抵消一次推拉。若没有推拉，仍移除此牌</td></tr>
-<tr><td>X37</td><td>夜行</td><td>1</td><td>留场</td><td>单双群疗盾援</td><td>通用</td><td>自己下次冲刺少付 1 体力，仍占额外移动。游泳、攀爬、滑翔路费照旧</td></tr>
-<tr><td>X38</td><td>燃血</td><td>1</td><td>留场</td><td>单</td><td>通用</td><td>付款时另失去 1 生命，至少留 1。自己下次非重击的普攻若命中，主目标增伤 2。未用也不退生命</td></tr>
-<tr><td>X39</td><td>契印</td><td>1</td><td>留场</td><td>单</td><td>通用</td><td>自己下一次受治疗时少回 1 生命。若拦下 1 点本来能回的生命，给同区一名清醒队友 2 盾。不影响首领的生命之契</td></tr>
-<tr><td>X40</td><td>接力弹</td><td>2</td><td>留场</td><td>单</td><td>通用</td><td>标记主目标。下一位直接攻击它的队友结算后，若目标仍在，向它同区另一名可见敌人追击 2 点本色，不附着</td></tr>
+<tr id="art-X21"><td>X21</td><td>协同印</td><td>2</td><td>留场</td><td>单</td><td>通用</td><td>印在主目标。下次队友直接攻击它并完成结算，若它仍在场，追击 1 点本色，可附着。此印在自己下回合开始就到期</td></tr>
+<tr id="art-X22"><td>X22</td><td>巡弋召唤</td><td>3</td><td>留场</td><td>单双疗盾援</td><td>通用</td><td>在本区或相邻可见区放召唤物。本轮末以它为视点，对当地一名可见敌人追击 2 点本色，可附着。没有敌人也移除</td></tr>
+<tr id="art-X23"><td>X23</td><td>旋环</td><td>2</td><td>留场</td><td>单双疗盾援</td><td>通用</td><td>放在自己身边。自己下一次主动移入有敌人的区域后，对当地一名可见敌人追击 1 点本色，可附着</td></tr>
+<tr id="art-X24"><td>X24</td><td>反应连印</td><td>2</td><td>留场</td><td>单</td><td>通用</td><td>标记主目标。队友下一次直接攻击它且在它身上引发反应后，对仍在的它追击 2 点本色，不附着</td></tr>
+<tr id="art-X25"><td>X25</td><td>伏雷</td><td>2</td><td>留场</td><td>单双疗盾援</td><td>通用</td><td>在本区或相邻可见区埋设。第一名主动走入的敌人走完该段后，追击它 2 点本色，不附着。推拉不触发</td></tr>
+<tr id="art-X26"><td>X26</td><td>守势反击</td><td>2</td><td>留场</td><td>单盾援</td><td>通用</td><td>下次敌人直击自己时减伤 1。若受击后仍清醒且对方在同区或相邻可见区，对它追击 1 点本色，不附着</td></tr>
+<tr id="art-X27"><td>X27</td><td>诱饵</td><td>2</td><td>留场</td><td>单疗盾援</td><td>通用</td><td>自己所在区置诱饵。下次该区普通敌人对区内玩家单体直击时，受击者减伤 2。仍命中和附着，不改点名</td></tr>
+<tr id="art-X28"><td>X28</td><td>岩造物</td><td>2</td><td>留场</td><td>单疗盾援</td><td>岩</td><td>在本区或相邻可见区立柱。下次该区同伴或自己受直击时减伤 2，或有人从该区攀爬时免 1 路费。先发生者用掉柱子</td></tr>
+<tr id="art-X29"><td>X29</td><td>疗愈领域</td><td>2</td><td>留场</td><td>单盾援</td><td>通用</td><td>以自己当前区域为定点。本轮末当地至多两名清醒己方各恢复 1 生命，不能扶起</td></tr>
+<tr id="art-X30"><td>X30</td><td>鼓舞领域</td><td>2</td><td>留场</td><td>单疗盾援</td><td>通用</td><td>本区放领域。下一名在这里直接攻击的队友，若生命不超过 5，在攻击前回 2 生命，否则本击主目标增伤 1</td></tr>
+<tr id="art-X31"><td>X31</td><td>附魔</td><td>2</td><td>留场</td><td>单疗盾援</td><td>通用</td><td>选自己或同区一名清醒同伴。其下次普通物理攻击可改成施法者本色 2 点。不得用于重击，钝击仅看新属性。照常付普攻费</td></tr>
+<tr id="art-X32"><td>X32</td><td>变换架势</td><td>2</td><td>留场</td><td>单疗盾援</td><td>通用</td><td>自己下次普攻可按同区近战打 2 本色，或按相邻远射打 1 本色。均非重击，照常花骰和充能</td></tr>
+<tr id="art-X33"><td>X33</td><td>减抗</td><td>1</td><td>留场</td><td>单</td><td>通用</td><td>标记主目标。下一次队友直接对它造成此技能本色伤害时，仅该次此色抗视作常。常、弱、免不变</td></tr>
+<tr id="art-X34"><td>X34</td><td>涌流</td><td>2</td><td>留场</td><td>单疗盾援</td><td>通用</td><td>交给同区一名清醒队友。他下次直接攻击时，若从放牌到宣告前曾实际增减生命，本击主目标增伤 2，否则增伤 1</td></tr>
+<tr id="art-X35"><td>X35</td><td>余震蓄势</td><td>3</td><td>留场</td><td>单</td><td>爆发</td><td>悬在主目标旁。本轮末对它追击 2 物理。期间若队友直接命中过它，改为 3 物理。非钝击，不附着</td></tr>
+<tr id="art-X36"><td>X36</td><td>架盾待发</td><td>1</td><td>留场</td><td>单盾援</td><td>通用</td><td>下次自己带盾受直击时，该击即使打破盾也能抵消一次推拉。若没有推拉，仍移除此牌</td></tr>
+<tr id="art-X37"><td>X37</td><td>夜行</td><td>1</td><td>留场</td><td>单双群疗盾援</td><td>通用</td><td>自己下次冲刺少付 1 体力，仍占额外移动。游泳、攀爬、滑翔路费照旧</td></tr>
+<tr id="art-X38"><td>X38</td><td>燃血</td><td>1</td><td>留场</td><td>单</td><td>通用</td><td>付款时另失去 1 生命，至少留 1。自己下次非重击的普攻若命中，主目标增伤 2。未用也不退生命</td></tr>
+<tr id="art-X39"><td>X39</td><td>契印</td><td>1</td><td>留场</td><td>单</td><td>通用</td><td>自己下一次受治疗时少回 1 生命。若拦下 1 点本来能回的生命，给同区一名清醒队友 2 盾。不影响首领的生命之契</td></tr>
+<tr id="art-X40"><td>X40</td><td>接力弹</td><td>2</td><td>留场</td><td>单</td><td>通用</td><td>标记主目标。下一位直接攻击它的队友结算后，若目标仍在，向它同区另一名可见敌人追击 2 点本色，不附着</td></tr>
 </tbody></table></div>
 <h3>更多施放方法与元素专长</h3>
 <p>这里也有留场技法，仍占同一张牌。特定元素能直接选用该属性下的做法。其他属性可用通用条目表现类似的战斗风格。例如草系守林人用 X26 做荆棘反击，雷系守卫也可以用同一条做反击。公开表中的要件不变。</p>
 <div class="scroll"><table><thead>
 <tr><th>编号</th><th>技法</th><th>点数</th><th>类别</th><th>主式</th><th>限制</th><th>实际效果</th></tr>
 </thead><tbody>
-<tr><td>X41</td><td>蓄力射击</td><td>1</td><td>变式</td><td>单</td><td>通用</td><td>若本回合还没有主动移动，宣告时可放弃本回合全部主动移动，将本次直击射程延长到两条连线，仍须可见</td></tr>
-<tr><td>X42</td><td>折返多段</td><td>1</td><td>变式</td><td>单</td><td>通用</td><td>直击至少 2 点。宣告时可把其中 1 点移给主目标同区另一名可见敌人。转出的 1 点是本色波及，不附着。主目标按剩余值增幅</td></tr>
-<tr><td>X43</td><td>双重供给</td><td>2</td><td>调度</td><td>疗盾援</td><td>爆发</td><td>同区至多两名不同清醒队友各回 1 体力。若只有一人，他也只回 1 点</td></tr>
-<tr><td>X44</td><td>落雷连携</td><td>2</td><td>留场</td><td>单</td><td>爆发</td><td>标记主目标。下一次自己在它身上触发反应后，若它仍在，追击 2 点本色，不附着。不能由本次施放触发</td></tr>
-<tr><td>X45</td><td>霜壳</td><td>1</td><td>防护</td><td>单双疗援</td><td>冰</td><td>若命中前主目标已冻结或自己站在冰面，给自己或同区一名清醒同伴 2 盾。没有主目标只看冰面</td></tr>
-<tr><td>X46</td><td>种火</td><td>1</td><td>留场</td><td>单双群疗盾援</td><td>火</td><td>同区一名清醒同伴的下一次直接攻击若引发蒸发、融化或燃烧，本击主目标增伤 1</td></tr>
-<tr><td>X47</td><td>雷引</td><td>1</td><td>调度</td><td>单双</td><td>雷</td><td>若本招的直击触发反应，重掷池中一枚未花的骰。须全队同意，接受新结果</td></tr>
-<tr><td>X48</td><td>潮汐</td><td>1</td><td>留场</td><td>单双盾援</td><td>水</td><td>自己或同区一名清醒同伴下次受治疗时多回复 1 生命，不能用于扶起</td></tr>
-</tbody></table></div></section>
+<tr id="art-X41"><td>X41</td><td>蓄力射击</td><td>1</td><td>变式</td><td>单</td><td>通用</td><td>若本回合还没有主动移动，宣告时可放弃本回合全部主动移动，将本次直击射程延长到两条连线，仍须可见</td></tr>
+<tr id="art-X42"><td>X42</td><td>折返多段</td><td>1</td><td>变式</td><td>单</td><td>通用</td><td>直击至少 2 点。宣告时可把其中 1 点移给主目标同区另一名可见敌人。转出的 1 点是本色波及，不附着。主目标按剩余值增幅</td></tr>
+<tr id="art-X43"><td>X43</td><td>双重供给</td><td>2</td><td>调度</td><td>疗盾援</td><td>爆发</td><td>同区至多两名不同清醒队友各回 1 体力。若只有一人，他也只回 1 点</td></tr>
+<tr id="art-X44"><td>X44</td><td>落雷连携</td><td>2</td><td>留场</td><td>单</td><td>爆发</td><td>标记主目标。下一次自己在它身上触发反应后，若它仍在，追击 2 点本色，不附着。不能由本次施放触发</td></tr>
+<tr id="art-X45"><td>X45</td><td>霜壳</td><td>1</td><td>防护</td><td>单双疗援</td><td>冰</td><td>若命中前主目标已冻结或自己站在冰面，给自己或同区一名清醒同伴 2 盾。没有主目标只看冰面</td></tr>
+<tr id="art-X46"><td>X46</td><td>种火</td><td>1</td><td>留场</td><td>单双群疗盾援</td><td>火</td><td>同区一名清醒同伴的下一次直接攻击若引发蒸发、融化或燃烧，本击主目标增伤 1</td></tr>
+<tr id="art-X47"><td>X47</td><td>雷引</td><td>1</td><td>调度</td><td>单双</td><td>雷</td><td>若本招的直击触发反应，重掷池中一枚未花的骰。须全队同意，接受新结果</td></tr>
+<tr id="art-X48"><td>X48</td><td>潮汐</td><td>1</td><td>留场</td><td>单双盾援</td><td>水</td><td>自己或同区一名清醒同伴下次受治疗时多回复 1 生命，不能用于扶起</td></tr>
+</tbody></table></div>
+<h3 id="art-reactions">七种反应的后手</h3>
+<p><strong>X49～X55 都是即时技法。</strong> 用一项技法的位置换取反应成功后的帮助。只看这次主式的直接目标，各区选人仍要看得见。直接目标中任一人发生指定主反应就能用一次，两人都触发也只用一次。追加、扩散传递、催核、轮末和追击不算。刷新已有状态也不算。火打感电时，若同时结两种反应，先声明哪一种是主反应。仅作为追加的超载不能发动退焰。先按总纲结算原反应，再按配方顺序处理技法。效果可以放弃，未触发不退设计点。</p>
+<div class="scroll"><table><thead>
+<tr><th>编号</th><th>技法</th><th>点数</th><th>类别</th><th>主式</th><th>限制</th><th>实际效果</th></tr>
+</thead><tbody>
+<tr id="art-X49"><td>X49</td><td>分泉</td><td>1</td><td>救护</td><td>单双</td><td>水</td><td>本招直击引发冻结或感电后，让同区或相邻区一名可见清醒队友恢复 2 生命。不能给自己或扶起倒地者</td></tr>
+<tr id="art-X50"><td>X50</td><td>退焰</td><td>1</td><td>位移</td><td>单双</td><td>火</td><td>本招直击引发超载或燃烧后，自己可沿平路离开当前区，进入一个没有敌人的相邻区。占额外移动，照算沿途危险</td></tr>
+<tr id="art-X51"><td>X51</td><td>雪径</td><td>1</td><td>救护</td><td>单双</td><td>冰</td><td>本招直击引发冻结或超导后，让同区或相邻区一名可见清醒队友恢复 1 体力。不擦掉本轮支出记录</td></tr>
+<tr id="art-X52"><td>X52</td><td>跨线</td><td>2</td><td>调度</td><td>单双</td><td>雷</td><td>本招直击引发感电、原激化或超激化后，同区或相邻区一名可见清醒队友获得 1 能量，上限 2。不能给自己、插队或抵本次费用</td></tr>
+<tr id="art-X53"><td>X53</td><td>催熟</td><td>1</td><td>变式</td><td>单双</td><td>草</td><td>本招直击引发绽放后，选一枚由该反应新生且仍在场的草原核②翻至①。本轮末若仍在，照常自然迸发。不能选旧核或技法另造的核</td></tr>
+<tr id="art-X54"><td>X54</td><td>接风</td><td>1</td><td>位移</td><td>单双</td><td>风</td><td>本招直击引发扩散后，一名相邻区可见、清醒且自愿的队友可沿平路走进自己区。照算地形危险，不能带倒地者</td></tr>
+<tr id="art-X55"><td>X55</td><td>送晶</td><td>1</td><td>防护</td><td>单双</td><td>岩</td><td>本招直击引发结晶时，可把其中一面结晶盾直接给相邻区一名可见清醒队友。原来的人不再获得这面盾，精通随所选盾走，不复制</td></tr>
+</tbody></table></div>
+<p><strong>两个特殊时点。</strong> X55 在分配结晶的当下选接收人，按那一刻的位置判定，不能事后搬走旧盾。X53 在自己的技法排到时认新核，若该核已因上限离场就跳过。新核即使翻到①也仍能在本轮末前被催动。X49～X55 不额外触发一次反应，也不生成留场牌。X50 与腾挪、冲刺共用额外一步。自愿移动的队友要能移动，按总纲处理冻结、固定和背负。</p>
+<p><strong>与旧技法怎样取舍。</strong> 需要稳定救人，就选 X11。想一边冻结敌人、一边照顾隔岸的清醒伙伴，可选 X49。队友总跟在身边，用 X15 传能更可靠。队友常在相邻区作战，才值得考虑 X52。队伍想等下一轮再超绽放，哪怕带着 X53 也可以不翻。</p></section>
 <section id="arts5"><div class="kicker">战技与爆发</div><h2>5　从付款到收牌</h2><h3>一次直接攻击</h3>
 <ol>
 <li>宣告 E 或 Q、哪一式、预选技法、目标顺序、移动通路和需要的天赋与装备。目标、距离、费用与给未行动同伴留骰都合法才付款。X38 先检查自己至少有 2 生命。若要使用 X06，须有合法下行通路、剩余额外移动和路费。X41 与远引都只改变攻击距离，不能把 X06 的相邻下落改成跨两区。可选项可以放弃，写了必付代价就必须支付。</li>
@@ -2336,53 +2466,53 @@ section[id^=snow] blockquote+p{margin-top:16px}
 <div class="scroll"><table><thead>
 <tr><th>元素</th><th>栏位</th><th>招式</th><th>配方</th><th>角色怎样用</th></tr>
 </thead><tbody>
-<tr><td>水</td><td>战技</td><td>渡灯引</td><td>C01 X21</td><td>拖曳一盏小灯，等同伴击中灯下的敌人</td></tr>
-<tr><td>水</td><td>爆发</td><td>潮声诊室</td><td>C14 X30</td><td>救起近处伤员，把甲板变成鼓舞领域</td></tr>
-<tr><td>火</td><td>战技</td><td>炭笔破晓</td><td>C02 X38</td><td>烧掉一截画笔，下一次普攻补上最后一笔</td></tr>
-<tr><td>火</td><td>爆发</td><td>巡炉长歌</td><td>C04 X23</td><td>提炉巡场，跟着自己向下一处敌群送火</td></tr>
-<tr><td>雷</td><td>战技</td><td>避雷针</td><td>C01 X26</td><td>用短枪引雷，挨打后回敬一次</td></tr>
-<tr><td>雷</td><td>爆发</td><td>万户同明</td><td>C04 X15</td><td>把电流分给队友，帮助他凑够爆发能量</td></tr>
-<tr><td>冰</td><td>战技</td><td>半山踏雪</td><td>C02 X06</td><td>借高差落到对手身边，沿路凝出冰棱</td></tr>
-<tr><td>冰</td><td>爆发</td><td>雪崩前一刻</td><td>C03 X35</td><td>把重剑悬在上空，为队友留下助推的机会</td></tr>
-<tr><td>草</td><td>战技</td><td>叶脉拓本</td><td>C01 X24</td><td>等同伴在画好的叶脉上触发反应</td></tr>
-<tr><td>草</td><td>爆发</td><td>林间值夜</td><td>C13 X22</td><td>先给伙伴止血，再让芽灯留在另一边守夜</td></tr>
-<tr><td>风</td><td>战技</td><td>剪彩</td><td>C02 X19</td><td>借队友身上的元素给剪纸染色</td></tr>
-<tr><td>风</td><td>爆发</td><td>逆风投递</td><td>C07 X02 X22</td><td>把两人拉到落点，让纸鸢本轮末俯冲</td></tr>
-<tr><td>岩</td><td>战技</td><td>碑阴</td><td>C01 X28</td><td>给住在绝壁下的邻居搭一道攀登支点</td></tr>
-<tr><td>岩</td><td>爆发</td><td>随船堡垒</td><td>C18 X31</td><td>给三人套盾，把一名剑手下次普攻改成岩伤</td></tr>
-<tr><td>水</td><td>两式</td><td>溯流桨</td><td>C02 / C02 X11</td><td>轻击划出水线，压桨时顺势捞起伤员</td></tr>
-<tr><td>火</td><td>两式</td><td>踏火台</td><td>C01 X05 / C02 X27</td><td>点按跃进，长按竖起假人替同伴吸引火力</td></tr>
-<tr><td>雷</td><td>两式</td><td>调律叉</td><td>C01 X47 / C02 X32</td><td>先试听和声，蓄足电后切换近远架势</td></tr>
-<tr><td>冰</td><td>两式</td><td>雪线以下</td><td>C16 / C02 X09</td><td>点按护一人，长按时先打再护</td></tr>
-<tr><td>草</td><td>两式</td><td>护圃人</td><td>C01 X07 / C02 X16</td><td>轻移旧核，长按再种下一枚</td></tr>
-<tr><td>风</td><td>两式</td><td>渡峡索</td><td>C21 / C08 X02</td><td>先选要救人还是把敌人一并卷回来</td></tr>
-<tr><td>岩</td><td>两式</td><td>矿灯守夜</td><td>C01 X17 / C17 X36</td><td>敲岩拆甲，站稳时用盾扛下冲势</td></tr>
-<tr><td>水</td><td>战技</td><td>泡沫线</td><td>C16 X48</td><td>护住同伴，等下一次治疗</td></tr>
-<tr><td>火</td><td>爆发</td><td>终场火树</td><td>C11 X46</td><td>火星扫过三人，留给下一位搭档一枚火种</td></tr>
-<tr><td>雷</td><td>爆发</td><td>叩关</td><td>C04 X40</td><td>让队友把电流从门卫身上弹到第二人</td></tr>
-<tr><td>冰</td><td>战技</td><td>碎釉</td><td>C01 X18</td><td>用冰锤敲开先前冻结的外壳</td></tr>
-<tr><td>草</td><td>爆发</td><td>回生花房</td><td>C04 X29</td><td>草花扎根脚下，轮末替两位清醒者回一点生命</td></tr>
-<tr><td>风</td><td>战技</td><td>双面信</td><td>C02 X42</td><td>沿折痕把一张信笺分给同区的两个收件人</td></tr>
-<tr><td>岩</td><td>爆发</td><td>磨盘阵</td><td>C03 X17 X25</td><td>击碎目标的岩甲，在另一处岩道设伏</td></tr>
+<tr><td>水</td><td>战技</td><td>渡灯引</td><td><a href="#art-C01">C01</a> <a href="#art-X21">X21</a></td><td>拖曳一盏小灯，等同伴击中灯下的敌人</td></tr>
+<tr><td>水</td><td>爆发</td><td>潮声诊室</td><td><a href="#art-C14">C14</a> <a href="#art-X30">X30</a></td><td>救起近处伤员，把甲板变成鼓舞领域</td></tr>
+<tr><td>火</td><td>战技</td><td>炭笔破晓</td><td><a href="#art-C02">C02</a> <a href="#art-X38">X38</a></td><td>烧掉一截画笔，下一次普攻补上最后一笔</td></tr>
+<tr><td>火</td><td>爆发</td><td>巡炉长歌</td><td><a href="#art-C04">C04</a> <a href="#art-X23">X23</a></td><td>提炉巡场，跟着自己向下一处敌群送火</td></tr>
+<tr><td>雷</td><td>战技</td><td>避雷针</td><td><a href="#art-C01">C01</a> <a href="#art-X26">X26</a></td><td>用短枪引雷，挨打后回敬一次</td></tr>
+<tr><td>雷</td><td>爆发</td><td>万户同明</td><td><a href="#art-C04">C04</a> <a href="#art-X15">X15</a></td><td>把电流分给队友，帮助他凑够爆发能量</td></tr>
+<tr><td>冰</td><td>战技</td><td>半山踏雪</td><td><a href="#art-C02">C02</a> <a href="#art-X06">X06</a></td><td>借高差落到对手身边，沿路凝出冰棱</td></tr>
+<tr><td>冰</td><td>爆发</td><td>雪崩前一刻</td><td><a href="#art-C03">C03</a> <a href="#art-X35">X35</a></td><td>把重剑悬在上空，为队友留下助推的机会</td></tr>
+<tr><td>草</td><td>战技</td><td>叶脉拓本</td><td><a href="#art-C01">C01</a> <a href="#art-X24">X24</a></td><td>等同伴在画好的叶脉上触发反应</td></tr>
+<tr><td>草</td><td>爆发</td><td>林间值夜</td><td><a href="#art-C13">C13</a> <a href="#art-X22">X22</a></td><td>先给伙伴止血，再让芽灯留在另一边守夜</td></tr>
+<tr><td>风</td><td>战技</td><td>剪彩</td><td><a href="#art-C02">C02</a> <a href="#art-X19">X19</a></td><td>借队友身上的元素给剪纸染色</td></tr>
+<tr><td>风</td><td>爆发</td><td>逆风投递</td><td><a href="#art-C07">C07</a> <a href="#art-X02">X02</a> <a href="#art-X22">X22</a></td><td>把两人拉到落点，让纸鸢本轮末俯冲</td></tr>
+<tr><td>岩</td><td>战技</td><td>碑阴</td><td><a href="#art-C01">C01</a> <a href="#art-X28">X28</a></td><td>给住在绝壁下的邻居搭一道攀登支点</td></tr>
+<tr><td>岩</td><td>爆发</td><td>随船堡垒</td><td><a href="#art-C18">C18</a> <a href="#art-X31">X31</a></td><td>给三人套盾，把一名剑手下次普攻改成岩伤</td></tr>
+<tr><td>水</td><td>两式</td><td>溯流桨</td><td><a href="#art-C02">C02</a> / <a href="#art-C02">C02</a> <a href="#art-X11">X11</a></td><td>轻击划出水线，压桨时顺势捞起伤员</td></tr>
+<tr><td>火</td><td>两式</td><td>踏火台</td><td><a href="#art-C01">C01</a> <a href="#art-X05">X05</a> / <a href="#art-C02">C02</a> <a href="#art-X27">X27</a></td><td>点按跃进，长按竖起假人替同伴吸引火力</td></tr>
+<tr><td>雷</td><td>两式</td><td>调律叉</td><td><a href="#art-C01">C01</a> <a href="#art-X47">X47</a> / <a href="#art-C02">C02</a> <a href="#art-X32">X32</a></td><td>先试听和声，蓄足电后切换近远架势</td></tr>
+<tr><td>冰</td><td>两式</td><td>雪线以下</td><td><a href="#art-C16">C16</a> / <a href="#art-C02">C02</a> <a href="#art-X09">X09</a></td><td>点按护一人，长按时先打再护</td></tr>
+<tr><td>草</td><td>两式</td><td>护圃人</td><td><a href="#art-C01">C01</a> <a href="#art-X07">X07</a> / <a href="#art-C02">C02</a> <a href="#art-X16">X16</a></td><td>轻移旧核，长按再种下一枚</td></tr>
+<tr><td>风</td><td>两式</td><td>渡峡索</td><td><a href="#art-C21">C21</a> / <a href="#art-C08">C08</a> <a href="#art-X02">X02</a></td><td>先选要救人还是把敌人一并卷回来</td></tr>
+<tr><td>岩</td><td>两式</td><td>矿灯守夜</td><td><a href="#art-C01">C01</a> <a href="#art-X17">X17</a> / <a href="#art-C17">C17</a> <a href="#art-X36">X36</a></td><td>敲岩拆甲，站稳时用盾扛下冲势</td></tr>
+<tr><td>水</td><td>战技</td><td>泡沫线</td><td><a href="#art-C16">C16</a> <a href="#art-X48">X48</a></td><td>护住同伴，等下一次治疗</td></tr>
+<tr><td>火</td><td>爆发</td><td>终场火树</td><td><a href="#art-C11">C11</a> <a href="#art-X46">X46</a></td><td>火星扫过三人，留给下一位搭档一枚火种</td></tr>
+<tr><td>雷</td><td>爆发</td><td>叩关</td><td><a href="#art-C04">C04</a> <a href="#art-X40">X40</a></td><td>让队友把电流从门卫身上弹到第二人</td></tr>
+<tr><td>冰</td><td>战技</td><td>碎釉</td><td><a href="#art-C01">C01</a> <a href="#art-X18">X18</a></td><td>用冰锤敲开先前冻结的外壳</td></tr>
+<tr><td>草</td><td>爆发</td><td>回生花房</td><td><a href="#art-C04">C04</a> <a href="#art-X29">X29</a></td><td>草花扎根脚下，轮末替两位清醒者回一点生命</td></tr>
+<tr><td>风</td><td>战技</td><td>双面信</td><td><a href="#art-C02">C02</a> <a href="#art-X42">X42</a></td><td>沿折痕把一张信笺分给同区的两个收件人</td></tr>
+<tr><td>岩</td><td>爆发</td><td>磨盘阵</td><td><a href="#art-C03">C03</a> <a href="#art-X17">X17</a> <a href="#art-X25">X25</a></td><td>击碎目标的岩甲，在另一处岩道设伏</td></tr>
 </tbody></table></div></section>
 <section id="arts8"><div class="kicker">战技与爆发</div><h2>8　用旧招校准</h2><p>通用战技就是 C03，通用爆发就是 C06。下面列出<a href="#rules8">第 07 章</a>原有招式的等价配方，用于检验同价位的能力。已有角色按星级重抄直伤，保留招名、原有用语和对应的特殊判定。</p>
 <div class="scroll"><table><thead>
 <tr><th>元素</th><th>栏位</th><th>第07章招式</th><th>配方</th></tr>
 </thead><tbody>
-<tr><td>水</td><td>战技</td><td>回潮</td><td>C01 X11</td></tr>
-<tr><td>火</td><td>战技</td><td>引线</td><td>C02 X01</td></tr>
-<tr><td>雷</td><td>战技</td><td>换相</td><td>C02 X03</td></tr>
-<tr><td>冰</td><td>战技</td><td>霜阶</td><td>C02 X04</td></tr>
-<tr><td>草</td><td>战技</td><td>缠枝</td><td>C02 X07</td></tr>
-<tr><td>风</td><td>战技</td><td>回廊</td><td>C08</td></tr>
-<tr><td>岩</td><td>战技</td><td>护坡</td><td>C02 X08</td></tr>
-<tr><td>水</td><td>爆发</td><td>满舱灯</td><td>C15</td></tr>
-<tr><td>火</td><td>爆发</td><td>双炬</td><td>C10</td></tr>
-<tr><td>雷</td><td>爆发</td><td>接天线</td><td>C04 X14</td></tr>
-<tr><td>冰</td><td>爆发</td><td>雪线</td><td>C04 X09</td></tr>
-<tr><td>草</td><td>爆发</td><td>散种</td><td>C04 X16</td></tr>
-<tr><td>风</td><td>爆发</td><td>归帆</td><td>C09 X02</td></tr>
-<tr><td>岩</td><td>爆发</td><td>石垒</td><td>C19</td></tr>
+<tr><td>水</td><td>战技</td><td>回潮</td><td><a href="#art-C01">C01</a> <a href="#art-X11">X11</a></td></tr>
+<tr><td>火</td><td>战技</td><td>引线</td><td><a href="#art-C02">C02</a> <a href="#art-X01">X01</a></td></tr>
+<tr><td>雷</td><td>战技</td><td>换相</td><td><a href="#art-C02">C02</a> <a href="#art-X03">X03</a></td></tr>
+<tr><td>冰</td><td>战技</td><td>霜阶</td><td><a href="#art-C02">C02</a> <a href="#art-X04">X04</a></td></tr>
+<tr><td>草</td><td>战技</td><td>缠枝</td><td><a href="#art-C02">C02</a> <a href="#art-X07">X07</a></td></tr>
+<tr><td>风</td><td>战技</td><td>回廊</td><td><a href="#art-C08">C08</a></td></tr>
+<tr><td>岩</td><td>战技</td><td>护坡</td><td><a href="#art-C02">C02</a> <a href="#art-X08">X08</a></td></tr>
+<tr><td>水</td><td>爆发</td><td>满舱灯</td><td><a href="#art-C15">C15</a></td></tr>
+<tr><td>火</td><td>爆发</td><td>双炬</td><td><a href="#art-C10">C10</a></td></tr>
+<tr><td>雷</td><td>爆发</td><td>接天线</td><td><a href="#art-C04">C04</a> <a href="#art-X14">X14</a></td></tr>
+<tr><td>冰</td><td>爆发</td><td>雪线</td><td><a href="#art-C04">C04</a> <a href="#art-X09">X09</a></td></tr>
+<tr><td>草</td><td>爆发</td><td>散种</td><td><a href="#art-C04">C04</a> <a href="#art-X16">X16</a></td></tr>
+<tr><td>风</td><td>爆发</td><td>归帆</td><td><a href="#art-C09">C09</a> <a href="#art-X02">X02</a></td></tr>
+<tr><td>岩</td><td>爆发</td><td>石垒</td><td><a href="#art-C19">C19</a></td></tr>
 </tbody></table></div></section>
 <section id="arts9"><div class="kicker">战技与爆发</div><h2>9　主持人怎样审核一张新卡</h2><h3>先用两分钟查四件事</h3>
 <ol>
@@ -2419,7 +2549,62 @@ section[id^=snow] blockquote+p{margin-top:16px}
 <li><a href="https://wiki.biligame.com/ys/班尼特">鼓舞领域</a>、<a href="https://wiki.biligame.com/ys/芙宁娜">生命变化与气氛值</a>、<a href="https://wiki.biligame.com/ys/阿蕾奇诺">生命之契</a>、<a href="https://wiki.biligame.com/ys/优菈">积蓄后引爆</a>、<a href="https://wiki.biligame.com/ys/玛拉妮">夜魂加持</a>取各自的一次关键选择。X39 是自愿的简化契印，不能抵消、兼作或替换魔物与周本的同名机制。</li>
 </ul>
 <p><a href="#rules">回到规则总纲</a>　·　<a href="#audit2">查技能复核</a>　·　<a href="character.html">写进角色卡</a></p></section>
-<section id="relics"><div class="kicker">装备与奇物</div><h1>装备与奇物图鉴 · 把战利品带上桌</h1><div class="quicklinks"><a href="#relics2">名武</a><a href="#relics3">圣遗物</a><a href="#relics4">奇物</a><a href="#relics6">药剂</a><a href="#relics7">料理</a><a href="#relics9">价签与买卖</a></div><blockquote><a href="#rules">规则书 v0.18</a>　·　<a href="#heritage">角色志</a>　·　<a href="character.html">建卡器</a></blockquote>
+<section id="arts11"><div class="kicker">战技与爆发</div><h2>11　从七个开场各做一对招式</h2><div class="quicklinks"><a href="#heritage8">七个开场</a><a href="#arts1">预算</a><a href="#arts2">主式</a><a href="#arts3">即时技法</a><a href="#art-reactions">反应技法</a><a href="#arts5">留场规则</a></div><blockquote><a href="character.html">打开角色工坊</a>　·　<a href="#heritage8">七个开场</a>　·　<a href="#art-reactions">反应技法</a>　·　<a href="#arts5">留场规则</a></blockquote>
+<p>想先看看一个角色实际上怎样出手，就在工坊第 04 栏展开「按打法配一对招式」。先看对手和队友的位置，再想用哪个动作改变它。<strong>每行的基础配方都能给任意神之眼、职业和武器。</strong> 角色的出身提供动作的来由。表里的招式可以拆开拿，也可以把故事换成另一座城市的记忆。</p>
+<h3>先选队伍里缺的那一步</h3>
+<p>先在工坊选打法，或点元素预览按钮。预览只展示招式，不会改动人物卡。斜线前为点按，后为长按。没有斜线就是常规战技。在工坊里可以单独采用战技或爆发。采用后会替换对应栏的配方、名称与出招画面。手动编辑该招或换元素之前，可撤销最近一次替换。换成长地、背景或主职业不会重写已选技能。</p>
+<div class="scroll"><table><thead>
+<tr><th>打法</th><th>从哪一幕想起</th><th>战技名</th><th>战技配方</th><th>爆发名</th><th>爆发配方</th></tr>
+</thead><tbody>
+<tr><td>调整站位<a class="tryPair" href="character.html?style=0#loadout" target="_blank" rel="noopener">工坊预览 ↗</a></td><td>清泉镇的第三声哨</td><td>散开哨</td><td><a href="#art-C02">C02</a> <a href="#art-X04">X04</a></td><td>归队哨</td><td><a href="#art-C09">C09</a> <a href="#art-X02">X02</a></td></tr>
+<tr><td>营救伤员<a class="tryPair" href="character.html?style=1#loadout" target="_blank" rel="noopener">工坊预览 ↗</a></td><td>最后一盏霄灯</td><td>渡口留绳</td><td><a href="#art-C21">C21</a> / <a href="#art-C21">C21</a> <a href="#art-X11">X11</a></td><td>万家灯下</td><td><a href="#art-C04">C04</a> <a href="#art-X08">X08</a> <a href="#art-X10">X10</a></td></tr>
+<tr><td>分配骰与能量<a class="tryPair" href="character.html?style=2#loadout" target="_blank" rel="noopener">工坊预览 ↗</a></td><td>离岛的第二个姓名</td><td>改投</td><td><a href="#art-C01">C01</a> <a href="#art-X14">X14</a></td><td>务必亲收</td><td><a href="#art-C04">C04</a> <a href="#art-X15">X15</a></td></tr>
+<tr><td>守住一片区域<a class="tryPair" href="character.html?style=3#loadout" target="_blank" rel="noopener">工坊预览 ↗</a></td><td>林中小小的约定</td><td>叶下栖身</td><td><a href="#art-C02">C02</a> <a href="#art-X08">X08</a></td><td>守林夜灯</td><td><a href="#art-C08">C08</a> <a href="#art-X22">X22</a></td></tr>
+<tr><td>切换攻击距离<a class="tryPair" href="character.html?style=4#loadout" target="_blank" rel="noopener">工坊预览 ↗</a></td><td>颠倒的证物</td><td>取景框</td><td><a href="#art-C01">C01</a> <a href="#art-X32">X32</a></td><td>两份证言</td><td><a href="#art-C09">C09</a> <a href="#art-X13">X13</a></td></tr>
+<tr><td>进场与撤出<a class="tryPair" href="character.html?style=5#loadout" target="_blank" rel="noopener">工坊预览 ↗</a></td><td>没有织进去的人</td><td>穿针</td><td><a href="#art-C02">C02</a> <a href="#art-X05">X05</a></td><td>回身织火</td><td><a href="#art-C04">C04</a> <a href="#art-X23">X23</a></td></tr>
+<tr><td>承受第一击<a class="tryPair" href="character.html?style=6#loadout" target="_blank" rel="noopener">工坊预览 ↗</a></td><td>寄给机器的家书</td><td>回信机</td><td><a href="#art-C16">C16</a> / <a href="#art-C16">C16</a> <a href="#art-X26">X26</a></td><td>旧壳新心</td><td><a href="#art-C05">C05</a> <a href="#art-X08">X08</a></td></tr>
+</tbody></table></div>
+<h3>写进人物卡的动作</h3>
+<p>把下列两句话分别写在对应的招式旁。带上你自己的地名和物件。出招画面本身不造成伤害，不会赠送射程、治疗、附着或操作。</p>
+<div class="scroll"><table><thead>
+<tr><th>打法</th><th>战技画面</th><th>爆发画面</th><th>先与队友说好</th></tr>
+</thead><tbody>
+<tr><td>调整站位</td><td>吹响两记短哨，指给同伴一条路</td><td>第三声只吹半拍，把敌人引到自己这边</td><td>想把队友送走，用同区的 X04。要拉进两名敌人，先确认他们在同一个相邻区且可移动</td></tr>
+<tr><td>营救伤员</td><td>将灯绳的另一端抛到对岸，双手收索时顺手包扎</td><td>一排小灯绕过肩头，落到身旁的人手中</td><td>点按只能把人拉回。长按先拉后治，拉不回来就不能隔区治疗。爆发的 X10 也不能扶起人</td></tr>
+<tr><td>分配骰与能量</td><td>拔掉错投的签，给信封换个收件人</td><td>把最后一道封签拍在伙伴手心</td><td>战技付款后还要有余骰。爆发只给别人 1 能量，接收人仍得等自己行动并付完骰费</td></tr>
+<tr><td>守住一片区域</td><td>拨开叶子，替身旁的人遮住迎面一击</td><td>在两条兽径交会处挂一盏巡夜灯</td><td>爆发先打同区至多两人，再定召唤区。轮末那里没敌人就落空，先确认全队的追击牌归谁</td></tr>
+<tr><td>切换攻击距离</td><td>折起取景框，留一条近看或远看的刻线</td><td>两块碎片在灯下拼回原样</td><td>留好下回合的 1 枚普攻骰。架势打相邻目标时用远射，不能用来重击。爆发把体力给同区队友</td></tr>
+<tr><td>进场与撤出</td><td>针尖落到敌人脚下，自己拉紧长线</td><td>织带在身边绕一圈，等下一步再穿出去</td><td>爆发前留一次普通移动。旋环放好后主动进入有敌人的区域才能追击，单靠施放自身不触发</td></tr>
+<tr><td>承受第一击</td><td>展开机壳，长按时扣住反弹的簧片</td><td>旧机芯在掌心跳了一下，外壳仍护着身旁的人</td><td>反击只等施法者挨打。长按给别人盾，也要自己受到直击才可能追击。只有一张追击牌可留</td></tr>
+</tbody></table></div>
+<h3>想让反应决定下一步</h3>
+<p>每行只替换一个同价位置。匹配相应神之眼时，工坊会额外提供这个版本。若队伍不能稳定铺好元素，仍可选原版。换色后必须重查专属技法，原来的直伤和新技法不能都算成保底收益。</p>
+<div class="scroll"><table><thead>
+<tr><th>打法</th><th>元素</th><th>栏位</th><th>换下</th><th>换上</th><th>改过的画面</th><th>你放弃了什么</th></tr>
+</thead><tbody>
+<tr><td>调整站位</td><td>风</td><td>战技</td><td><a href="#art-X04">X04</a></td><td><a href="#art-X54">X54</a></td><td>哨音绕回，借扩散把邻区伙伴接到身边</td><td>从送出变为接入。没有可扩散的附着，就没有这一步</td></tr>
+<tr><td>营救伤员</td><td>水</td><td>爆发</td><td><a href="#art-X10">X10</a></td><td><a href="#art-X49">X49</a></td><td>灯中的水光沿冰纹或电光流向另一人</td><td>失去稳定自疗。冻结或感电才能给同区或邻区的清醒同伴回 2</td></tr>
+<tr><td>分配骰与能量</td><td>雷</td><td>爆发</td><td><a href="#art-X15">X15</a></td><td><a href="#art-X52">X52</a></td><td>封签接通了隔街的第二盏灯</td><td>队友能站得更远，但本击要引发感电、原激化或超激化</td></tr>
+<tr><td>守住一片区域</td><td>草</td><td>战技</td><td><a href="#art-X08">X08</a></td><td><a href="#art-X53">X53</a></td><td>叶尖一点，新生的种荚提前裂开</td><td>不再给盾。只有绽放新核能改到本轮末，队友催核的窗口也变短</td></tr>
+<tr><td>切换攻击距离</td><td>冰</td><td>爆发</td><td><a href="#art-X13">X13</a></td><td><a href="#art-X51">X51</a></td><td>沿着霜迹给远处的同伴指出一条近路</td><td>改为冻结或超导时才回体。能照料邻区，仍不能替人支付当前动作</td></tr>
+<tr><td>进场与撤出</td><td>火</td><td>战技</td><td><a href="#art-X05">X05</a></td><td><a href="#art-X50">X50</a></td><td>火针炸开，自己循线退回无人拦截的小径</td><td>失去向前突进。超载或燃烧后才可退向没有敌人的相邻平地</td></tr>
+<tr><td>承受第一击</td><td>岩</td><td>爆发</td><td><a href="#art-X08">X08</a></td><td><a href="#art-X55">X55</a></td><td>把一片结晶送到隔岸人的手里</td><td>不再给稳定的 1 盾。只有结晶才能改收件人，总盾量不增加</td></tr>
+</tbody></table></div>
+<h3>在工坊里自己改一招</h3>
+<ol>
+<li><strong>只换一招。</strong> 选「营救伤员」，按「只换战技」。另一栏如果原本是通用爆发，仍是单体 6 点本色伤害。预览里的「万家灯下」不会同时写进卡。</li>
+<li><strong>保留想要的那一半。</strong> 展开两式战技，把长按的 X11 换成「不添加」，保留 C21。点按仍是拉回一人，长按余 2 设计点。</li>
+<li><strong>按实际效果找。</strong> 在长按下点「按效果找能加入的技法」，搜「盾」，选 X09。现在两式都能拉回一人，长按另给自己或同区一名清醒同伴 2 盾。倒地者仍需急救。想扶人，就换回 X11。两个技法一起买要 6 点，超过长按上限。</li>
+<li><strong>拿装备复核。</strong> 预览里的原值用来判断增幅与技法条件。武器一行已含星级强化，主目标只读一格。两式的费用分开看，战斗时只能用其中一式。更换元素后，红色提示会指出需要替换的专属技法，修正后才能导出。</li>
+</ol>
+<h3>三次容易误读的施放</h3>
+<p><strong>隔岸救人。</strong> 3 级，水手剩 1 体力、0 能量，身旁有一名伤员，对岸还有一人倒地。长按「渡口留绳」花本色 1、任意 1 和最后 1 体力。C21 先把对岸那人拉回来，X11 再从同区选一人恢复 2 生命，最后自己充能到 1。两人都在同区也只能治一个。若只有 0 体力，点按仍可把人拉回来，后续由另一人花动作急救。要同时用战技天赋，3～5 级须另留 1 体力，6 级起免掉天赋那份。</p>
+<p><strong>让原核赶上这一轮。</strong> 草系「叶下栖身」换 X53，主目标带水，区内原有一枚草原核②。打 2 草引发绽放，原核现在有两枚。只翻刚产生的那一枚。若随后无人催动，本轮末它自然迸发，原先那枚翻成①。若队友先用雷催动刚翻的核，这一枚只结超绽放，不会再自然迸发。撞上草免疫时仍查反应，伤害另看免疫。若在爆发中把 X16 与 X53 同用，X16 另造的那一枚不属绽放。</p>
+<p><strong>给远处挡一击。</strong> 岩系「旧壳新心」换 X55，施法者精通 1，目标带水②。假设普通起始武器、无暴击、无甲无抗，打 5 岩，目标余水①。结晶盾为 2 加精通 1，可以直接给相邻可见队友。自己不会再拿一面盾。若那位队友原有 4 盾，照常只取高值。目标挂草时打 5 岩，既无结晶也无新盾。对照原版，同一区仍可得到 X08 的 1 盾。</p>
+<h3>反过来，从你想扮演的人开始</h3>
+<p><strong>先写最常用的动作，再给它找代价。</strong> 想做一名雪山送餐人，先问同行者最怕什么。怕掉队，拿「渡口留绳」，把灯绳写成吊篮索。怕救人时顾不上另一边的敌人，选 C13 ＋ X22 的爆发，先扶起一人，再让送餐小车在轮末出击。怕同伴承受下一击，改用 C13 ＋ X09 ＋ X04，先治疗同区一人，再给清醒者 2 盾，最后送一人离开当前区。三项共 6 点，送走的人仍要付地形路费。</p>
+<p><strong>最后让另一位玩家读卡。</strong> 他应当能回答三件事。若敌人没有预期的附着，哪些效果还在？如果先移动再施放，还能按计划站到那里吗？当全队已经有一张追击牌，准备留下哪张？答不上来时优先把一项条件效果换成同价的即时技法，重新检查标签与预算。</p></section>
+<section id="relics"><div class="kicker">装备与奇物</div><h1>装备与奇物图鉴 · 把战利品带上桌</h1><div class="quicklinks"><a href="#relics2">名武</a><a href="#relics3">圣遗物</a><a href="#relics4">奇物</a><a href="#relics6">药剂</a><a href="#relics7">料理</a><a href="#relics9">价签与买卖</a></div><blockquote><a href="#rules">规则书 v0.19</a>　·　<a href="#heritage">角色志</a>　·　<a href="character.html">建卡器</a></blockquote>
 <p>图鉴收录 140 项取自《原神》的名武、圣遗物、奇物、剧情遗物、药剂和料理。“原作线索”帮你认出物件。<strong>星级、价格、面板、效果、委托和取得条件均为本团设计。</strong></p>
 <p><strong>第一次配装</strong>　免费领一把 1★ 武器、一套 2★ 两件套和两件起始小物，另记 1000 摩拉。普通委托成功后，每人通常可选 2000 摩拉或一份实物。查效果时可直接搜索名称或编号，如 W15。</p>
 <p><strong>怎样读价签</strong>　星数是品质，金额单位为摩拉。现货当场买，订购到交货时才付款。估值只供比较，非卖品没有售价。圣遗物左侧是两件套购价，右侧是完成任务后的四件套估值。详见<a href="#relics9">图鉴第 9 节</a>。</p>
@@ -2794,7 +2979,7 @@ section[id^=snow] blockquote+p{margin-top:16px}
 <tr><td>迟霜</td><td>钱袋有 8000。西风长枪可以凭引荐订购，「渔获」只能估值</td><td>选择夜钓委托拿「渔获」，交付后钱袋仍是 8000，不能再领同一份现金</td></tr>
 </tbody></table></div>
 <p><strong>开工坊。</strong> <a href="character.html">角色工坊</a>第 04 栏按当前装备列价。预览和换装不会扣款。收货时只选本次要买、升品或回售的行，核对后记账。账本不替你判断产权、保管背包或推进剧情，卖掉的物品要从装备栏换下。导出前确认余额，刷新页面会清空输入。</p></section>
-<section id="cards"><div class="kicker">玩家速查</div><h1>桌边速查与七名预设角色</h1><div class="quicklinks"><a href="#cards1">回合</a><a href="#cards2">反应</a><a href="#equipment">换装</a><a href="#cards3">升级</a><a href="#cards4">预设</a><a href="#cards5">空白卡</a><a href="#cards6">场记</a></div><blockquote>玩家用页　｜　<a href="#rules">规则书 v0.18</a>　｜　第一次开团先选一位角色，记住自己能用的几行反应即可。</blockquote></section>
+<section id="cards"><div class="kicker">玩家速查</div><h1>桌边速查与七名预设角色</h1><div class="quicklinks"><a href="#cards1">回合</a><a href="#cards2">反应</a><a href="#equipment">换装</a><a href="#cards3">升级</a><a href="#cards4">预设</a><a href="#cards5">空白卡</a><a href="#cards6">场记</a></div><blockquote>玩家用页　｜　<a href="#rules">规则书 v0.19</a>　｜　第一次开团先选一位角色，记住自己能用的几行反应即可。</blockquote></section>
 <section id="cards1"><div class="kicker">玩家速查</div><h2>速查一　轮到我了</h2><div class="quicklinks"><a href="#turn">动作费用</a><a href="#dodge">闪避</a><a href="#attack">伤害结算</a><a href="#cards2">元素反应</a></div><p><strong>场外检定</strong>　掷 1d20，加一项属性加值。若有适用的熟练，再加 2。结果达到难度就成功（简单 10、一般 15、困难 20）。有优势掷两枚取高，有劣势取低，两者相抵。没风险直接做。</p>
 <h3>轮初 · 掷骰和排顺序</h3>
 <p>体力从上一场的余量开始，上限为 3（4 级起 4，8 级起 5）。新一轮清除“花过体力、闪避过、延后过”的记录。每位清醒角色掷 2d8，分别读出两个元素，放进公共池。全队可选任意枚一起重掷一次。</p>
@@ -2989,6 +3174,8 @@ section[id^=snow] blockquote+p{margin-top:16px}
 </thead><tbody>
 <tr><td>姓名、身份、神之眼</td><td>______________________________</td></tr>
 <tr><td>出身 H、成长地、旧识</td><td>______________________________</td></tr>
+<tr><td>本地能读出的事实、异乡怎么查</td><td>______ ／ ______　<a href="#heritage9">成长地用法</a></td></tr>
+<tr><td>我与这处地方的联系（可留空）</td><td>______________________________</td></tr>
 <tr><td>背景 · 专门经验与能认出的事实</td><td>______________________________</td></tr>
 <tr><td>背景联系人、能提供的帮助</td><td>______________________________</td></tr>
 <tr><td>种族来历、日常天赋</td><td>R____　________________________</td></tr>
@@ -3036,7 +3223,8 @@ section[id^=snow] blockquote+p{margin-top:16px}
 <tr><td>战技／长按</td><td>___ ／ ___ ／ ___　·　___ ／ ___ ／ ___</td></tr>
 <tr><td>爆发</td><td>______ ／ ______ ／ ______</td></tr>
 <tr><td>普攻特性</td><td>______________________________</td></tr>
-<tr><td>设计点与配方</td><td>E ____ ／ ____　Q ____ ／ ____</td></tr>
+<tr><td>设计点与配方 · <a href="#arts11">七套打法</a></td><td>战技 ____ ／ ____　爆发 ____ ／ ____</td></tr>
+<tr><td><a href="#art-reactions">反应技法</a>的条件与收益</td><td>______ 触发时 ______　整招最多一次</td></tr>
 <tr><td>战技、目标、效果</td><td>______________________________</td></tr>
 <tr><td>两式长按（如有）</td><td>另付 1 体力　__________________</td></tr>
 <tr><td>留场牌、触发与到期</td><td>______________________________</td></tr>
@@ -3064,7 +3252,7 @@ section[id^=snow] blockquote+p{margin-top:16px}
 <p><strong>轮末</strong>　□ 轮末技能　□ 感电与燃烧　□ 到期草原核　□ 花匠保留　□ 收①翻②　□ 未耗体者回 1　□ 清池　□ 检查目标　□ 恢复顺序</p>
 <p><strong>结章</strong>　累计里程碑 ____　全队等级 ____　奖励或代价 ____________________</p>
 <p><strong>场后</strong>　________________________________　<strong>最慢的一次裁定</strong>　________________________________</p></section>
-<section id="gm"><div class="kicker">主持人手册</div><h1>主持人手册 · 从一张地图到一段旅程</h1><div class="quicklinks"><a href="#start">入门委托</a><a href="#snow">雪山长篇</a><a href="#gm3">遭遇预算</a><a href="#solo-hp">高星队伍</a><a href="#gm6">成长与物品</a><a href="#weekly">分幕周本</a></div><blockquote><a href="#rules">规则书 v0.18</a>　·　<a href="#start">入门委托</a>　·　<a href="#cards">桌边速查</a></blockquote>
+<section id="gm"><div class="kicker">主持人手册</div><h1>主持人手册 · 从一张地图到一段旅程</h1><div class="quicklinks"><a href="#start">入门委托</a><a href="#snow">雪山长篇</a><a href="#gm3">遭遇预算</a><a href="#solo-hp">高星队伍</a><a href="#gm6">成长与物品</a><a href="#weekly">分幕周本</a></div><blockquote><a href="#rules">规则书 v0.19</a>　·　<a href="#start">入门委托</a>　·　<a href="#cards">桌边速查</a></blockquote>
 <blockquote>第一次主持可直接使用<a href="#start">入门委托</a>。准备连续跑几次，可选<a href="#snow">雪山长篇《第七碗汤》</a>，打印<a href="#snow9">雪山场记</a>和<a href="#snow10">六张线索纸条</a>。准备自编故事时，先定目标与后果，再定地图和敌人。最后一节是可选规则。</blockquote>
 <div class="scroll"><table><thead>
 <tr><th>今天准备哪一种战斗</th><th>怎么定难度</th></tr>
@@ -3104,7 +3292,10 @@ section[id^=snow] blockquote+p{margin-top:16px}
 <p><strong>别多给一步。</strong> 朱弦延后，在新顺位用「借台步」，再用单手剑普攻。她能给队友递拍，还剩普通移动，不能再用剑的步法。守泉人同时用共饮与分水，若只帮同一人，取分水的 2 点。结清后看倒地、到期与专属规则，子职不能跳过首领考验。先按原难度跑，观察挡下了几次伤害、有没有省掉一次赶路或盘活一枚骰，再考虑变动场景。</p>
 <p><strong>应变只记一格。</strong> 来历的战时本领、主职业和子职应变、名武特技、奇物战斗用途共用。R20 可以代挡合法的单体攻击，不能替人承受周本点名的专属考验。异形角色的外形只改变叙述。魔物防御、首领换幕、部族权限和背景熟练都不随外形自动获得。换幕和连续增援不补应变。第一次带异形入队，先让玩家示范如何递信、如何过河、倒地后同伴怎样救他。</p>
 <p><strong>让角色作主。</strong> 同一场只拿一两段旧事，先问玩家愿不愿意接。拒绝上司或违背旧约可能改变谁愿意帮忙，不扣应变、不收走神之眼。把玩家最终的选择写成下一封来信，角色自己决定是否继续做这一行。</p>
-<p><strong>场景切换。</strong> 有人提出目标，先请他说明怎么做。问一句“其他人同时在做什么”。每人都说过一次以后才让同一人继续。一次抵达、交涉、战斗或休整结束后，回顾位置、眼下威胁和已经得到的承诺。</p></section>
+<p><strong>场景切换。</strong> 有人提出目标，先请他说明怎么做。问一句“其他人同时在做什么”。每人都说过一次以后才让同一人继续。一次抵达、交涉、战斗或休整结束后，回顾位置、眼下威胁和已经得到的承诺。</p>
+<h3>让两种出身看见同一件事</h3>
+<p><strong>先把实情写在纸背。</strong> 盐仓门外有两张纸签，一半是货物的提签，一半是后来补写的译名。璃月港来的人能凭骑缝印核实一对提签来自同一张纸。离岛来的人发现同一个箱号却有两种译名。拿着其中任一种说法去找经手人，都能问出那晚有人临时换货。两处习惯若与当地不同，就让他们先比较一张办妥的货签。没人熟悉这些规矩，给一张柜台上的填表示样照着看。<a href="#heritage9">故乡带得走的本事</a>里还有其他例子。</p>
+<p><strong>让配招也有用武之地。</strong> 看一眼玩家写在卡上的触发条件，再给一次可以主动争取的机会。有人想用「接风」拉回队友时，把能被扩散的目标和一条通往同伴的平路摆清楚。若敌人只挂草，就让他们准备铺色或改走另一条路。角色没有买某项技法，也能按原场景的动作救人。只有协助者愿意去做、确实做得到，才让一次请托推进场外的工作。</p></section>
 <section id="gm2"><div class="kicker">主持人手册</div><h2>2　怎样画区域</h2><p>第一次画三到五个区域。把两件必须有人接近的东西放在不同位置，一条路上有代价，另一条路多花时间。弓手最好有隔一区的射界，近战最好有躲避远程敌人的拐角。</p>
 <div class="scroll"><table><thead>
 <tr><th>标记</th><th>效果</th><th>GM 要提前说清</th></tr>
@@ -3271,7 +3462,7 @@ section[id^=snow] blockquote+p{margin-top:16px}
 <p>让玩家把通用战技替换为“留印”。照常付费、充能，打 1 点自身元素伤害并在目标旁放一枚自己的印。<strong>下一位队友</strong>直接攻击该目标并结算完毕后，若目标仍在场，移除印并补 1 点同元素伤害，允许一次附着和一次主反应。没有暴击、精通、充能或追加机会。施印者下个实际回合开始或倒地时移除未用印。全队最多一枚，新印要经旧印持有人同意才覆盖。这个教学招等同于 C01 加 X21，不额外多给一枚印。用它演示后台接力，先别再加独立召唤物回合。</p>
 <h3>D. 长线旅行</h3>
 <p>一段危险旅途只问三个问题。向导选路，后勤解决水与食物，守夜人应对夜间意外。每项交给不同玩家。合理资源能直接解决，仍有风险时才做 DC 10 或 15 检定。每次失败选一项事先公开的代价，例如消耗一次性物品、晚到一步、暴露踪迹。旅途事件给下一场的地图或谈判增加一个具体条件。若旅途本身没有决定要做，直接抵达。</p></section>
-<section id="monsters"><div class="kicker">魔物志</div><h1>提瓦特魔物志 · 主持人用书</h1><div class="quicklinks"><a href="#monsters1">看懂卡面</a><a href="#monsters2">普通</a><a href="#monsters3">精英</a><a href="#monsters4">世界首领</a><a href="#monsters5">难度</a><a href="#monsters6">预设</a></div><blockquote><a href="#rules">规则总纲 v0.18</a>　·　<a href="encounter.html">打开遭遇工坊</a>　·　<a href="#gm">主持人手册</a>　·　<a href="#cards">桌边速查</a></blockquote>
+<section id="monsters"><div class="kicker">魔物志</div><h1>提瓦特魔物志 · 主持人用书</h1><div class="quicklinks"><a href="#monsters1">看懂卡面</a><a href="#monsters2">普通</a><a href="#monsters3">精英</a><a href="#monsters4">世界首领</a><a href="#monsters5">难度</a><a href="#monsters6">预设</a></div><blockquote><a href="#rules">规则总纲 v0.19</a>　·　<a href="encounter.html">打开遭遇工坊</a>　·　<a href="#gm">主持人手册</a>　·　<a href="#cards">桌边速查</a></blockquote>
 <p><strong>单独开周本</strong>　多阶段挑战另见<a href="#weekly">周本讨伐手册</a>和<a href="weekly.html">周本场记</a>。本册 40 组世界首领单独计数，周本不用本册的生命缩放与增援预算。</p>
 <p>守在井边的岩盾丘丘暴徒不肯追人。两名射手一左一右，却连一箭都不往水桶上放。等冒险者看清盾后藏着的小脚印，这一仗就有了别的打法。</p>
 <p>这里有 <strong>96 种普通敌人、80 种精英、40 组世界首领</strong>。编号可以直接在规则书或遭遇工坊中搜索。同一类的不同元素与武装各占一行，多体首领作为一场遭遇。只带要用的几行上桌即可。</p></section>
@@ -3778,7 +3969,7 @@ section[id^=snow] blockquote+p{margin-top:16px}
 <li><strong>特殊机制</strong>对照<a href="https://wiki.biligame.com/ys/蕴光月幻蝶">蕴光月幻蝶</a>、<a href="https://wiki.biligame.com/ys/霜夜巡天灵主">霜夜巡天灵主</a>和<a href="https://wiki.biligame.com/ys/深黯魇语之主">深黯魇语之主</a>。本团不额外要求月兆、夜魂等角色系统，用现有七元素、体力、治疗和场景动作替代。</li>
 <li><strong>全部数值、技能简称、攻击顺序、机关与奖励情节</strong>均为本团设计。预算有规则和算例校验，尚未进行整团真人平衡测试。</li>
 </ul></section>
-<section id="weekly"><div class="kicker">周本讨伐</div><h1>周本讨伐手册 · 十五场长战</h1><div class="quicklinks"><a href="#weekly1">分幕与难度</a><a href="#weekly2">领奖</a><a href="#weekly3">第一场讨伐</a><a href="#weekly18">算例</a></div><blockquote><a href="#rules">规则总纲 v0.18</a>　·　<a href="weekly.html">周本场记</a>　·　<a href="#monsters">魔物志</a>　·　<a href="#relics">装备与奇物</a></blockquote>
+<section id="weekly"><div class="kicker">周本讨伐</div><h1>周本讨伐手册 · 十五场长战</h1><div class="quicklinks"><a href="#weekly1">分幕与难度</a><a href="#weekly2">领奖</a><a href="#weekly3">第一场讨伐</a><a href="#weekly18">算例</a></div><blockquote><a href="#rules">规则总纲 v0.19</a>　·　<a href="weekly.html">周本场记</a>　·　<a href="#monsters">魔物志</a>　·　<a href="#relics">装备与奇物</a></blockquote>
 <p><strong>第一次带周本，推荐周01。</strong> 画三座平台，拿两枚硬币压住龙爪。告诉玩家哪座平台将裂开，再让他们商量谁去松爪、谁把爆发留到下一幕。准备时只需打开<a href="#weekly1">周本难度表</a>和所选的首领卡。</p>
 <p>以下包含原作后期讨伐机制与名称。每场保留一个值得玩家一起破解的难题。原作单人挑战也可整队参加。卡面另起桌面场名，地形、动作、分幕、伤害和战利品用途都是本团设计。按<a href="https://genshinimpact.th.gl/guides/all-weekly-and-world-bosses">征讨与狼领挑战清单</a>和<a href="https://gamewith.jp/genshin/article/show/421523">分地区周本目录</a>核对至永恒超验统辖矩阵。两场博士相关挑战各有入口和材料。北风的王狼用野外试炼开场。</p>
 <div class="scroll"><table><thead>
@@ -4249,13 +4440,13 @@ section[id^=snow] blockquote+p{margin-top:16px}
 <li><strong>想经营人情</strong>　小骆愿做向导，但他希望冒险者陪他一起去认错。</li>
 <li><strong>想扩展装备</strong>　持有渡口巡卫两件套的人可接下“重新校准制动线”个人任务。验收完毕再解锁四件套。</li>
 </ul></section>
-<section id="snow"><div class="kicker">雪山长篇</div><h1>龙脊雪山 · 第七碗汤</h1><div class="quicklinks"><a class="player-link" href="?v=0.18&amp;play=snow#snow1" target="_blank" rel="noopener">单独打开玩家页 ↗</a><a href="#snow2">备团与真相</a><a href="#snow3">第一幕</a><a href="#snow4">第二幕</a><a href="#snow5">第三幕</a><a href="#snow6">第四幕</a><a href="#snow7">第五幕</a><a href="#snow8">结局</a><a href="#snow9">场记</a><a href="#snow10">纸条</a></div><blockquote>五幕长篇委托　｜　3～5 名玩家与 1 名主持人　｜　建议 3 级起跑　｜　约 12～16 小时，可分 4～6 次</blockquote>
-<blockquote><a href="#rules">规则总纲 v0.18</a>　·　<a href="#gm">主持人手册</a>　·　<a href="#monsters">提瓦特魔物志</a></blockquote>
+<section id="snow"><div class="kicker">雪山长篇</div><h1>龙脊雪山 · 第七碗汤</h1><div class="quicklinks"><a class="player-link" href="?v=0.19&amp;play=snow#snow1" target="_blank" rel="noopener">单独打开玩家页 ↗</a><a href="#snow2">备团与真相</a><a href="#snow3">第一幕</a><a href="#snow4">第二幕</a><a href="#snow5">第三幕</a><a href="#snow6">第四幕</a><a href="#snow7">第五幕</a><a href="#snow8">结局</a><a href="#snow9">场记</a><a href="#snow10">纸条</a></div><blockquote>五幕长篇委托　｜　3～5 名玩家与 1 名主持人　｜　建议 3 级起跑　｜　约 12～16 小时，可分 4～6 次</blockquote>
+<blockquote><a href="#rules">规则总纲 v0.19</a>　·　<a href="#gm">主持人手册</a>　·　<a href="#monsters">提瓦特魔物志</a></blockquote>
 <blockquote>米菈有个规矩。上山几个人，就在灶头挂几把勺子。天黑以前，勺子得全数收回来。</blockquote>
 <blockquote></blockquote>
 <blockquote>今天灶头挂着六把勺子。山上还了七只碗。</blockquote>
 <p>第一次开长团可以从这里开始。只把下一节「上山前的委托」交给玩家。主持人先读「风雪背后的真相」，把六张人名纸条和一只空碗放在桌上。每次中途收团时，请一位玩家往碗里放一件今天想带下山的东西，一句话也行。最后一幕会用到它们。</p></section>
-<section id="snow1"><div class="kicker">雪山长篇</div><h2>玩家页 · 上山前的委托</h2><div class="quicklinks"><a class="player-link" href="?v=0.18&amp;play=snow#snow1" target="_blank" rel="noopener">单独打开玩家页 ↗</a><span>向下翻过本节会看到谜底</span></div><p><strong>冒险家协会，雪山脚下的营地。</strong> 招募一支能在雪地里找人、会照料伤员、愿意把来龙去脉查清的队伍。带上能用的灯和一双干袜子。报酬按人结算。</p>
+<section id="snow1"><div class="kicker">雪山长篇</div><h2>玩家页 · 上山前的委托</h2><div class="quicklinks"><a class="player-link" href="?v=0.19&amp;play=snow#snow1" target="_blank" rel="noopener">单独打开玩家页 ↗</a><span>向下翻过本节会看到谜底</span></div><p><strong>冒险家协会，雪山脚下的营地。</strong> 招募一支能在雪地里找人、会照料伤员、愿意把来龙去脉查清的队伍。带上能用的灯和一双干袜子。报酬按人结算。</p>
 <h3>从索道上送来的东西</h3>
 <blockquote>吊篮从白雾里钻出来，撞在木桩上。六只搪瓷碗叠在一起，冻成了一个歪歪扭扭的塔。</blockquote>
 <blockquote></blockquote>
@@ -4288,7 +4479,7 @@ section[id^=snow] blockquote+p{margin-top:16px}
 </ul>
 <p><strong>备好角色。</strong> 新建角色从 3 级、累计 3 个里程碑开始，选好主职业与子职。队伍不要求指定元素。已有角色沿用自己的履历。雪山上会有失温、受困、旧日遇难者的故事和牵涉谎言的选择。开团前可以约定哪些画面略过，也可以随时暂停。</p>
 <p><strong>你先做什么？</strong> 钟绳在小伙计手上，米菈正要把汤倒进另一个碗里。吊篮还挂在离地半臂高的地方。</p></section>
-<section id="snow2"><div class="kicker">雪山长篇</div><h2>主持人页 · 风雪背后的真相</h2><div class="quicklinks"><a class="player-link" href="?v=0.18&amp;play=snow#snow1" target="_blank" rel="noopener">单独打开玩家页 ↗</a><b aria-current="location">备团与真相</b><a href="#snow3">第一幕</a><a href="#snow4">第二幕</a><a href="#snow5">第三幕</a><a href="#snow6">第四幕</a><a href="#snow7">第五幕</a><a href="#snow8">结局</a><a href="#snow9">场记</a><a href="#snow10">纸条</a></div><p><strong>从这里开始含谜底。</strong> 这是一场救援。玩家能在第一分钟救下山脚的人，也可以到最后才明白求救信是寄给谁的。把已得到的答案说清楚，让他们操心接下来肯为谁冒险。</p>
+<section id="snow2"><div class="kicker">雪山长篇</div><h2>主持人页 · 风雪背后的真相</h2><div class="quicklinks"><a class="player-link" href="?v=0.19&amp;play=snow#snow1" target="_blank" rel="noopener">单独打开玩家页 ↗</a><b aria-current="location">备团与真相</b><a href="#snow3">第一幕</a><a href="#snow4">第二幕</a><a href="#snow5">第三幕</a><a href="#snow6">第四幕</a><a href="#snow7">第五幕</a><a href="#snow8">结局</a><a href="#snow9">场记</a><a href="#snow10">纸条</a></div><p><strong>从这里开始含谜底。</strong> 这是一场救援。玩家能在第一分钟救下山脚的人，也可以到最后才明白求救信是寄给谁的。把已得到的答案说清楚，让他们操心接下来肯为谁冒险。</p>
 <h3>开团前三分钟</h3>
 <p>画一条上山线。营地 → 覆雪之路下索站 → 东湖和眠龙谷（先后任选）→ 星荧洞窟 → 雪葬之都·旧宫 → 近郊风井。再画两条下山线。谷口有回程雪橇道，洞窟有直达营地的传声管。地名沿用雪山，连线表示本团的行程，实际地形和路程已压缩。旧宫密室可跳过。</p>
 <div class="scroll"><table><thead>
@@ -4661,7 +4852,7 @@ section[id^=snow] blockquote+p{margin-top:16px}
 <blockquote>先把北轮拉到短线，再把西轮拉到长线。两轮各走半程，两端同时握住。中间的人听到两声答到，才可以落闸。</blockquote>
 <blockquote></blockquote>
 <blockquote>记住，离合盘只承得住这一次。回程请备人手。</blockquote></section>
-<section id="audit"><div class="kicker">设计复核</div><h1>设计复核 · v0.18 的选择与试跑依据</h1><div class="quicklinks"><a href="#audit1">装备试算</a><a href="#audit2">技能定价</a><a href="#audit5">周本</a><a href="#audit6">遭遇</a><a href="#audit12">静止靶</a></div><blockquote><a href="#rules">回到规则书</a>　｜　这是给组团者和规则作者的附录。首次游玩可以跳过。</blockquote>
+<section id="audit"><div class="kicker">设计复核</div><h1>设计复核 · v0.19 的选择与试跑依据</h1><div class="quicklinks"><a href="#audit1">装备试算</a><a href="#audit2">技能定价</a><a href="#audit5">周本</a><a href="#audit6">遭遇</a><a href="#audit12">静止靶</a></div><blockquote><a href="#rules">回到规则书</a>　｜　这是给组团者和规则作者的附录。首次游玩可以跳过。</blockquote>
 <blockquote>本附录记录条文审读、案例推演、期望值计算和固定策略模拟。没有组织真人试玩，也没有测量真实查表时间。模拟中的击倒比例只适用于该场景和行动策略。</blockquote>
 <p><strong>怎样读这些数字。</strong> 查现行数值请用<a href="#rules">规则正文</a>。第一节比较不同星级，后面的试算保留各次测试使用的角色、装备和场景。早期结论可能只适用于起始装备。</p></section>
 <section id="audit1"><div class="kicker">设计复核</div><h2>装备星级、摩拉与职业成长</h2><h3>一把武器和一套圣遗物能差多少</h3>
@@ -4766,6 +4957,7 @@ section[id^=snow] blockquote+p{margin-top:16px}
 <p><strong>差异在哪里。</strong> 一名带冰的强敌面前，单体 6 火爆发能直接融化到 12。两名都带冰时，双目标各 4 火可合计到 16，但只有主目标能拿暴伤。C11 还剩 1 点做其他事，遇到三处可反应的附着更容易发挥。每个目标只附着一次，追加机会仍然全招共用。</p>
 <p><strong>协同要算后效。</strong> 水战技接队友火战技，普通组合共 8 点，结束时水①。把首招替换成渡灯引则共 7 点，水②。轮末前不再有人出手，前者清空，后者仍留下水①。若队友改打其他目标，或一击就能结束战斗，印的价值更低。</p>
 <p><strong>校验范围。</strong> 用七种元素和四种预算逐项检查主式、标签、技法分类、费用与限制，验证所有条目至少有一种满点搭配。计算组合时不区分两项技法的排列，也不把两式的两个模式相乘。拒绝超支、长按买爆发主式、跨色转核、同类重复、过多技法与不合法的分段。技能编号用 C 和 X，避免和药剂编号撞名。</p>
+<p><strong>同价换技法。</strong> <a href="#arts11">七套打法</a>的基础配方逐一代入七种神之眼。再将每套的指定位置换成<a href="#art-reactions">反应技法</a>，重查类别、主式标签、限定元素、费用和每个模式的点数。专属改法不纳入通用保底。催熟只把本次绽放的一枚新核提前，送晶只改一面新盾的接收者，均不另算伤害或护盾。数字上可以组合不代表站位和触发一定合适。</p>
 <p><strong>待真人试团。</strong> 上表只验证算术与相同条件下的取舍。长按和闪避争用体力，传能与提前爆发的价值会受出手顺序影响。记录一场固定首领战、一场区域争夺战和一次多幕讨伐，尤其记下追击占用冲突、未触发就到期的牌和每轮查表次数。此前的首领模拟使用原有通用技能，不能推断自创配方胜率。</p></section>
 <section id="audit3"><div class="kicker">设计复核</div><h2>普通人与特殊来历的比较</h2><p><a href="#lineages">种族与特殊血统</a>用 72 行写出九组来历。部分是同族不同训练，部分源自原作中的单一个案。每组前后的链接用于核对原作线索。编入队伍的方式、应变、混搭与能力强弱都是桌面改编。</p>
 <div class="scroll"><table><thead>
@@ -4797,6 +4989,7 @@ section[id^=snow] blockquote+p{margin-top:16px}
 <p>普通人的优势来自出发前能按简报选择。遇到专门场景时，对应来历仍能发挥更大作用。这组比较没有替玩家选职业、计算线索价值或假定每种场景出现的概率，不能推算全局胜率。</p>
 <p><strong>仍需试团。</strong> 固定阵容的历史战斗模拟未启用来历。数值相同不代表触发机会相同。至少分别观察一场追逐、一场守点和一场多幕讨伐，记录每个角色带来的信息、保住的体力、节省的动作。普通人若在简报过短的桌上没有发挥，先公开任务条件。较窄的异形本领若长期用不上，优先检查地形和互动对象。</p></section>
 <section id="audit4"><div class="kicker">设计复核</div><h2>背景与主职业怎样一起试</h2><p>选择一个暂时不用打怪的目标，例如查出谁调走一批药。出身旧识能提供码头的事，背景联系人能查煎药交班。两者共用一次请托。让另一个人去现场查账，观察玩家能否找到第三条路。再让同一位玩家保留职业，只改背景或自写一项经验，复核角色卡上的天赋、生命、体力和应变次数不变。</p>
+<p><strong>只换成长地再试一次。</strong> 让两人看同一份领用簿。来自雪山营地的人懂得核对餐签，熟悉矿口的人会想到把归还工具与点名分开。假如本地没有这两项习惯，主持人应给能实际查问的人。记录桌上是否误把走访也划作请托。确认替换成长地时原有的职业进度、技能配方和三项起始熟练仍在。</p>
 <p><strong>兼容旧卡。</strong> 此前的 B 栏已移除。若原来三项熟练分别来自家世、工作和爱好，现在将工作一项记在背景，另两项照抄到自由熟练。先前的信物和人物关系可留在故事里。人物小传不用重写。</p></section>
 <section id="audit5"><div class="kicker">设计复核</div><h2>周本的节奏与奖励</h2><p><a href="#weekly">周本讨伐手册</a>按 15 场、35 幕写成，含守心和四页试炼两个无本体幕。参考<a href="https://gamewith.jp/genshin/article/show/421523">周本目录</a>、<a href="https://genshinimpact.th.gl/guides/all-weekly-and-world-bosses">讨伐入口与奖励</a>和<a href="https://wiki.biligame.com/ys/光溢幻象的根源">周常材料表</a>。各场末尾另附机制来源。招式先后、抗弱、门槛和专材用途为本团的裁定，不能反推原作倍率和掉率。</p>
 <h3>什么值得留下</h3>
